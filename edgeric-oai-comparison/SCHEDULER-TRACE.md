@@ -195,3 +195,181 @@ The pre-existing `conf_file.c.o` executable-stack warning remains.
 
 No running service/image was changed, and no commit/push was performed. Live CSV
 capture, sustained-load drop rate, and enabled-tracing latency remain unmeasured.
+
+## Version 3: SR and UL demand evidence
+
+The existing columns and kinds 1–4 retain their meanings. Version 3 appends
+nullable integer detail columns; an empty CSV cell means **unavailable**, never
+zero. The header declares v3. Readers must select columns by name and ignore
+unknown kinds. `kind` is the event type; `subtype` and `outcome` are interpreted
+within that event type, not globally.
+
+On a **future** gNB launch, enable the additional records with:
+
+```bash
+export OAI_SCHED_TRACE_DETAIL=1
+# Optional: one current RNTI, decimal or 0x-prefixed; omit for both UEs.
+# export OAI_SCHED_TRACE_RNTI=0x9433
+```
+
+The gNB Compose service passes these variables to the process. Detail defaults
+to off; the existing `OAI_SCHED_TRACE_FILE` capture remains enabled by its current
+entrypoint. These variables are read at process initialization, not live. An
+invalid nonempty RNTI filter disables detail and prints an error. The filter
+applies only to detail kinds, not the existing allocation/policy records.
+Rebuild the gNB image before enabling; no UE, MEC, or EdgeRIC application rebuild
+is required for these OAI-local records. Recreating the gNB and its network
+namespace also requires recreating the attached EdgeRIC container under the
+existing deployment procedure. Do not restart a testbed just to inspect a CSV.
+
+### Identity, timestamps, loss, and alignment
+
+* `session_id` is this writer initialization's monotonic-nanosecond identifier;
+  use it together with the file/process identity from the header. `ue_generation`
+  is allocated when an OAI UE context is created. `tb_generation` identifies a
+  new UL transport block and is retained through retransmissions. Join a TB by
+  session, UE generation, and TB generation, not HARQ PID alone.
+* `harq_pid`, `ndi`, `harq_round`, and existing `retransmission` distinguish
+  initial transmissions from repeated attempts. `tb_generation=0` means no
+  traced initial grant is known (for example a random-access PDU); do not join
+  such records as one block. PHY does not access MAC-owned UE state: join SR
+  events by session, RNTI, and extended occasion, then use MAC UE generation.
+* Existing `frame,slot` are the scheduling decision occasion for grant records;
+  `target_frame,target_slot` identify the expected PUSCH occasion. For SR/receive
+  records, the occurrence frame/slot is used. `decision_ext_slot` and
+  `target_ext_slot` extend the 1024-frame cycle using the scheduler's radio tick.
+  They are radio-slot identifiers, **not host nanoseconds**. Extension selects
+  the nearest cycle to the current scheduler tick, assuming events lie within
+  half an SFN cycle. Scope: the existing single-gNB/single-numerology process;
+  multi-instance/mixed-numerology use needs separate anchors.
+* `time_ns` is record-entry CLOCK_MONOTONIC time. `counter_update_ns` is sampled
+  immediately after the traced counter update/clamp; `sr_update_ns` follows an
+  SR mutation. Enqueue order may differ from entry-time order because scoped
+  records emit on function/block exit. Neither timestamp is an OTA timestamp.
+* `producer_id` identifies a thread; its `producer_seq` advances **before every
+  enqueue attempt**, including dropped attempts, across all kinds/UEs. Inspect
+  sequences before filtering by UE, kind, or time. A gap marks incomplete
+  evidence between surrounding records. Thread-final drops may have no following
+  sequence number: inspect the aggregate counters too. Filtered-out detail events
+  do not consume sequence numbers.
+* Kind-4 status rows include `event_kind,event_dropped`; additional rows with
+  `event_outcome,event_count` count detail attempts by kind/outcome, including
+  dropped records. Outcome bucket 15 means absent/outside 0–14. Counters are
+  process-wide; filter them by `event_kind`, not `rnti`. Counter snapshots are
+  asynchronous observations, not an atomic snapshot of all producers.
+* Once per second and at clean shutdown, status records contain a bracketed
+  CLOCK_MONOTONIC/CLOCK_REALTIME sample: `clock_mono_ns` is the midpoint,
+  `clock_real_ns` the sampled wall time, and `clock_bracket_ns` the local sampling
+  interval width. `clock_maxerror_ns` and `clock_esterror_ns` are the kernel's
+  reported wall-clock error estimates; `clock_synced` reflects its synchronization
+  status. Blank means the query failed. This is **not** proof of cross-host
+  synchronization. To align MEC N3 timestamps, retain the MEC clock synchronization
+  state/error estimates too; account for both hosts' errors and sampling brackets.
+  Do not make sub-millisecond causal claims when that uncertainty is unknown.
+
+### Event definitions
+
+| Kind | Event | Boundary and interpretation |
+| --- | --- | --- |
+| 5 | `sr_occasion` | Every periodic SR occasion actually evaluated after OAI's existing UE/configuration eligibility guards, including failed allocation. `sr_resource` is the configured list index; `pucch_resource` is the configured resource ID. Outcome 1=new allocation, 2=multiplexed existing entry, 3=active-entry mismatch, 4=PRBs unavailable. Mismatch records preserve `existing_frame,existing_slot,existing_resource,existing_harq_bits` and `entry_cleared=1`. `existing_resource` is the resource indicator/index. A second record with `subtype=1` marks NFAPI dispatch: outcome 5=handed to the future UL request, 6=request list full. On dispatch `pucch_resource` is the resource indicator and `pucch_format` is the actual configured format. Allocation alone does not prove dispatch or PHY observation. |
+| 6 | `sr_phy_result` | Actual format-0/format-2 PHY decode completion when SR was expected. Includes actual `pucch_format`, `harq_bits`, and `sr_indication`. Format 0 includes `sr_confidence`, raw `ul_cqi`, `phy_snr_x10` and `phy_threshold_x10` (tenths of dB), `phy_noise_db`, and `phy_branch` (0/1/2 HARQ bits). Standalone SR also includes `phy_peak_x10` and its `phy_detection_threshold_x10`; multiplexed SR instead includes the selected `phy_decision_index`. Format 2 records decoder state in `outcome`; unused format-0 confidence/CQI fields are blank. The current runtime supports PUCCH formats 0 and 2; the format-1 simulator does not imply a runtime receive path. |
+| 7 | `sr_mac_result` | SR-indication handling: outcome 0=not positive, 1=accepted, 2=confidence rejection, 3=CQI rejection, 4=format-2/3/4 SR unhandled. Records `sr_before,sr_after` and the predicates actually reached in the short-circuit acceptance expression. The raw CQI threshold is 148; `mac_cqi_threshold` is populated only when tested. A negative SR leaves confidence/CQI acceptance fields blank. The 2/3/4 handler records its raw UCI format field, which this tree sets to zero even for format 2; use the PHY/dispatch event for actual format. Unhandled does not imply negative SR. |
+| 8 | `ul_decision` | Subtype 1=eligibility evaluation. Includes actual `estimated_before,outstanding_before,demand_bytes,has_data,sr_before,inactivity_slots,inactivity_threshold,high_inactivity,eligible`. Byte fields are bytes; inactivity values are radio slots. `demand_bytes=max(estimate-outstanding,0)`; zero demand does not imply a zero estimate. Every evaluation is emitted; no duplicate suppression (`repeat_count=1`, `last_evaluated_slot` retained). Subtype 2=committed grant: TBS, target, TB/HARQ identity, SR before/after clear, and outstanding-byte before/after update. New transmissions add the full TBS; retransmissions do not add it again. |
+| 9 | `ul_accounting` | Subtype 3=RX, 4=data SDU, 5=BSR, 6=HARQ abort, 8=other parsed sub-PDU, 9=padding. All carry available UE/TB identity and counter snapshots. RX separates `pdu_bytes` from `byte_quantity` actually deducted. `crc_failed` reflects this MAC API's failed/no-SDU indication (`sduP==NULL`); it is not an independent raw PHY CRC measurement. `dtx` is OAI's local no-SDU/CQI classification, not proof that the UE was silent. CRC failure leaves decoded SDU/BSR fields blank. |
+
+`ul_decision` subtype 10 records entry into PF UE candidate preparation, before
+early exits: outcome 0=proceeded toward candidate selection, 1=UL failure,
+2=no remaining UE budget, 3=DCI beam unavailable, 4=PUSCH beam unavailable,
+5=retransmission branch (not proof of success), 6=no available HARQ process,
+7=no eligible demand, 8=transmission interruption. Existing kind-3 records retain
+the later allocation stage/rejection result. Combine them with the subtype-2
+commit rather than treating eligibility or a retransmission branch as a grant.
+
+For `ul_accounting`, `estimated_before/after` and `outstanding_before/after`
+are snapshots around the local branch. `byte_quantity` is the quantity actually
+used by that branch, not a normalized assumption about what should be charged.
+`pdu_bytes`, grant `tbs`, and `sdu_bytes` remain separate. Data records include
+`lcid` and `subpdu_ordinal` (zero-based). Outcome 0=ignored logical channel,
+1=accepted where that branch reports forwarding; CCCH outcome may be unavailable.
+An SDU's observed length alone does not identify its IP flow. HARQ abort outcome
+1=feedback PID mismatch/max-round cleanup, 2=matching failed feedback at max round.
+Padding quantity is the remaining PDU length including its padding subheader.
+
+### BSR: preserve the encoded evidence
+
+`bsr_type` retains the MAC LCID: 59=short truncated, 60=long truncated,
+61=short, 62=long. `bsr_bitmap` is the raw long bitmap (or the short report's single
+LCG bit). `bsr_size_count` is the count of size fields present. `bsr_index0` through
+`bsr_index7` retain **encoded size-field order**, not implicit LCG IDs; absent
+fields are blank and explicit index zero is numeric zero. The bounded trace
+reader never reads beyond the decoded CE length.
+
+For a complete long report or a short report, `bsr_present_bitmap` identifies
+reported groups. For a partial long/truncated report it stays unavailable: do
+not assign the existing size fields to the lowest set LCG IDs without validating
+LCG selection/priorities. The bitmap indicates data availability for long
+truncated BSR; it does not promise that every indicated LCG has a size field.
+These distinctions follow [TS 38.321 §5.4.5 and §6.1.3.1](https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/16.16.00_60/ts_138321v161600p.pdf).
+
+`estimated_after` is **what the current OAI estimator actually applied**, separate
+from the raw evidence. This implementation does not fix the estimator: the
+existing long-BSR helper lacks a CE-length argument and iterates bitmap groups.
+Thus its estimate for a partial long truncated BSR can depend on bytes beyond
+that CE. Trace decoding is length-bounded; OAI's behavior is deliberately unchanged.
+Likewise, the softUE LCG-counting issue is not changed. Compare actual BSR types,
+not assumed Pixel/Linux behavior. Sub-PDU order can diagnose an unexpected
+BSR/data sequence without promoting it to the primary hypothesis.
+
+### Analyze and validate a future capture
+
+```bash
+python3 edgeric-oai-comparison/tools/summarize_ul_trace.py scheduler.csv --rnti 0x9433
+# Optional half-open CLOCK_MONOTONIC window:
+# --start-mono-ns START --end-mono-ns END
+```
+
+For an N3 UL silence exceeding 100 ms, first establish its mapping to RAN time
+and uncertainty. Inspect producer gaps and drop-counter changes. Then reconstruct:
+
+1. Each evaluated SR occasion: discarded, dispatched without observed PHY,
+   PHY-negative, or PHY-positive/MAC-rejected/accepted. Missing PHY is a missing
+   observation, not a synthesized negative indication.
+2. Eligibility inputs, including positive estimate masked by outstanding bytes;
+   follow both decision and PUSCH target occasions.
+3. Each TB's initial grant, retransmissions, RX, SDU LCIDs, BSRs, and aborts. Do
+   not count a retransmission as another addition to outstanding bytes.
+4. Last user-plane-bearing reception before the gap and first after it. Small
+   grants containing only control/padding are distinct from no grant. User-plane
+   SDUs during N3 silence narrow the investigation but do not identify the flow.
+
+The summary tool accepts older CSVs: absence of v3 events means unavailable
+instrumentation, not a count of successfully observed zero SRs. Preserve the raw
+CSV for transaction-level review. Tests cover a synthetic episode, SFN wrap,
+loss identification, raw/truncated BSR bounds and nulls, and clock samples.
+Historical v2 captures cannot satisfy the proposed new-record acceptance test;
+a fresh authorized capture is required. No radio test or service restart is
+performed by the build or tests.
+
+Queue capacity remains 8192; no synchronous file writes or waiting for the writer
+are added to PHY/MAC. Detail is potentially high volume, especially eligibility
+records, so start with a short capture and inspect loss/CPU cost. Optional RNTI
+filtering reduces that volume. The bounded queue can drop on capacity or producer
+contention. A successful compile/unit test does not establish overhead on a live
+radio workload. DL packet correlation and UE behavior changes are outside scope.
+
+Validation commands (repository root):
+
+```bash
+python3 edgeric-oai-comparison/tests/test_scheduler_trace.py --runtime-only
+ASAN_OPTIONS=detect_leaks=0 python3 edgeric-oai-comparison/tests/test_ul_demand_trace.py
+python3 edgeric-oai-comparison/tests/test_scheduler_repairs.py
+```
+
+The historical full-file allocation comparison remains the default in
+`test_scheduler_trace.py`; it already fails on the pre-existing DL edits in this
+working tree. `--runtime-only` runs its queue, concurrency, serialization, file
+error and shutdown tests independently; it does not claim that historical source
+comparison passed. The production scheduler regression suite separately exercises
+allocation behavior with tracing on/off. The gNB compile/link was checked in an
+isolated build container; no image was tagged or deployed. Validation results are
+retained under `multi-ue/runs/diagnostics/20261128-ul-demand-trace-build/`.

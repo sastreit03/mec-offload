@@ -128,6 +128,8 @@ services:
             USE_B2XX: ${USE_B2XX:-}
             USE_ADDITIONAL_OPTIONS: ${GNB_RF_OPTIONS:-} --telnetsrv --reorder-thread-disable 1 --log_config.global_log_options level,nocolor,time ${GNB_EXTRA_OPTIONS:-} ${GNB_THREAD_POOL:-}
             ASAN_OPTIONS: detect_leaks=0
+            OAI_SCHED_TRACE_DETAIL: ${OAI_SCHED_TRACE_DETAIL:-0}
+            OAI_SCHED_TRACE_RNTI: ${OAI_SCHED_TRACE_RNTI:-}
         # Remove dependency due to distributed RAN-core split
         #depends_on:
         #    - oai-ext-dn

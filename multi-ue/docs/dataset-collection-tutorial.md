@@ -591,8 +591,6 @@ directory from section 10 and the same catalog used in section 11.
 ```bash
 ALIAS=pixel1
 SERIAL="$PIXEL1"
-# APK client only: skip this installation command when using Termux.
-adb -s "$SERIAL" install -r ue/android/app/build/outputs/apk/debug/app-debug.apk
 "$PY" tools/stage_pixel_media.py --campaign-dir "$CAMPAIGN_DIR" \
   --catalog config/tasks.yaml --sources datasets/campaign-v2 \
   --ue "$ALIAS" --serial "$SERIAL"

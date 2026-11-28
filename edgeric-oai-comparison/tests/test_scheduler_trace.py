@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trace queue tests plus a source-level guard against changing allocation logic."""
 from pathlib import Path
-import csv, re, subprocess, tempfile
+import csv, re, subprocess, tempfile, sys
 root=Path(__file__).resolve().parents[2]/'gnb-core/ext/openairinterface5g'
 er=root/'executables/edgeric'
 baseline='0769d8df7817bba5cc40916b4002cc716709aead'
@@ -14,7 +14,8 @@ def strip_trace(s):
                 depth+=(s[end]=='(')-(s[end]==')');end+=1
             assert s[end]==';';s=s[:a]+s[end+1:]
     return re.sub(r'\s+','',s)
-for name in ['gNB_scheduler_dlsch.c','gNB_scheduler_ulsch.c']:
+# Runtime tests can run independently of the historical source baseline guard.
+for name in ([] if '--runtime-only' in sys.argv else ['gNB_scheduler_dlsch.c','gNB_scheduler_ulsch.c']):
     path='openair2/LAYER2/NR_MAC_gNB/'+name
     before=subprocess.check_output(['git','show',baseline+':'+path],cwd=root,text=True)
     assert strip_trace((root/path).read_text())==strip_trace(before),name+' allocation logic changed'
@@ -98,4 +99,4 @@ with tempfile.TemporaryDirectory(prefix='oai-trace-test-') as tmp:
             fallback=next(r for r in records if r['kind']=='3' and r['weight_present']=='0')
             assert fallback['policy_seq']=='0' and fallback['receive_ns']=='0' and fallback['quota']=='-1'
             ret=next(r for r in records if r['retransmission']=='1');assert ret['exemption']=='1' and ret['quota']=='-1'
-print('Trace FIFO, overflow/contention drops, concurrent producers, CSV, file errors, shutdown and unchanged allocation logic: PASS')
+print('Trace runtime: PASS' if '--runtime-only' in sys.argv else 'Trace runtime and historical allocation guard: PASS')
