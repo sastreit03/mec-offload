@@ -1335,8 +1335,14 @@ public final class MainActivity extends Activity {
             event("probe_error", object("reason", e.toString()));
           } finally {
             // Socket is closed before acknowledging the release barrier.
-            send(object("type", "probe_report", "probe_id", m.optString("probe_id"),
-                        "completed", true));
+            try {
+              send(new JSONObject()
+                  .put("type", "probe_report")
+                  .put("probe_id", m.optString("probe_id"))
+                  .put("completed", true));
+            } catch (JSONException e) {
+              show("Probe completion encoding failed: " + e);
+            }
           }
         });
   }
