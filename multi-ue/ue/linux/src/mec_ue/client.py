@@ -395,8 +395,9 @@ class Client:
                         if delay > 0:
                             time.sleep(delay)
 
+        worker = asyncio.create_task(asyncio.to_thread(run))
         try:
-            if await asyncio.to_thread(run) is False:
+            if await asyncio.shield(worker) is False:
                 return
             self.record("association_probe", probe_id=m["probe_id"])
         except OSError as error:
@@ -407,6 +408,13 @@ class Client:
                 probe_id=m.get("probe_id"),
                 reason=repr(error),
             )
+        finally:
+            # Cancellation of an asyncio waiter does not stop its UDP thread.
+            try:
+                await asyncio.shield(worker)
+            except OSError:
+                pass
+            await self.send(dict(type="probe_report", probe_id=m["probe_id"], completed=True))
 
     # Refresh clock/address evidence; an interface address change forces reconnect.
     async def synchronize(self):

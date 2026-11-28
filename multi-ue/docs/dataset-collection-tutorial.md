@@ -1215,6 +1215,43 @@ if [ -n "$SCENARIO_ID" ]; then
 fi
 ```
 
+Association probes run only while acquiring or recovering an unverifiable mapping.
+A healthy verified mapping does not renew or expire on a timer; the legacy
+`lease_s`, `revalidate_before_s`, and `revalidation_grace_s` settings no longer
+trigger traffic. Passive radio-context, source-generation, counter, and telemetry
+freshness checks continue throughout each attempt.
+
+Before release, MEC freezes probe dispatch for **all UEs**, including nonparticipants,
+and obtains an EdgeRIC barrier for the participating connection generations.
+Queued probes are discarded; a dispatched probe must report completion after its
+UDP socket closes, and EdgeRIC must finish its matching/settling interval.
+MEC records `association_probes_quiesced` before `scenario_start_released`.
+A missing completion acknowledgment or unverifiable mapping prevents release.
+The barrier waits up to 15 seconds for completion; failure leaves probing frozen
+until the attempt is retired. Do not bypass this check by deleting outstanding
+probe state. A missing acknowledgment requires resolving the client/control
+failure before another release.
+
+Probes remain deferred through playback and drain until the attempt ends.
+Confirmed mapping loss is retained in `association_losses` and invalidates the
+attempt even if the UE reconnects or the radio context later returns. A brief
+same-IP reconnect retains a mapping only for the authenticated UE identity with
+fresh, valid radio evidence; socket generations still fence stale work.
+
+Deploy the corresponding MEC, EdgeRIC, and UE-client changes together. Rebuild
+and install the Pixel APK, update/rebuild the Linux application client, and update
+the shared Linux client used by Termux. Older clients do not send the required
+`probe_report` completion acknowledgment and cannot pass the release barrier.
+No OAI gNB or softUE radio rebuild is needed for this change.
+
+Validation: leave a healthy UE connected beyond the old renewal/lease deadlines
+and verify there are no new probe commands. Run a brief same-IP reconnect and
+check that association remains valid with fresh radio evidence. For an authorized
+test attempt, confirm the quiescence event precedes release and no
+`association_probe` WebSocket sends or MECP1 UDP probe traffic occurs between
+release and attempt completion. A forced radio-context loss must invalidate that
+attempt and must not launch a recovery probe until it is retired.
+
 The runner prepares the assigned client, requests MEC release, waits for
 transmission and drain, then validates the attempt. Other connected clients
 remain idle except for control/association traffic. Do not press the Pixel

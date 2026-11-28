@@ -11,6 +11,7 @@ from mec_server.control import SendReceipt
 from mec_server.recording import Recorder
 from muApp_mec.runtime import Runtime
 from muApp_mec.telemetry import Window
+from test_collection_abort import development_config
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +23,7 @@ CONTEXT = {
 
 
 @pytest.mark.parametrize("sample_age,lease_left,valid", [
-    (0.05, 30, True), (0.31, 30, False), (0.05, -1, False),
+    (0.05, 30, True), (0.31, 30, False), (0.05, -1, True),
 ])
 def test_attempt_change_preserves_real_radio_freshness(tmp_path, sample_age, lease_left, valid):
     async def exercise():
@@ -165,7 +166,7 @@ def test_probe_receipt_with_campaign_context_is_logged(tmp_path):
 
 
 def test_collection_lifecycle_requires_armed_exact_context(tmp_path):
-    cfg, catalog, profiles = load(ROOT / "config/mec.development.yaml")
+    cfg, catalog, profiles = development_config(tmp_path)
     cfg.mode = "collection"
     cfg.runs_dir = str(tmp_path)
     engine = Engine(cfg, catalog, profiles)
@@ -186,7 +187,7 @@ def test_collection_lifecycle_requires_armed_exact_context(tmp_path):
 
 
 def test_ue_acknowledges_exact_scenario_assignment(tmp_path):
-    cfg, catalog, profiles = load(ROOT / "config/mec.development.yaml")
+    cfg, catalog, profiles = development_config(tmp_path)
     cfg.mode = "collection"
     cfg.runs_dir = str(tmp_path)
     engine = Engine(cfg, catalog, profiles)
@@ -233,6 +234,13 @@ def test_ue_acknowledges_exact_scenario_assignment(tmp_path):
                 receipt.finish()
                 return receipt
         user.sender = sender
+        engine.scenario_report_source = "edge-test"
+        async def barrier(message, timeout):
+            assert message["type"] == "association_probe_barrier"
+            return dict(status="probe_barrier", **CONTEXT, source_generation="edge-test",
+                        evidence_errors=0, telemetry_errors={}, association_losses={},
+                        probes_idle=True, mappings_valid=True)
+        engine.rpc.call = barrier
         started = asyncio.run(engine.start_scenario(CONTEXT))
         assert started["status"] == "started"
         assert started["start_unix_ns"] > 0

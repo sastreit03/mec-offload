@@ -6,7 +6,7 @@ import pytest
 
 from mec_server.engine import Video
 from mec_ue.client import Client
-from test_collection_abort import armed, CONTEXT
+from test_collection_abort import armed, CONTEXT, report
 from muApp_mec.association import Associations
 
 
@@ -20,6 +20,8 @@ def test_reconnect_requires_same_ip_within_one_second(armed, monkeypatch, elapse
     engine.scenario_assignments[u.alias] = {}
     old_id, old_generation = u.connection_id, u.generation
     engine.disconnect(u.uid, u.generation)
+    engine.last_report = report(u)
+    engine.report_received = u.disconnect_at + elapsed
     monkeypatch.setattr("mec_server.engine.time.monotonic", lambda: u.disconnect_at + elapsed if u.disconnect_at else 100)
     engine.hello(hello["resume_token"], ip, messages.append)
     assert bool(engine.scenario_error) is invalid
@@ -95,6 +97,8 @@ def test_brief_socket_replacement_preserves_binding_and_fences_old_updates(armed
     u.ip = "12.1.1.8"
     engine.scenario_assignments[u.alias] = {}
     old_id, old_generation = u.connection_id, u.generation
+    engine.last_report = report(u)
+    engine.report_received = time.monotonic()
     # New socket can arrive before old socket's disconnect callback.
     engine.hello(hello["resume_token"], "12.1.1.8", lambda _: None)
     assert u.connection_id == old_id

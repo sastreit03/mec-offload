@@ -182,6 +182,7 @@ class Engine:
         self.scenario_assignments = {}
         self.scenario_videos = {}
         self.scenario_start_unix_ns = None
+        self.probes_frozen = False
         self.cancel_scenario_timers()
         self.scenario_stop_sent = False
         self.scenario_start_result = None
@@ -212,6 +213,9 @@ class Engine:
         self.last_report = None
         self.last_usable = {}
         self.report_received = 0.0
+        self.probes_frozen = False
+        self.probes_outstanding = {}
+        self.probe_completions = {}
         self.rpc = Client(cfg.edgeric_target)
         self.awareness = asyncio.PriorityQueue(maxsize=4096)
         self.awareness_seq = 0
@@ -340,6 +344,7 @@ class Engine:
         self.scenario_assignments = assignments
         self.scenario_videos.clear()
         self.scenario_start_unix_ns = None
+        self.probes_frozen = False
         self.cancel_scenario_timers()
         self.scenario_stop_sent = False
         self.scenario_start_result = None
@@ -618,13 +623,65 @@ class Engine:
         self.scenario_assignments.clear()
         self.scenario_videos.clear()
         self.scenario_start_unix_ns = None
+        self.probes_frozen = False
         self.cancel_scenario_timers()
         self.scenario_stop_sent = False
         self.scenario_start_result = None
         for ue in self.ues.values():
             ue.scenario_notice = None
             ue.scenario_ack = None
+        self.sync_needed = True
+        self.aware("scenario_fence", 0)  # Wake sync so deferred recovery can resume.
         return dict(status="disarmed", **context)
+
+    def probe_completed(self, uid, probe_id):
+        if self.probes_outstanding.get(probe_id, {}).get("ue_id") == uid:
+            self.probes_outstanding.pop(probe_id)
+            self.probe_discarded(uid, probe_id)
+
+    def probe_discarded(self, uid, probe_id):
+        self.probe_completions[probe_id] = uid
+        self.aware("probe_complete", 0, ue_id=uid, probe_id=probe_id)
+
+    def probe_dispatch_valid(self, uid, command):
+        u = self.ues.get(uid)
+        radio = (self.last_report or {}).get("ues", {}).get(uid, {})
+        return bool(not self.probes_frozen and u and u.connected
+                    and u.connection_id == command["connection_id"]
+                    and u.generation == command.get("connection_generation")
+                    and radio.get("mapping_generation") == command["generation"]
+                    and not radio.get("association_valid"))
+
+    async def freeze_association_probes(self, context, users, generations):
+        self.probes_frozen = True
+        deadline = time.monotonic() + 15.0
+        while True:
+            report = await self.rpc.call(self.contextual(envelope(
+                "association_probe_barrier", self.cfg.run_id,
+                awareness_generation=self.awareness_generation,
+                probe_completions=dict(self.probe_completions),
+                participants=[dict(ue_id=u.uid, connection_id=u.connection_id,
+                                   connection_generation=u.generation) for u in users],
+            )), self.cfg.awareness_timeout_s)
+            if (self.scenario != context or self.scenario_error
+                    or any(not u.connected or u.generation != generations[u.uid] for u in users)):
+                raise ValueError("scenario or connection changed during probe barrier")
+            if (report.get("status") != "probe_barrier"
+                    or self.scenario_report_source is None
+                    or any(report.get(k) != v for k, v in context.items())
+                    or report.get("source_generation") != self.scenario_report_source
+                    or report.get("evidence_errors") != 0 or report.get("telemetry_errors")
+                    or any(u.uid in report.get("association_losses", {}) for u in users)):
+                raise ValueError("invalid association probe barrier")
+            if report.get("probes_idle") and not self.probes_outstanding:
+                if not report.get("mappings_valid"):
+                    raise ValueError("association mappings unavailable before release")
+                self.record.event("association_probes_quiesced", source_generation=report["source_generation"],
+                                  participants=[u.uid for u in users])
+                return
+            if time.monotonic() >= deadline:
+                raise ValueError("association probe completion not confirmed")
+            await asyncio.sleep(0.05)
 
     async def start_scenario(self, value):
         """Queue all releases, then await local writes in at most two rounds."""
@@ -644,6 +701,7 @@ class Engine:
             if missing or not users:
                 raise ValueError(f"UEs not ready: {sorted(missing)}")
             generations = {u.uid: u.generation for u in users}
+            await self.freeze_association_probes(context, users, generations)
             self.scenario_start_unix_ns = time.time_ns()
             begin = time.monotonic_ns()
             # Every participating UE must deliver a complete frame in the first
@@ -882,9 +940,16 @@ class Engine:
         active = self.collection_mode and self.scenario and u.alias in self.scenario_assignments
         same_ip = u.peer_ip == peer_ip
         timely = u.disconnect_at is not None and time.monotonic() - u.disconnect_at < 1.0
-        resumed = active and same_ip and (timely or u.connected) and not self.scenario_error
-        failure = ("control_ip_changed" if not same_ip else "control_disconnect_timeout")
-        failed_resume = active and (not same_ip or (u.disconnect_at is not None and not timely))
+        radio = (self.last_report or {}).get("ues", {}).get(uid, {})
+        continuous = (radio.get("association_valid") and radio.get("connection_id") == u.connection_id
+                      and time.monotonic() - self.report_received < 0.3
+                      and 0 <= (self.last_report or {}).get("metric_age_s", float("inf")) < 0.3
+                      and radio.get("scheduling_counters_valid") is True
+                      and not (self.last_report or {}).get("telemetry_errors"))
+        resumed = same_ip and (timely or u.connected) and continuous and not self.scenario_error
+        failure = ("control_ip_changed" if not same_ip else
+                   "radio_context_unverifiable" if not continuous else "control_disconnect_timeout")
+        failed_resume = active and not resumed
         self.last_usable.pop(uid, None)
         u.generation += 1
         # A brief same-IP reconnect retains its proven radio binding. Socket
@@ -1032,6 +1097,8 @@ class Engine:
                 "scenario_context_acknowledged", self.cfg.run_id, ue_id=u.uid
             )
         if kind == "probe_report":
+            if m.get("completed") is True:
+                self.probe_completed(u.uid, m.get("probe_id"))
             self.record.event("ue_probe_report", ue_id=u.uid, report=m)
             return envelope("probe_report_recorded", self.cfg.run_id, ue_id=u.uid)
         if kind == "plan_unapplied":
@@ -2966,6 +3033,7 @@ class Engine:
                         awareness_generation=self.awareness_generation,
                         # The snapshot includes every state change created through this revision.
                         awareness_revision=snapshot_revision,
+                        probe_completions=dict(self.probe_completions),
                         associations=[
                             dict(
                                 ue_id=u.uid,
@@ -3130,9 +3198,13 @@ class Engine:
                                 ),
                             )
                     for cmd in r.get("probe_commands", []):
+                        if cmd["probe_id"] in self.probes_outstanding:
+                            continue  # Replayed report is not a completion acknowledgment.
                         if cmd["ue_id"] in self.ues:
                             u = self.ues[cmd["ue_id"]]
-                            if cmd["connection_id"] == u.connection_id:
+                            if (self.probe_dispatch_valid(u.uid, cmd)
+                                    and not any(p["ue_id"] == u.uid for p in self.probes_outstanding.values())):
+                                self.probes_outstanding[cmd["probe_id"]] = cmd
                                 self.send(
                                     u.uid,
                                     envelope(
@@ -3145,6 +3217,10 @@ class Engine:
                                         **cmd,
                                     ),
                                 )
+                            else:
+                                self.probe_discarded(u.uid, cmd["probe_id"])
+                        else:
+                            self.probe_discarded(cmd["ue_id"], cmd["probe_id"])
             except asyncio.CancelledError:
                 raise
             except Exception as ex:

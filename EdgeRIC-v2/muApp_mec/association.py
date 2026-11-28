@@ -1,4 +1,4 @@
-"""Serialized experimental traffic-signature association, with expiring leases."""
+"""Serialized experimental traffic-signature association, with passive continuity checks."""
 
 from dataclasses import dataclass
 from math import sqrt
@@ -41,6 +41,7 @@ class Associations:
         self.source_generation = None
         self.pending = []
         self.last_result = {}
+        self.frozen = False
 
     def changed(self, b, associated, reason):
         if b.rnti is not None and self.on_change is not None:
@@ -50,7 +51,10 @@ class Associations:
             )
 
     def removed(self, uid, reason):
-        self.changed(self.bindings[uid], False, reason)
+        b = self.bindings[uid]
+        self.changed(b, False, reason)
+        if b.rnti is not None and self.on_loss is not None:
+            self.on_loss(uid, reason, b.generation + 1)
 
     # Connection generations and address revisions fence delayed identity updates.
     def register(
@@ -92,9 +96,12 @@ class Associations:
             else (old.connection_generation + 1 if old else 1)
         )
         self.bindings[uid].association_revision = association_revision
-        if uid not in self.pending:
-            self.pending.append(uid)
+        self.enqueue(uid)
         return self.bindings[uid]
+
+    def enqueue(self, uid):
+        if uid not in self.pending and not (self.probe and self.probe["ue_id"] == uid):
+            self.pending.append(uid)
 
     def invalidate(self, uid, reason):
         b = self.bindings[uid]
@@ -105,18 +112,25 @@ class Associations:
         b.valid_until = 0
         b.generation += 1
         self.last_result[uid] = {"reason": reason, "valid": False}
-        if uid not in self.pending:
-            self.pending.append(uid)
+        self.enqueue(uid)
 
         if had_mapping and self.on_loss is not None:
             self.on_loss(uid, reason, b.generation)
 
     def tick(self, now, rntis):
         for uid, b in self.bindings.items():
-            if b.rnti is not None and (b.rnti not in rntis or now >= b.valid_until):
-                self.invalidate(uid, "context_missing_or_lease_expired")
+            if b.rnti is not None and (b.rnti not in rntis):
+                self.invalidate(uid, "radio_context_unverifiable")
         p = self.probe
-        if p and now >= p["finish"]:
+        if p and now >= p["finish"] and p.get("completed", False):
+            b = self.bindings.get(p["ue_id"])
+            if (b is None or b.generation != p["generation"]
+                    or b.connection_id != p["connection_id"]
+                    or b.connection_generation != p["connection_generation"]):
+                self.probe = None
+                if b is not None and b.rnti is None:
+                    self.enqueue(b.ue_id)
+                return
             measured = {}
             for rnti, bins in p["samples"].items():
                 means = [sum(x) / len(x) if x else None for x in bins]
@@ -135,7 +149,7 @@ class Associations:
             receipt = received_bytes >= self.config.get("min_received_bytes", 20000)
             valid = (
                 receipt
-                and best[0] is not None
+                and best[0] in rntis
                 and best[1] >= self.config["min_correlation"]
                 and gap >= self.config["min_margin"]
                 and not conflict
@@ -148,23 +162,8 @@ class Associations:
                 b.rnti = best[0]
                 if mapping_changed:
                     self.changed(b, True, "matched")
-                # Aetheredge: Start revalidation before the lease deadline and
-                # retain the last verified mapping for a bounded grace period.
-                # Four serialized probes can otherwise make a valid UE flicker
-                # false while its renewal waits behind the other three UEs.
-                b.revalidate_at = (
-                    now
-                    + self.config["lease_s"]
-                    - self.config["revalidate_before_s"]
-                )
-                b.valid_until = (
-                    now
-                    + self.config["lease_s"]
-                    + self.config.get("revalidation_grace_s", 0.0)
-                )
-            else:
-                if uid not in self.pending:
-                    self.pending.append(uid)
+                self.pending = [u for u in self.pending if u != uid]
+                b.revalidate_at = b.valid_until = 0.0  # legacy fields, no timer semantics
             if not receipt:
                 reason = "probe_receipt_missing"
             elif not ranked:
@@ -175,6 +174,8 @@ class Associations:
                 reason = "margin_below_threshold"
             elif conflict:
                 reason = "rnti_conflict"
+            elif best[0] not in rntis:
+                reason = "radio_context_unverifiable"
             elif b.generation != p["generation"]:
                 reason = "binding_generation_changed"
             else:
@@ -190,18 +191,26 @@ class Associations:
                 "margin": gap,
             }
             self.probe = None
-        # Revalidate before expiry. No permanent trust in an unchanged numeric RNTI.
-        for uid, b in self.bindings.items():
-            if (
-                b.rnti is not None
-                and now >= b.revalidate_at
-                and uid not in self.pending
-            ):
-                self.pending.append(uid)
+            if not valid and b.rnti is None:
+                self.enqueue(uid)
+
+    def command_current(self, command):
+        b = self.bindings.get(command["ue_id"])
+        return bool(b and b.rnti is None
+                    and b.connection_id == command["connection_id"]
+                    and b.generation == command["generation"]
+                    and b.connection_generation == command["connection_generation"]
+                    and self.probe and self.probe["probe_id"] == command["probe_id"])
+
+    def complete(self, uid, probe_id):
+        if self.probe and self.probe["ue_id"] == uid and self.probe["probe_id"] == probe_id:
+            self.probe["completed"] = True
 
     # Serialize traffic signatures so simultaneous probes do not compete for a match.
     def next_probe(self, now):
-        if self.probe or not self.pending:
+        self.pending = list(dict.fromkeys(u for u in self.pending
+                                          if u in self.bindings and self.bindings[u].rnti is None))
+        if self.frozen or self.probe or not self.pending:
             return None
         uid = self.pending.pop(0)
         b = self.bindings[uid]
@@ -214,6 +223,10 @@ class Associations:
             probe_id=secrets.token_hex(8),
             ue_id=uid,
             generation=b.generation,
+            connection_id=b.connection_id,
+            connection_generation=b.connection_generation,
+            dispatched=False,
+            completed=False,
             pattern=pattern,
             start=start,
             finish=start + len(pattern) * interval + self.config["settle_s"],
@@ -223,6 +236,7 @@ class Associations:
         return dict(
             ue_id=uid,
             connection_id=b.connection_id,
+            connection_generation=b.connection_generation,
             probe_id=self.probe["probe_id"],
             pattern=pattern,
             start_unix_ns=int((time.time() + start - now) * 1e9),
@@ -251,4 +265,4 @@ class Associations:
 
     def valid(self, uid, now):
         b = self.bindings.get(uid)
-        return b if b and b.rnti is not None and b.valid_until > now else None
+        return b if b and b.rnti is not None else None

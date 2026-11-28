@@ -28,11 +28,12 @@ def exercise(a, now, ambiguous=False):
             },
         )
     a.receipt(c["ue_id"], c["probe_id"], 0, 1000)
+    a.complete(c["ue_id"], c["probe_id"])
     a.tick(p["finish"], {100, 200})
     return p["finish"]
 
 
-def test_automatic_reassociation_on_rnti_ip_connection_and_lease_changes():
+def test_reassociate_on_radio_or_identity_loss_but_not_elapsed_time():
     a = Associations(config())
     a.register("u", "c", "12.1.1.2")
     now = exercise(a, 1)
@@ -48,7 +49,7 @@ def test_automatic_reassociation_on_rnti_ip_connection_and_lease_changes():
     assert a.valid("u", now) is None
     now = exercise(a, now + 1)
     a.tick(now + 31, {100})
-    assert a.valid("u", now + 31) is None
+    assert a.valid("u", now + 31) is not None
 
 
 def test_ambiguous_signature_retries_without_guessing():
@@ -58,21 +59,14 @@ def test_ambiguous_signature_retries_without_guessing():
     assert a.valid("u", now) is None and "u" in a.pending
 
 
-def test_revalidation_grace_prevents_false_window_while_probe_is_queued():
-    cfg = config()
-    cfg["revalidation_grace_s"] = 30
-    a = Associations(cfg)
+def test_healthy_mapping_has_no_renewal_or_expiry():
+    a = Associations(config())
     a.register("u", "c", "ip")
     matched = exercise(a, 1)
-
-    # Revalidation is queued at the soft deadline, but the verified mapping
-    # remains usable until the bounded hard deadline.
-    a.tick(matched + 21, {100})
-    assert "u" in a.pending
-    assert a.valid("u", matched + 31).rnti == 100
-
-    a.tick(matched + 61, {100})
-    assert a.valid("u", matched + 61) is None
+    for elapsed in (21, 31, 61, 3600):
+        a.tick(matched + elapsed, {100})
+        assert not a.pending and a.next_probe(matched + elapsed) is None
+        assert a.valid("u", matched + elapsed).rnti == 100
 
 
 def test_receipt_required_and_non_MEC_has_no_binding():
@@ -111,12 +105,12 @@ def test_loss_callback_preserves_reprobe_and_ignores_unmapped_invalidations():
     assert losses == []
     now = exercise(a, 1)
     a.tick(now + 1, set())
-    assert losses == [("u", "context_missing_or_lease_expired", 3)]
+    assert losses == [("u", "radio_context_unverifiable", 3)]
     assert "u" in a.pending
     now = exercise(a, now + 2)
     assert a.valid("u", now)
     a.tick(now + 31, {100})
-    assert len(losses) == 2
+    assert len(losses) == 1
 
 
 def test_loss_callback_on_accepted_identity_replacement_only():
@@ -142,13 +136,13 @@ def test_console_changes_preserve_old_mapping_and_ignore_renewals():
     assert changes == [dict(associated=True, ue_id='u', rnti=100,
                             ip='12.1.1.2', reason='matched')]
     a.pending.append('u')
-    now = exercise(a, now + 1)
+    assert a.next_probe(now + 1) is None
     assert len(changes) == 1
     a.register('u', 'c', '12.1.1.3')
     assert changes[-1] == dict(associated=False, ue_id='u', rnti=100,
                                ip='12.1.1.2', reason='connection_or_ip_changed')
     now = exercise(a, now + 1)
-    a.tick(now + 31, {100})
+    a.tick(now + 31, set())
     assert changes[-1]['associated'] is False
     assert changes[-1]['ip'] == '12.1.1.3'
     count = len(changes)

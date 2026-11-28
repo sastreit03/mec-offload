@@ -82,10 +82,11 @@ class Runtime:
                     telemetry_errors=dict(self.telemetry_errors))
 
     def counter_failure(self, rnti, reason):
-        if self.attempt_id is not None:
-            for uid, binding in self.associations.bindings.items():
-                if binding.rnti == rnti:
+        for uid, binding in self.associations.bindings.items():
+            if binding.rnti == rnti:
+                if self.attempt_id is not None:
                     self.telemetry_errors.setdefault(uid, reason)
+                self.associations.invalidate(uid, reason)
 
     def record_association_change(self, **data):
         alias = self.association_aliases.get(data["ue_id"])
@@ -290,12 +291,12 @@ class Runtime:
                 self.radio_coverage_valid = False
                 # Sample freshness belongs to the gNB stream, not the attempt.
                 # Resetting it here makes the next association tick see no
-                # RNTIs until a new sample arrives, destroying valid leases.
-                # Keep its real age so genuinely stale samples still expire.
-                self.probe_commands.clear()
+                # RNTIs until a new sample arrives, destroying verified mappings.
+                # Keep its real age so genuinely stale samples still invalidate mappings.
+                self.associations.frozen = False
             # A full sync is authoritative for current sessions and actual radio demand.
             # Aetheredge: absence is authoritative, but an ordinary scenario
-            # sync preserves valid RNTI leases for identities still present.
+            # sync preserves verified RNTI mappings for identities still present.
             snapshot_associations = m.get("associations", [])
             current_uids = {a["ue_id"] for a in snapshot_associations}
             for uid in set(self.associations.bindings) - current_uids:
@@ -309,7 +310,8 @@ class Runtime:
                 self.associations.probe
                 and self.associations.probe["ue_id"] not in current_uids
             ):
-                self.associations.probe = None
+                if not self.associations.probe.get("dispatched"):
+                    self.associations.probe = None
             self.association_aliases = {
                 a["ue_id"]: a["ue_alias"] for a in snapshot_associations
                 if a.get("ue_alias")
@@ -322,6 +324,8 @@ class Runtime:
                     a.get("connection_generation"),
                     a.get("association_revision", 0),
                 )
+            for probe_id, uid in m.get("probe_completions", {}).items():
+                self.associations.complete(uid, probe_id)
             current = {s["video_id"] for s in m.get("sessions", [])}
             for vid in set(self.sessions) - current:
                 del self.sessions[vid]
@@ -344,6 +348,32 @@ class Runtime:
             raise ValueError("sync required for awareness generation")
         if self.message_context(m) != self.join_context():
             raise ValueError("scenario context mismatch")
+        if kind == "association_probe_barrier":
+            self.associations.frozen = True
+            for probe_id, uid in m.get("probe_completions", {}).items():
+                self.associations.complete(uid, probe_id)
+            now = time.monotonic()
+            self.associations.tick(now, set(self.metrics) if now - self.latest_metric < 0.3 else set())
+            # Commands not handed to MEC cannot emit packets. Drop them atomically
+            # with freezing dispatch, but retain missing mappings for a later attempt.
+            p = self.associations.probe
+            if p and not p.get("dispatched"):
+                self.associations.probe = None
+                if p["ue_id"] in self.associations.bindings:
+                    self.associations.enqueue(p["ue_id"])
+            self.probe_commands.clear()
+            valid = all((b := self.associations.valid(a["ue_id"], now)) is not None
+                        and b.connection_id == a["connection_id"]
+                        and b.connection_generation == a["connection_generation"]
+                        for a in m["participants"])
+            return dict(status="probe_barrier", **self.join_context(),
+                        source_generation=self.source, mappings_valid=valid,
+                        probes_idle=self.associations.probe is None,
+                        association_losses=dict(self.association_losses),
+                        **self.telemetry_health())
+        if kind == "probe_complete":
+            self.associations.complete(m["ue_id"], m["probe_id"])
+            return {"status": "probe_completed", "source_generation": self.source}
         if kind == "association_finalize":
             if self.attempt_id is None:
                 raise ValueError("scenario not armed")
@@ -351,7 +381,7 @@ class Runtime:
                 if self.association_finalization is None:
                     now = time.monotonic()
                     self.check_telemetry_freshness(now)
-                    # Apply expiry/missing-context checks even between report windows.
+                    # Apply passive missing-context checks even between report windows.
                     self.associations.tick(
                         now, set(self.metrics) if now - self.latest_metric < 0.3 else set()
                     )
@@ -741,7 +771,13 @@ class Runtime:
                 previous = self.sequence
                 # No RNTI/IP appears in reports sent to MEC. Association status is UE-centric.
                 value = dict(self.latest_report)
-                value["probe_commands"] = self.probe_commands[:]
+                commands = [c for c in self.probe_commands
+                            if not self.associations.frozen and self.associations.command_current(c)]
+                value["probe_commands"] = commands
+                if commands:
+                    self.associations.probe["dispatched"] = True
+                elif self.probe_commands and self.associations.probe and not self.associations.probe.get("dispatched"):
+                    self.associations.probe["completed"] = True
                 self.probe_commands.clear()
                 yield value
             await asyncio.sleep(0.01)

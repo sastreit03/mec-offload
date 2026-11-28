@@ -1333,6 +1333,10 @@ public final class MainActivity extends Activity {
             event("association_probe", object("probe_id", m.getString("probe_id")));
           } catch (Exception e) {
             event("probe_error", object("reason", e.toString()));
+          } finally {
+            // Socket is closed before acknowledging the release barrier.
+            send(object("type", "probe_report", "probe_id", m.optString("probe_id"),
+                        "completed", true));
           }
         });
   }

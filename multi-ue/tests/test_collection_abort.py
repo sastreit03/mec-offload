@@ -15,10 +15,22 @@ from muApp_mec.runtime import Runtime
 CONTEXT = dict(campaign_id="campaign", scenario_id="scenario", attempt_id="attempt")
 
 
+def development_config(tmp_path):
+    """Use catalog-compatible test settings without editing live YAML files."""
+    root = Path(__file__).resolve().parents[1]
+    settings = yaml.safe_load((root / "config/mec.development.yaml").read_text())
+    catalog_path = root / "config/tasks.yaml"
+    task_settings = yaml.safe_load(catalog_path.read_text())
+    settings.update(catalog=str(catalog_path), profiles=str(root / "config/profiles.synthetic.yaml"),
+                    fps=task_settings["fps"], gop_frames=task_settings["gop_frames"])
+    config_path = tmp_path / "mec.test.yaml"
+    config_path.write_text(yaml.safe_dump(settings))
+    return load(config_path)
+
+
 @pytest.fixture
 def armed(tmp_path):
-    root = Path(__file__).resolve().parents[1]
-    cfg, catalog, profiles = load(root / "config/mec.development.yaml")
+    cfg, catalog, profiles = development_config(tmp_path)
     cfg.mode = "collection"
     cfg.runs_dir = str(tmp_path)
     engine = Engine(cfg, catalog, profiles)
@@ -28,6 +40,12 @@ def armed(tmp_path):
     engine.arm_scenario(CONTEXT)
     engine.scenario_assignments = {"pixel1": {}}
     engine.scenario_report_source = "edge-a"
+    async def barrier(message, timeout):
+        assert message["type"] == "association_probe_barrier"
+        return dict(status="probe_barrier", **CONTEXT, source_generation="edge-a",
+                    evidence_errors=0, telemetry_errors={}, association_losses={},
+                    mappings_valid=True, probes_idle=True)
+    engine.rpc.call = barrier
     yield engine, ue, sent
     engine.record.close()
 

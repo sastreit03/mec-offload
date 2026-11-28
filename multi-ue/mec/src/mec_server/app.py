@@ -338,6 +338,16 @@ def create_app(engine):
                         await ws.send_text(payload)
                         send_end_ns = time.monotonic_ns()
                         receipt.finish()
+                    elif m.get("type") == "association_probe":
+                        # No await between the final ownership/freeze check and write.
+                        if (u.generation != generation
+                                or not engine.probe_dispatch_valid(u.uid, m)):
+                            engine.probe_completed(u.uid, m["probe_id"])
+                            continue
+                        payload = dumps(m)
+                        send_start_ns = time.monotonic_ns()
+                        await ws.send_text(payload)
+                        send_end_ns = time.monotonic_ns()
                     else:
                         payload = m.text if isinstance(m, SerializedResult) else await asyncio.to_thread(dumps, m)
                         send_start_ns = time.monotonic_ns()
@@ -458,6 +468,12 @@ def create_app(engine):
                 receipt.finish("connection_closed")
             engine.disconnect(u.uid, generation)    # Disconnect UE of current generation in engine
             sending.cancel()                        # Cancel tasks in event loop and wait for them to cancel in .gather
+            # Queued probes never reached the socket; acknowledge their discard.
+            # An in-progress write remains outstanding until a real UE acknowledgment.
+            while not out.empty():
+                _, _, queued, _, _ = out.get_nowait()
+                if queued.get("type") == "association_probe":
+                    engine.probe_completed(u.uid, queued["probe_id"])
             replaying.cancel()
             watching.cancel()
             await asyncio.gather(sending, replaying, watching, return_exceptions=True)

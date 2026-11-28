@@ -3,7 +3,7 @@ import yaml
 from muApp_mec.runtime import Runtime
 
 
-def test_status_cadence_expiry_and_console_output(tmp_path, capsys):
+def test_status_cadence_does_not_expire_verified_mapping(tmp_path, capsys):
     config = yaml.safe_load((Path(__file__).parents[1] / 'config/edgeric.shadow.yaml').read_text())
     config['runs_dir'] = str(tmp_path)
     r = Runtime(config)
@@ -23,7 +23,7 @@ def test_status_cadence_expiry_and_console_output(tmp_path, capsys):
     assert 'alias=pixel1' in capsys.readouterr().out
     r.association_console_status(4)
     r._append(r.log_queue.get_nowait())
-    assert 'associations (0): none' in capsys.readouterr().out
+    assert 'associations (1):' in capsys.readouterr().out
     r.associations.removed('u', 'absent_from_sync')
     r._append(r.log_queue.get_nowait())
     output = capsys.readouterr().out
