@@ -373,3 +373,41 @@ comparison passed. The production scheduler regression suite separately exercise
 allocation behavior with tracing on/off. The gNB compile/link was checked in an
 isolated build container; no image was tagged or deployed. Validation results are
 retained under `multi-ue/runs/diagnostics/20261128-ul-demand-trace-build/`.
+
+## November 28: preserve SR on UL retransmission commits
+
+This is a separate, narrow behavior change following the instrumentation above.
+`post_process_ulsch()` clears a pending SR only when the selected HARQ process
+has round zero: committing a new transport block. A committed retransmission
+preserves the flag. The check occurs before `disable_harq` handling can reset
+HARQ state. Retransmission priority, allocation, byte accounting, and inactivity
+updates are unchanged. A failed allocation still does not reach the commit path.
+
+In kind-8/subtype-2 records, `sr_before` and `sr_after` now remain equal for
+retransmissions. `sr_update_ns` is unavailable on those commits; it is populated
+when the new-TB branch executes its clear. Historical v3 captures before this
+change retain the old unconditional clear: v3 alone does not identify the
+behavior. Retain the deployed image ID/source revision with every A/B capture.
+
+Focused production-source regression:
+
+```bash
+python3 edgeric-oai-comparison/tests/test_ul_sr_commit.py
+```
+
+The test executes the actual commit prefix through HARQ selection and SR handling,
+with list-operation stubs and the real trace writer. It covers pending/clear SR,
+new TBs and HARQ rounds 1–3, automatic/preselected HARQ IDs, trace off/on, and the
+sequence accepted SR → retransmission → new grant without another SR. It fails
+against the pre-change source. Existing production allocation/retransmission
+regressions are also run; this is not an over-the-air test.
+
+For a future authorized A/B run, compare **accepted SR → first new-TB grant**,
+particularly episodes where the first intervening grant is a retransmission.
+Do not use accepted SR → next grant of either type as proof that fresh data was
+served. Also inspect first successful reception, new-grant payload/BSR/padding,
+and trace losses. Preserving a stale SR may cause an extra new grant. A small
+LCID-4 MAC SDU alone does not prove IP payload: it may contain RLC control bytes.
+No claim is made that this low-frequency behavior explains most Pixel latency
+spikes. Rebuild/recreate the gNB at a planned deployment; no MEC/UE code changes
+are required. This change has not been deployed or tested on live radio traffic.
