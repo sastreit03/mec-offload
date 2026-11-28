@@ -1,5 +1,5 @@
 schema_version: 1
-campaign_name: 20261128-pilot-no-mps-gnb-logging
+campaign_name: 20261128-pilot-no-mps-sr-update
 campaign_seed: 20261123
 
 duration_s: 5
@@ -88,4 +88,4 @@ media:
 execution:
   randomize_order: true
   expected_scenarios: 8
-  checkpoint_database: runs/campaigns/20261128-pilot-no-mps-gnb-logging/state.sqlite3
+  checkpoint_database: runs/campaigns/20261128-pilot-no-mps-sr-update/state.sqlite3

@@ -37,9 +37,15 @@ Define the campaign on the **RAN Spark**. Use a new file in
 [`config/campaigns/`](../config/campaigns/) for each experiment design. Start
 from a schema-1 example supported by the current generator:
 
+Set the campaign name:
 ```bash
 cd ~/mec-offload-ad/multi-ue
 CAMPAIGN="my-campaign-v1"  # Replace with a unique descriptive name.
+```
+
+Copy a previous campaign yaml file:
+```bash
+cd ~/mec-offload-ad/multi-ue
 test ! -e "config/campaigns/${CAMPAIGN}.yaml" &&
   cp config/campaigns/20261119-pilot-no-mps-no-tracking.yaml \
      "config/campaigns/${CAMPAIGN}.yaml"
