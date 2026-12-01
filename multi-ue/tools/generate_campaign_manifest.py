@@ -213,9 +213,6 @@ def validate_config(config):
                 f"rotation {number} has unsupported applications: {sorted(unknown)}"
             )
 
-        if rotation["linux1"] != rotation["pixel1"]:
-            raise ValueError(f"rotation {number} must keep linux1 with pixel1")
-
         used_applications.update(rotation.values())
 
     if not used_applications:

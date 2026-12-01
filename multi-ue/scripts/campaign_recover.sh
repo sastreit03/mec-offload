@@ -6,6 +6,8 @@ set -u
 repo_root="${AETHEREDGE_REPO_ROOT:-$HOME/mec-offload-ad}"
 mec_host="${AETHEREDGE_MEC_HOST:-sstreit@192.168.71.130}"
 orin_host="${AETHEREDGE_ORIN_HOST:-srk@130.127.199.100}"
+desktop_ue_host="${AETHEREDGE_DESKTOP_UE_HOST:-oai@130.127.199.250}"
+linux_hosts=("$orin_host" "$desktop_ue_host")
 failed=0
 
 reason="${1:-unknown}"
@@ -35,11 +37,18 @@ if [[ "$gnb_running" != true || "$gnb_health" == unhealthy \
   || "$reason" == *"scheduling_counters_invalid"* \
   || "$reason" == *"control_unreachable"* ]]; then
   restart_gnb=true
-  # The Orin must be quiet throughout gNB startup, not restarted only afterward.
-  # Stop failure is fatal: proceeding could keep the gNB from stabilizing.
-  if ! timeout 90 ssh -o BatchMode=yes -o ConnectTimeout=5 "$orin_host" \
-    'python3 ~/mec-offload-ad/multi-ue/scripts/recover_orin.py --phase stop'; then
-    echo "Recovery aborted: could not stop the Orin softUE before restarting gNB" >&2
+  # Both Linux UEs must be quiet throughout gNB startup. Attempt every stop,
+  # but do not recreate the gNB if any host could not be stopped.
+  stop_failed=0
+  for host in "${linux_hosts[@]}"; do
+    if ! timeout 90 ssh -o BatchMode=yes -o ConnectTimeout=5 "$host" \
+      'python3 ~/mec-offload-ad/multi-ue/scripts/recover_orin.py --phase stop'; then
+      echo "Could not stop Linux softUE on $host" >&2
+      stop_failed=1
+    fi
+  done
+  if [[ "$stop_failed" != 0 ]]; then
+    echo "Recovery aborted: not all Linux UEs stopped; gNB was not restarted" >&2
     exit 1
   fi
   # The CIR loader resets to pass-through. The runner selects and verifies the
@@ -51,7 +60,7 @@ if [[ "$gnb_running" != true || "$gnb_health" == unhealthy \
     USER_ID="$(id -u)" GROUP_ID="$(id -g)" \
       docker compose --env-file ../b200/.env up -d --force-recreate oai-gnb
   ) || {
-    echo "Recovery aborted: gNB recreation failed; Orin softUE remains stopped" >&2
+    echo "Recovery aborted: gNB recreation failed; Linux softUEs remain stopped" >&2
     exit 1
   }
 
@@ -62,12 +71,17 @@ if [[ "$gnb_running" != true || "$gnb_health" == unhealthy \
     sleep 1
   done
   if [[ "$health" != healthy ]]; then
-    echo "Recovery aborted: gNB did not become healthy; Orin softUE remains stopped" >&2
+    echo "Recovery aborted: gNB did not become healthy; Linux softUEs remain stopped" >&2
     exit 1
   fi
-  # The existing Orin supervisor's argv preserves run-specific source/log paths.
-  timeout 180 ssh -o BatchMode=yes -o ConnectTimeout=5 "$orin_host" \
-    'python3 ~/mec-offload-ad/multi-ue/scripts/recover_orin.py --phase start' || failed=1
+  # Each host's saved supervisor argv preserves its own source/log paths.
+  for host in "${linux_hosts[@]}"; do
+    if ! timeout 180 ssh -o BatchMode=yes -o ConnectTimeout=5 "$host" \
+      'python3 ~/mec-offload-ad/multi-ue/scripts/recover_orin.py --phase start'; then
+      echo "Could not restart Linux softUE on $host" >&2
+      failed=1
+    fi
+  done
 fi
 
 if $restart_gnb \

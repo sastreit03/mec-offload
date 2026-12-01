@@ -222,15 +222,31 @@ def inventory(assets, android_prefix, linux_prefix):
             for item in assets
         ]
 
-    return {
+    result = {
         "schema_version": 1,
         "pools": {
             "pixel1": entries(android_prefix),
             "pixel2": entries(android_prefix),
             "pixel3": entries(android_prefix),
             "linux1": entries(linux_prefix),
+            "linux2": entries(linux_prefix),
         },
     }
+    validate_linux_pools(result["pools"])
+    return result
+
+
+def validate_linux_pools(pools):
+    """Require both Linux UEs to receive the same ordered media inventory."""
+    first, second = pools["linux1"], pools["linux2"]
+    if len(first) != len(second):
+        raise ValueError("linux1 and linux2 media pools have different lengths")
+    for index, (left, right) in enumerate(zip(first, second)):
+        for field in ("media_id", "path", "sha256", "source_frames"):
+            if field not in left or field not in right or left[field] != right[field]:
+                raise ValueError(
+                    f"linux1 and linux2 media entry {index} differs or is missing {field}"
+                )
 
 
 def main():
@@ -238,7 +254,12 @@ def main():
     sources = parser.add_mutually_exclusive_group(required=True)
     sources.add_argument("--archive")
     sources.add_argument("--source-dir")
-    parser.add_argument("--output", required=True)
+    parser.add_argument("--output", help="staging directory (required unless --inventory-only)")
+    parser.add_argument(
+        "--inventory-only",
+        action="store_true",
+        help="validate --source-dir in place and write only --inventory-output; no media copies or deletions",
+    )
     parser.add_argument("--count", type=int, default=42)
     parser.add_argument("--seed", type=int, default=20261028)
     parser.add_argument("--minimum-frames", type=int, default=1200)
@@ -263,12 +284,24 @@ def main():
     parser.add_argument("--linux-prefix", default="/datasets/campaign")
     args = parser.parse_args()
 
+    if args.inventory_only:
+        if not args.source_dir:
+            parser.error("--inventory-only requires --source-dir, not --archive")
+        if args.output:
+            parser.error("--output cannot be used with --inventory-only")
+    elif not args.output:
+        parser.error("--output is required unless --inventory-only is used")
+
     if args.segment_frames <= 0 or args.segments_per_video <= 0:
         parser.error("segment-frames and segments-per-video must be positive")
 
-    output = Path(args.output)
-    output.mkdir(parents=True, exist_ok=True)
-    if args.archive:
+    output = Path(args.output) if args.output else None
+    if output is not None:
+        output.mkdir(parents=True, exist_ok=True)
+    if args.inventory_only:
+        candidates = directory_candidates(args.source_dir, args.count, args.seed)
+        materialize = Path
+    elif args.archive:
         candidates = archive_candidates(args.archive, args.count, args.seed)
         materialize = lambda candidate: stage_archive_member(
             args.archive, candidate, output
@@ -307,12 +340,16 @@ def main():
                 )
         except (RuntimeError, subprocess.CalledProcessError, ValueError) as error:
             print(f"SKIP {path.name}: {error}", flush=True)
-            path.unlink(missing_ok=True)
+            if not args.inventory_only:
+                path.unlink(missing_ok=True)
             continue
         assets.append(
             {
                 "media_id": path.stem,
-                "filename": path.name,
+                "filename": (
+                    path.relative_to(args.source_dir).as_posix()
+                    if args.inventory_only else path.name
+                ),
                 "sha256": sha256(path),
                 "source_frames": metadata["source_frames"],
                 "codec_name": metadata.get("codec_name"),
@@ -332,7 +369,7 @@ def main():
 
     # Remove files left by an interrupted or superseded staging attempt.
     accepted = {item["filename"] for item in assets}
-    for path in output.iterdir():
+    for path in output.iterdir() if output is not None else ():
         if path.is_file() and path.suffix.lower() in VIDEO_SUFFIXES:
             if path.name not in accepted:
                 path.unlink()
@@ -353,12 +390,13 @@ def main():
         },
         "assets": assets,
     }
-    (output / "canonical-media.yaml").write_text(
-        yaml.safe_dump(canonical, sort_keys=False)
-    )
-    (output / "SHA256SUMS").write_text(
-        "".join(f"{item['sha256']}  {item['filename']}\n" for item in assets)
-    )
+    if output is not None:
+        (output / "canonical-media.yaml").write_text(
+            yaml.safe_dump(canonical, sort_keys=False)
+        )
+        (output / "SHA256SUMS").write_text(
+            "".join(f"{item['sha256']}  {item['filename']}\n" for item in assets)
+        )
     inventory_path = Path(args.inventory_output)
     inventory_path.parent.mkdir(parents=True, exist_ok=True)
     inventory_path.write_text(
@@ -367,7 +405,7 @@ def main():
             sort_keys=False,
         )
     )
-    print(f"validated {len(assets)} videos in {output}")
+    print(f"validated {len(assets)} videos in {args.source_dir if args.inventory_only else output}")
     print(f"wrote {inventory_path}")
 
 

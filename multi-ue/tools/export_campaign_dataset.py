@@ -59,7 +59,7 @@ def context(record):
 
 def ue_kind(alias):
     """Return the device class encoded by the immutable campaign aliases."""
-    if alias == "linux1":
+    if alias and alias.startswith("linux"):
         return "linux"
     if alias and alias.startswith("pixel"):
         return "android"
