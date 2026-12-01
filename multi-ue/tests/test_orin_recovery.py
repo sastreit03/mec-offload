@@ -112,3 +112,37 @@ exit 0
         assert result.returncode == 0, result.stderr
         assert stop < recreate[0] < start[0]
         assert any("State.Health.Status" in line for line in lines[recreate[0]+1:start[0]])
+
+
+@pytest.mark.parametrize('saved_launch', [False, True])
+def test_absent_container_stop_and_start_are_noops(tmp_path, monkeypatch, saved_launch):
+    monkeypatch.setattr(module, 'STATE', tmp_path / 'launch.json')
+    def find():
+        if saved_launch:
+            return None, dict(argv=['supervisor'], cwd='/repo', env={})
+        raise RuntimeError("No client supervisor or saved launch; start supervisor first")
+    monkeypatch.setattr(module, 'find_launch', find)
+    calls = []
+    def run(argv, **kwargs):
+        calls.append(argv)
+        if argv[1] == 'inspect':
+            raise subprocess.CalledProcessError(1, argv)
+        assert argv[1] == 'ps' and kwargs['check']
+        return SimpleNamespace(stdout='unrelated-container\n')
+    monkeypatch.setattr(module.subprocess, 'run', run)
+    module.main(['--phase', 'stop'])
+    before = list(calls)
+    module.main(['--phase', 'start'])
+    assert calls == before
+    assert json.loads(module.STATE.read_text())['container_absent'] is True
+
+
+def test_docker_failure_is_not_treated_as_absent(tmp_path, monkeypatch):
+    monkeypatch.setattr(module, 'STATE', tmp_path / 'launch.json')
+    monkeypatch.setattr(module, 'find_launch', lambda: (None, dict(argv=['s'], env={})))
+    def fail(argv, **kwargs):
+        raise subprocess.CalledProcessError(1, argv)
+    monkeypatch.setattr(module.subprocess, 'run', fail)
+    with pytest.raises(subprocess.CalledProcessError):
+        module.main(['--phase', 'stop'])
+    assert not json.loads(module.STATE.read_text()).get('container_absent')

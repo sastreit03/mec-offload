@@ -40,7 +40,9 @@ def find_launch():
     if matches:
         return matches[0]
     if STATE.exists():
-        return None, json.loads(STATE.read_text())
+        launch = json.loads(STATE.read_text())
+        if not launch.get("container_absent"):
+            return None, launch
     raise RuntimeError("No client supervisor or saved launch; start the supervisor with this run's arguments first")
 
 
@@ -51,10 +53,22 @@ def main(argv=None):
     if phase == "start":
         # Starting after a separate stop must use the launch saved by that stop.
         launch = json.loads(STATE.read_text())
+        if launch.get("container_absent"):
+            print("Orin softUE was absent before recovery; nothing to start", flush=True)
+            return
         env = dict(os.environ, **launch.get("env", {}))
         start(launch, env, env.get("SOFTUE_CONTAINER", "oai-nr-ue"))
         return
-    pid, launch = find_launch()
+    try:
+        pid, launch = find_launch()
+    except RuntimeError as error:
+        if not str(error).startswith("No client supervisor or saved launch;"):
+            raise
+        container = os.environ.get("SOFTUE_CONTAINER", "oai-nr-ue")
+        if phase != "stop" or not confirmed_absent(container):
+            raise
+        save_absent(container)
+        return
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(launch, indent=2))
     env = dict(os.environ, **launch.get("env", {}))
@@ -71,8 +85,16 @@ for p in Path('/proc').iterdir():
    os.kill(int(p.name),signal.SIGTERM)
  except (OSError,ValueError,IndexError): pass
 '''
-    running = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", container],
-                             check=True, capture_output=True, text=True).stdout.strip()
+    try:
+        running = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", container],
+                                 check=True, capture_output=True, text=True).stdout.strip()
+    except subprocess.CalledProcessError:
+        # A missing container is already quiet. A failed daemon/permission check
+        # is not evidence of absence and must still abort gNB recovery.
+        if phase != "stop" or pid is not None or not confirmed_absent(container):
+            raise
+        save_absent(container)
+        return
     if running == "true":
         subprocess.run(["docker", "exec", container, "python3", "-c", stop_client], check=True, timeout=10)
     if pid:
@@ -88,6 +110,18 @@ for p in Path('/proc').iterdir():
         print("Orin softUE and client stopped; launch arguments saved", flush=True)
         return
     start(launch, env, container)
+
+
+def confirmed_absent(container):
+    names = subprocess.run(["docker", "ps", "-a", "--format", "{{.Names}}"],
+                           check=True, capture_output=True, text=True).stdout.splitlines()
+    return container not in names
+
+
+def save_absent(container):
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(dict(container_absent=True, env={"SOFTUE_CONTAINER": container})))
+    print(f"Orin container {container} is absent; nothing to stop or restart", flush=True)
 
 
 def start(launch, env, container):
