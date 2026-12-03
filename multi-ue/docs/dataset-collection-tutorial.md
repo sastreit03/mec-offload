@@ -384,7 +384,7 @@ import hashlib
 from pathlib import Path
 import yaml
 
-inventory = yaml.safe_load(Path('config/campaigns/media-inventory-v2.yaml').read_text())
+inventory = yaml.safe_load(Path('config/campaigns/media-inventory-pilot-linux.yaml').read_text())
 source = Path('datasets/campaign-v2')
 verified = {}
 for alias, assets in inventory['pools'].items():
@@ -439,7 +439,7 @@ chosen above. These shell variables are reused in the inspection commands:
 ```bash
 cd ~/mec-offload-ad/multi-ue
 #CAMPAIGN="my-campaign-v1"  # Replace with your campaign_name.
-INVENTORY="config/campaigns/media-inventory-v2.yaml"
+INVENTORY="config/campaigns/media-inventory-pilot-linux.yaml"
 CAMPAIGN_DIR="${PWD}/runs/campaigns/${CAMPAIGN}"
 
 if [ -e "$CAMPAIGN_DIR" ]; then
@@ -814,7 +814,7 @@ profile filename to the one selected in `mec.collection.yaml`:
 
 ```bash
 cd ~/mec-offload-ad/multi-ue
-MEC_HOST=sstreit@192.168.71.130
+MEC_HOST=spark-core
 PROFILE=profiles.collection.yaml
 scp "$MEC_HOST:~/mec-offload-ad/multi-ue/config/$PROFILE" config/
 scp "$MEC_HOST:~/mec-offload-ad/multi-ue/config/mec.collection.yaml" config/
