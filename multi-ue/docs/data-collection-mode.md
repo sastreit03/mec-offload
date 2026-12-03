@@ -38,7 +38,8 @@ frame, but lateness alone is not a failure. Results are returned even after
 the nominal SLO.
 
 Queue bounds remain resource-safety controls rather than expected loss
-mechanisms. They must be sized for the bounded five-second offered load. If a
+mechanisms. They must be sized for the full seven-second offered load plus stop-command
+delay, rather than only the four-second export window. If a
 hard bound or drain watchdog is reached, the entire scenario is invalid and
 the reason is recorded instead of silently treating the loss as normal data.
 
@@ -81,9 +82,11 @@ CUDA priority and both schedulers are fixed. The selected design contains
 - four common DNN/bitrate tiers; and
 - separate one-UE and four-UE cases.
 
-This is `111 × 3 × 4 × 2 = 2,664`. At five seconds of offered media per
-scenario, the minimum media time is 13,320 seconds (3.7 hours), excluding
-attachment, settling, draining, validation, and transitions.
+This is `111 × 3 × 4 × 2 = 2,664`. The four-second export window `[2 s, 6 s)`
+provides `2,664 × 4 = 10,656` seconds (2.96 hours) of retained scenario
+windows. Collection still runs for seven seconds per scenario, so the minimum
+collection time is `2,664 × 7 = 18,648` seconds (5.18 hours), excluding
+attachment, settling, stop-command delay, draining, validation, and transitions.
 
 The three statistical-channel speeds are 0, 1, and 10 m/s, and the
 `delay_spread_ns` values are RMS delay spreads of 0, 100, and 300 ns. The SRK
@@ -189,7 +192,7 @@ Exporter validation uses terminal outcome totals from accepted attempt evidence,
 not the manifest's historical fixed frame count; sent/received counts appear in
 `videos.csv`. Source files must contain enough frames after the assigned start
 position for seven seconds plus stop-command delay. Existing 150-frame segment
-validation alone does not establish that. Export selects the middle five seconds
+validation alone does not establish that. Export selects the middle four seconds
 of each accepted attempt using MEC first-packet arrival time, as described below.
 
 The arm payload also carries the complete per-UE assignment. Each UE registers
@@ -292,9 +295,9 @@ utilization does not measure individual CUDA-stream or kernel residency.
 
 ## Joined campaign export
 
-Frame rows are selected from `[1 s, 6 s)` relative to the accepted attempt's
+Frame rows are selected from `[2 s, 6 s)` relative to the accepted attempt's
 `release.start_monotonic_ns`, using `first_packet_monotonic_ns` from the same MEC
-clock. Exactly 1 second is included and exactly 6 seconds is excluded. Selected
+clock. Exactly 2 seconds is included and exactly 6 seconds is excluded. Selected
 frames retain their outcomes and complete processing measurements, even when
 processing finishes later. Timestamped failed frames remain eligible. Frames
 without a usable arrival timestamp are excluded and counted as `unknown_window`
@@ -415,11 +418,14 @@ scenario start resets this count, not passing preflight or preparing the UEs.
 The count applies across scenarios during one runner process; existing
 checkpoints and accepted data remain available when the runner is relaunched.
 
-When recovery recreates the gNB, it also uses SSH to restart Orin's client and
+When recovery recreates the gNB, it first uses SSH to stop both Linux UEs and
+aborts if either stop fails. After the gNB becomes healthy, it restarts each
 existing `oai-nr-ue` container, waits for the tunnel address through the existing
-route helper, then relaunches the supervisor. The destination defaults to
-`srk@130.127.199.100` (`AETHEREDGE_ORIN_HOST` overrides it). Authentication must
-work noninteractively from the runner host. The supervisor records its exact
+route helper, then relaunches that host's supervisor. The destinations default to
+`srk@130.127.199.100` (`ORIN_HOST` overrides it) and `oai@130.127.199.250`
+(`DESKTOP_UE_HOST` overrides it; use `pc3-desktop-ue` for the desktop SSH alias).
+Authentication must work noninteractively from the runner host to both UEs.
+Each supervisor records its exact
 argv and selected environment in `runs/softue-client-launch.json`; recovery can
 also discover a running supervisor's argv. This preserves run-specific media,
 alias, and log paths without guessing. If neither is available, recovery fails

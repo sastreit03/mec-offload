@@ -206,7 +206,7 @@ class Runner:
         for hook in self.args.recovery_hook:
             try:
                 environment = os.environ.copy()
-                environment["AETHEREDGE_CAMPAIGN_DIR"] = str(
+                environment["CAMPAIGN_DIR"] = str(
                     Path(self.args.output).resolve()
                 )
                 subprocess.run(

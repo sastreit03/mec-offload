@@ -3,10 +3,10 @@
 # scenario with a new attempt ID after this hook; it never changes the manifest.
 set -u
 
-repo_root="${AETHEREDGE_REPO_ROOT:-$HOME/mec-offload-ad}"
-mec_host="${AETHEREDGE_MEC_HOST:-sstreit@192.168.71.130}"
-orin_host="${AETHEREDGE_ORIN_HOST:-srk@130.127.199.100}"
-desktop_ue_host="${AETHEREDGE_DESKTOP_UE_HOST:-oai@130.127.199.250}"
+repo_root="${REPO_ROOT:-$HOME/mec-offload-ad}"
+mec_host="${MEC_HOST:-sstreit@192.168.71.130}"
+orin_host="${ORIN_HOST:-srk@130.127.199.100}"
+desktop_ue_host="${DESKTOP_UE_HOST:-oai@130.127.199.250}"
 linux_hosts=("$orin_host" "$desktop_ue_host")
 failed=0
 
@@ -16,7 +16,7 @@ attempt_id="${3:-unknown-attempt}"
 echo "Campaign recovery: scenario=$scenario_id attempt=$attempt_id reason=$reason"
 
 # Preserve RAN evidence before Compose can restart or recreate the gNB.
-campaign_dir="${AETHEREDGE_CAMPAIGN_DIR:-$repo_root/multi-ue/runs/campaigns/aetheredge-fixed-policy-v1}"
+campaign_dir="${CAMPAIGN_DIR:-$repo_root/multi-ue/runs/campaigns/aetheredge-fixed-policy-v1}"
 recovery_dir="$campaign_dir/recovery/$scenario_id/$attempt_id"
 mkdir -p "$recovery_dir"
 docker inspect oai-gnb >"$recovery_dir/oai-gnb-inspect.json" 2>&1 || true

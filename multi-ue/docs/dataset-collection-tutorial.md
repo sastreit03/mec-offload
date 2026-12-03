@@ -1,8 +1,7 @@
 # Dataset collection tutorial
 
-This tutorial describes campaign setup using `multi-ue`. The **MEC
-Spark** hosts the core network and MEC server. The **RAN Spark** hosts the gNB,
-EdgeRIC, and campaign runner. The clients are three Pixel 7s and the Orin softUE.
+This tutorial describes campaign setup using `multi-ue`. The **MEC Spark** hosts the core network and MEC server. The **RAN Spark** hosts the gNB,
+EdgeRIC, and campaign runner. The clients are three Pixel 7s, the Orin softUE, and a desktop softUE.
 
 ## 1. Set a fresh MEC run ID
 
@@ -40,14 +39,46 @@ from a schema-1 example supported by the current generator:
 Set the campaign name:
 ```bash
 cd ~/mec-offload-ad/multi-ue
-CAMPAIGN="my-campaign-v1"  # Replace with a unique descriptive name.
+export CAMPAIGN="my-campaign-v1"  # Replace with a unique descriptive name.
+export PREV_YAML="previous-campaign-yaml"
+export RUN_ID="${CAMPAIGN}-collection"
+```
+
+### Export `CAMPAIGN` and `RUN_ID` to other hosts
+
+```bash
+export MEC_HOST="spark-core"
+export ORIN_HOST="orin-ue"
+export DESKTOP_UE_HOST="pc3-desktop-ue"
+
+: "${CAMPAIGN:?Set CAMPAIGN first}"
+: "${RUN_ID:?Set RUN_ID first}"
+
+mkdir -p ~/.config/mec-offload-ad
+
+printf 'export CAMPAIGN=%q\nexport RUN_ID=%q\n' \
+  "$CAMPAIGN" "$RUN_ID" \
+  > ~/.config/mec-offload-ad/current-campaign.sh
+
+for host in "$MEC_HOST" "$ORIN_HOST" "$DESKTOP_UE_HOST"; do
+  ssh "$host" 'mkdir -p ~/.config/mec-offload-ad' &&
+  scp ~/.config/mec-offload-ad/current-campaign.sh \
+    "${host}:.config/mec-offload-ad/current-campaign.sh" ||
+    break
+done
+```
+
+Then, in each **MEC/UE host** terminal
+```bash
+source ~/.config/mec-offload-ad/current-campaign.sh
+printf 'CAMPAIGN=%s\nRUN_ID=%s\n' "$CAMPAIGN" "$RUN_ID"
 ```
 
 Copy a previous campaign yaml file:
 ```bash
 cd ~/mec-offload-ad/multi-ue
 test ! -e "config/campaigns/${CAMPAIGN}.yaml" &&
-  cp config/campaigns/20261119-pilot-no-mps-no-tracking.yaml \
+  cp config/campaigns/${PREV_YAML} \
      "config/campaigns/${CAMPAIGN}.yaml"
 ```
 
@@ -129,9 +160,11 @@ application_rotations:
 ```
 
 Keep the desired rotations; their list indices become rotation IDs. Only the
-aliases in the selected UE set transmit. The current validator requires each
-rotation to cover detection, tracking, and segmentation and requires `linux1`
-to match `pixel1`. Other assignment patterns require generator changes.
+aliases in the selected UE set transmit. The validator requires each rotation
+to assign every declared UE a supported application; it does not require all
+three applications or a `linux1`/`pixel1` pairing. For a two-Linux-UE campaign,
+declare `linux1` and `linux2`, put both in the selected UE set, and assign both
+aliases in every rotation.
 
 Do not duplicate identical rotations to simulate repeated trials: rotations
 represent application assignments, not repetition identifiers.
@@ -307,7 +340,7 @@ at least C × A available segments per UE. These are generator requirements,
 not proof that a selected segment is long enough for runtime transmission.
 
 The MEC currently issues stop seven seconds after release and then drains.
-Export selects arrivals in `[1 s, 6 s)` relative to MEC release. `duration_s`
+Export selects arrivals in `[2 s, 6 s)` relative to MEC release. `duration_s`
 and the manifest's historical frame count do not change this timer. Sources
 must have enough remaining video for the entire transmission plus stop-command
 delay; a 150-frame extract is insufficient at 30 FPS. Reusing source content
@@ -407,7 +440,7 @@ chosen above. These shell variables are reused in the inspection commands:
 cd ~/mec-offload-ad/multi-ue
 #CAMPAIGN="my-campaign-v1"  # Replace with your campaign_name.
 INVENTORY="config/campaigns/media-inventory-v2.yaml"
-CAMPAIGN_DIR="runs/campaigns/${CAMPAIGN}"
+CAMPAIGN_DIR="${PWD}/runs/campaigns/${CAMPAIGN}"
 
 if [ -e "$CAMPAIGN_DIR" ]; then
   echo "Output already exists; inspect it instead of regenerating: $CAMPAIGN_DIR"
@@ -1065,6 +1098,18 @@ cd ~/mec-offload-ad/multi-ue
   --preview-port 0
 ```
 
+Start in a dedicated **desktop UE** terminal with the current campaign's log path:
+
+```bash
+cd ~/mec-offload-ad/multi-ue
+#CAMPAIGN=my-new-campaign  # Replace with the campaign directory name you are starting.
+./scripts/softue-client-supervisor.sh \
+  --ue-alias linux2 \
+  --source-dir /datasets/campaign-v2 \
+  --logs "/multi-ue/runs/$CAMPAIGN/ue/linux2" \
+  --preview-port 0
+```
+
 The log path is inside the container and must map to writable host storage.
 Preview is disabled to avoid extra work during collection. The client waits
 for MEC scenario assignments and start/stop commands; launching it does not
@@ -1131,24 +1176,31 @@ campaign. Substitute the actual campaign name and SSH destinations:
 
 ```bash
 cd ~/mec-offload-ad/multi-ue
-export AETHEREDGE_CAMPAIGN_DIR="$PWD/runs/campaigns/$CAMPAIGN"
-export AETHEREDGE_MEC_HOST=sstreit@192.168.71.130
-export AETHEREDGE_ORIN_HOST=srk@130.127.199.100
+export CAMPAIGN_DIR="$PWD/runs/campaigns/$CAMPAIGN"
+export MEC_HOST=spark-core
+export ORIN_HOST=orin-ue
+export DESKTOP_UE_HOST="pc3-desktop-ue"
 
-ssh -o BatchMode=yes -o ConnectTimeout=5 "$AETHEREDGE_MEC_HOST" \
+ssh -o BatchMode=yes -o ConnectTimeout=5 "$MEC_HOST" \
   'hostname; docker inspect multi-ue-mec --format "{{.State.Running}}"'
 
-ssh -o BatchMode=yes -o ConnectTimeout=5 "$AETHEREDGE_ORIN_HOST" \
-  'hostname; docker inspect oai-nr-ue --format "{{.State.Running}}"; test -r ~/mec-offload-ad/multi-ue/runs/softue-client-launch.json && echo supervisor-launch-record-present'
+ssh -o BatchMode=yes -o ConnectTimeout=5 "$ORIN_HOST" \
+  'hostname && docker inspect oai-nr-ue --format "{{.State.Running}}" && test -r ~/mec-offload-ad/multi-ue/runs/softue-client-launch.json && echo supervisor-launch-record-present'
+
+ssh -o BatchMode=yes -o ConnectTimeout=5 "$DESKTOP_UE_HOST" \
+  'hostname && docker inspect oai-nr-ue --format "{{.State.Running}}" && test -r ~/mec-offload-ad/multi-ue/runs/softue-client-launch.json && echo supervisor-launch-record-present'
 
 curl --fail --silent --show-error --max-time 10 \
   http://192.168.71.142:8765/readyz | python3 -m json.tool
 ```
 
-Both SSH checks must work without interactive authentication, Docker access
-must succeed, and the MEC control-side readiness endpoint must report ready.
-The normal Orin supervisor writes the launch record that preserves the source,
-alias, and log arguments during recovery. If authentication fails, fix SSH
+All three SSH checks must work without interactive authentication, Docker access
+must succeed and report `true`, and the MEC control-side readiness endpoint must
+report ready. Both Linux hosts must print `supervisor-launch-record-present`.
+Each Linux supervisor writes its own launch record that preserves the source,
+alias (`linux1` or `linux2`), and log arguments during recovery. Both hosts must
+have the current `multi-ue/scripts/recover_orin.py`; despite its filename, this
+helper also restarts the desktop's existing container. If authentication fails, fix SSH
 access or set the correct destination before running. The earlier client
 association check does not establish SSH access.
 
@@ -1160,15 +1212,16 @@ hosts and campaign evidence directory.
 ## 20. Run and validate one initial scenario
 
 Use the **RAN Spark** terminal with the recovery environment variables and,
-if needed, SSH agent loaded. Keep the Pixel apps foregrounded and the Orin
-supervisor running. Set `CAMPAIGN` to the campaign being collected. Select one
-pending single-UE scenario from the immutable manifest:
+if needed, SSH agent loaded. Keep participating Pixel apps foregrounded and
+both Linux UE supervisors running. Set `CAMPAIGN` to the campaign being collected.
+Prefer a pending single-UE scenario; if the campaign defines no single-UE set,
+select its first pending scenario (including two-Linux-UE campaigns):
 
 ```bash
 cd ~/mec-offload-ad/multi-ue
-export AETHEREDGE_CAMPAIGN_DIR="$PWD/runs/campaigns/$CAMPAIGN"
+export CAMPAIGN_DIR="$PWD/runs/campaigns/$CAMPAIGN"
 
-SCENARIO_ID="$(python3 - "$AETHEREDGE_CAMPAIGN_DIR" <<'PY'
+SCENARIO_ID="$(python3 - "$CAMPAIGN_DIR" <<'PY'
 import json
 import sqlite3
 import sys
@@ -1180,9 +1233,13 @@ database = root / 'state.sqlite3'
 if database.exists():
     with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True) as db:
         states = dict(db.execute('SELECT scenario_id, status FROM scenarios'))
-for line in (root / 'scenarios.jsonl').read_text().splitlines():
-    scenario = json.loads(line)
-    if len(scenario['ues']) == 1 and states.get(scenario['scenario_id'], 'pending') == 'pending':
+scenarios = [json.loads(line) for line in
+             (root / 'scenarios.jsonl').read_text().splitlines() if line.strip()]
+has_single_ue = any(len(scenario['ues']) == 1 for scenario in scenarios)
+for scenario in scenarios:
+    if has_single_ue and len(scenario['ues']) != 1:
+        continue
+    if states.get(scenario['scenario_id'], 'pending') == 'pending':
         print(scenario['scenario_id'])
         break
 PY
@@ -1191,11 +1248,10 @@ echo "Selected scenario: $SCENARIO_ID"
 ```
 
 If no ID is printed, stop and inspect checkpoint states; do not reset the
-database. For a campaign without a single-UE set, select a pending scenario
-from the intended set instead. Display the selected assignment before running:
+database. Display the selected assignment and confirm its UE set before running:
 
 ```bash
-python3 - "$AETHEREDGE_CAMPAIGN_DIR/scenarios.jsonl" "$SCENARIO_ID" <<'PY'
+python3 - "$CAMPAIGN_DIR/scenarios.jsonl" "$SCENARIO_ID" <<'PY'
 import json
 import sys
 with open(sys.argv[1]) as stream:
@@ -1210,7 +1266,7 @@ For a physical-RF campaign, run without `--trace-bank`:
 ```bash
 if [ -n "$SCENARIO_ID" ]; then
   ../gnb-core/env/bin/python tools/run_campaign.py \
-    --campaign-dir "$AETHEREDGE_CAMPAIGN_DIR" \
+    --campaign-dir "$CAMPAIGN_DIR" \
     --scenario-id "$SCENARIO_ID"
 fi
 ```
@@ -1262,7 +1318,7 @@ campaign's `runner-events.jsonl` with `tail -f` if needed.
 After the runner returns, inspect its checkpoint:
 
 ```bash
-python3 - "$AETHEREDGE_CAMPAIGN_DIR/state.sqlite3" "$SCENARIO_ID" <<'PY'
+python3 - "$CAMPAIGN_DIR/state.sqlite3" "$SCENARIO_ID" <<'PY'
 import sqlite3
 import sys
 from pathlib import Path
@@ -1292,9 +1348,9 @@ running. Run the campaign **without `--scenario-id`**:
 
 ```bash
 cd ~/mec-offload-ad/multi-ue
-# Set AETHEREDGE_CAMPAIGN_DIR to the campaign directory used in step 20}"
+# Set CAMPAIGN_DIR to the campaign directory used in step 20}"
 ../gnb-core/env/bin/python tools/run_campaign.py \
-  --campaign-dir "$AETHEREDGE_CAMPAIGN_DIR"
+  --campaign-dir "$CAMPAIGN_DIR"
 ```
 
 This command uses the existing manifest and checkpoint and skips scenarios
@@ -1309,7 +1365,7 @@ then explicitly retry them with:
 
 ```bash
 ../gnb-core/env/bin/python tools/run_campaign.py \
-  --campaign-dir "$AETHEREDGE_CAMPAIGN_DIR" \
+  --campaign-dir "$CAMPAIGN_DIR" \
   --retry-failed
 ```
 
@@ -1324,21 +1380,20 @@ campaign, clear app data, regenerate the manifest, or delete failed attempts
 before collecting evidence. Keep raw evidence separate from derived reports.
 All commands below run on **RAN Spark**, including the SSH/SCP commands.
 
-Set the campaign directory name, MEC `run_id`, and Orin log-directory name
+Set the campaign directory name, MEC `run_id`, and both Linux UE log-directory names
 explicitly. They can differ: the MEC run ID comes from the configuration used
-for this run; the Orin directory comes from its supervisor's `--logs` argument.
-Do not infer either from the manifest campaign ID when analyzing a copied repeat.
+for this run; each Linux UE directory comes from its supervisor's `--logs` argument.
+Do not infer these from the manifest campaign ID when analyzing a copied repeat.
 
 ```bash
 cd ~/mec-offload-ad/multi-ue
-#export CAMPAIGN=20261119-pilot-no-mps-no-tracking  # Replace for each campaign.
-export RUN_ID=20261119-pilot-no-mps-no-tracking-collection
-export ORIN_LOG_CAMPAIGN="$CAMPAIGN"  # Change if its supervisor used another path.
+export HOST_UE_LOG_CAMPAIGN="$CAMPAIGN"  # Change if its supervisor used another path.
 export MEC_HOST=sstreit@192.168.71.130
 export ORIN_HOST=orin-ue
+export DESKTOP_UE_HOST="pc3-desktop-ue"
 export REVIEW="$PWD/runs/campaigns/$CAMPAIGN/diagnostics"
 
-mkdir -p "$REVIEW"/{ran,mec,orin,pixel,software}
+mkdir -p "$REVIEW"/{ran,mec,orin,ue,pixel,software}
 cat "runs/campaigns/$CAMPAIGN/runner-status.json"
 python3 - <<'PY'
 import os
@@ -1504,6 +1559,8 @@ Broad container logs and full configuration trees are not collected here.
 
 ### Pixel evidence
 
+Skip this subsection when the campaign has no Pixel UEs.
+
 For **Termux**, use the ADB-forwarded download below from the **RAN Spark**;
 no copy command needs to be typed on the phone. It requires the updated
 `ue/termux/app.py` with `/api/events` on the handset. Leave the Termux service
@@ -1591,7 +1648,9 @@ matching event types here; analysis later selects accepted attempts and frames.
 
 ### Orin evidence
 
-Check the saved launch record to confirm `ORIN_LOG_CAMPAIGN` matches the actual
+Collect this subsection when `linux1` participates in the campaign.
+
+Check the saved launch record to confirm `HOST_UE_LOG_CAMPAIGN` matches the actual
 `--logs` path. Collect its filtered event file and saved launch arguments only;
 do not copy identity or receipt databases.
 
@@ -1601,7 +1660,7 @@ ssh "$ORIN_HOST" \
 
 mkdir -p "$REVIEW/orin/linux1"
 ORIN_CAPTURE="$(mktemp -d)"
-if scp "${ORIN_HOST}:~/mec-offload-ad/multi-ue/runs/${ORIN_LOG_CAMPAIGN}/ue/linux1/events.jsonl" \
+if scp "${ORIN_HOST}:~/mec-offload-ad/multi-ue/runs/${HOST_UE_LOG_CAMPAIGN}/ue/linux1/events.jsonl" \
     "$ORIN_CAPTURE/events.jsonl" && \
    python3 tools/filter_run_events.py "$ORIN_CAPTURE/events.jsonl" \
     "$REVIEW/orin/linux1/events.jsonl"; then
@@ -1614,9 +1673,42 @@ scp "${ORIN_HOST}:~/mec-offload-ad/multi-ue/runs/softue-client-launch.json" \
   "$REVIEW/orin/"
 ```
 
+### Desktop Linux UE evidence
+
+Collect this subsection when `linux2` participates in the campaign. Check its
+saved launch record independently: `HOST_UE_LOG_CAMPAIGN` must match its
+actual `--logs` path. The commands below assume that path ends in
+`/multi-ue/runs/${HOST_UE_LOG_CAMPAIGN}/ue/linux2`; adjust the SCP source if
+the desktop was launched with another layout. Copy only the filtered event
+file and saved launch arguments, not identity or receipt databases.
+
+Use `diagnostics/ue/linux2/`, which the analyzer already supports, to keep the
+desktop evidence separate from the Orin evidence.
+
+```bash
+ssh "$DESKTOP_UE_HOST" \
+  'python3 -m json.tool ~/mec-offload-ad/multi-ue/runs/softue-client-launch.json'
+
+mkdir -p "$REVIEW/ue/linux2"
+DESKTOP_UE_CAPTURE="$(mktemp -d)"
+if scp "${DESKTOP_UE_HOST}:~/mec-offload-ad/multi-ue/runs/${HOST_UE_LOG_CAMPAIGN}/ue/linux2/events.jsonl" \
+    "$DESKTOP_UE_CAPTURE/events.jsonl" && \
+   python3 tools/filter_run_events.py "$DESKTOP_UE_CAPTURE/events.jsonl" \
+    "$REVIEW/ue/linux2/events.jsonl"; then
+  rm "$DESKTOP_UE_CAPTURE/events.jsonl"
+  rmdir "$DESKTOP_UE_CAPTURE"
+else
+  echo "Collection failed; inspect temporary files in $DESKTOP_UE_CAPTURE"
+fi
+scp "${DESKTOP_UE_HOST}:~/mec-offload-ad/multi-ue/runs/softue-client-launch.json" \
+  "$REVIEW/ue/linux2/"
+```
+
 ### Validate the copied event files
 
-Check required files are nonempty and parse as JSON Lines. A parse failure may
+Check required files are nonempty and parse as JSON Lines. UE files are required
+only for aliases present in the manifest, so a Linux-only campaign does not
+require Pixel evidence. A parse failure may
 indicate a failed copy or an incomplete final line from a live writer; recopy
 and inspect rather than silently discarding evidence.
 
@@ -1626,9 +1718,19 @@ import json
 import os
 from pathlib import Path
 root = Path(os.environ['REVIEW'])
-paths = [root / 'pixel' / alias / 'events.jsonl'
-         for alias in ('pixel1', 'pixel2', 'pixel3')]
-paths += [root / 'orin/linux1/events.jsonl']
+with (root.parent / 'scenarios.jsonl').open() as stream:
+    aliases = {ue['ue_alias'] for line in stream if line.strip()
+               for ue in json.loads(line)['ues']}
+paths = []
+for alias in sorted(aliases):
+    if alias == 'linux1':
+        paths.append(root / 'orin/linux1/events.jsonl')
+    elif alias == 'linux2':
+        paths.append(root / 'ue/linux2/events.jsonl')
+    elif alias in ('pixel1', 'pixel2', 'pixel3'):
+        paths.append(root / 'pixel' / alias / 'events.jsonl')
+    else:
+        raise SystemExit(f'No evidence path configured for UE alias: {alias}')
 paths += [root / 'mec' / name
           for name in ('events.jsonl', 'jobs.jsonl')]
 edgeric = list((root / 'ran').glob('*/events.jsonl'))
@@ -1657,8 +1759,8 @@ PY
 
 Successful parsing is a transfer check, not a completeness audit. Analysis must
 verify accepted-attempt coverage and join UE transmissions/receipts with MEC
-jobs. Split single-UE and four-UE scenarios using the manifest. For the canonical
-collection window, select frames whose first MEC packet arrival is in `[1 s,
+jobs. Separate UE-set scenarios using the manifest, including two-Linux-UE runs. For the canonical
+collection window, select frames whose first MEC packet arrival is in `[2 s,
 6 s)` after the MEC scenario release, retaining later result receipts. Count
 unknown window membership and missing receipts explicitly. The exporter’s
 window rule is in [`export_campaign_dataset.py`](../tools/export_campaign_dataset.py).
@@ -1702,7 +1804,7 @@ Outputs go to `runs/campaigns/$CAMPAIGN/diagnostics/results/`:
 Groups use exact participating UE aliases, so different combinations with the
 same UE count remain separate. Group membership is listed in the JSON and
 Markdown. Statistics include only the checkpoint's selected valid attempts.
-Frame selection requires MEC first-packet arrival in `[1 s, 6 s)` and a
+Frame selection requires MEC first-packet arrival in `[2 s, 6 s)` and a
 successful MEC WebSocket send at or before 6 s, relative to MEC release.
 The analyzer requires `diagnostics/mec/events.jsonl` to match `send_attempt`
 records by result ID and scenario/attempt. Results sent after the cutoff or

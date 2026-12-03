@@ -8,6 +8,7 @@ This repository, normally checked out at `~/mec-offload-ad`, implements a multi-
 - **MEC Spark:** NVIDIA DGX Spark (`spark-9d60`), running the MEC server and OAI 5G core network. The two Sparks are connected by a **QSFP cable**.
 - **Three Google Pixel 7 UEs:** aliases `pixel1`, `pixel2`, and `pixel3`; each runs the Android video client over its cellular connection.
 - **NVIDIA Jetson Orin:** alias `linux1`; runs the OAI software UE and Linux video client. The client uses the software UE's cellular network interface.
+- **PC3 Desktop:** alias `linux2`; runs OAI software UE and Linux video client. The client uses the software UE's cellular network interface.
 
 The pilot campaigns use physical RF, without a channel emulator. The repository also contains channel-emulation support; use the selected campaign configuration to determine whether it is enabled.
 

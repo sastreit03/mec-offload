@@ -599,7 +599,7 @@ def select_export_window(db, states):
         start = evidence.get("release", {}).get("start_monotonic_ns")
         if type(start) is not int or start < 0:
             raise ValueError(f"{sid}/{aid}: missing usable MEC start_monotonic_ns")
-        lower, upper = start + 1_000_000_000, start + 6_000_000_000
+        lower, upper = start + 2_000_000_000, start + 6_000_000_000
         # Never substitute frame numbers, UE clocks, or loss-detection times.
         unknown, outside, kept = db.execute(
             "SELECT coalesce(sum(first_packet_monotonic_ns IS NULL),0), "
@@ -635,7 +635,7 @@ def select_export_window(db, states):
                "(SELECT mec_resource_id FROM frame_mec_windows)")
     db.commit()
     return dict(basis="MEC first_packet_monotonic_ns relative to release.start_monotonic_ns",
-                start_s=1, end_s=6, end_exclusive=True, **counts, attempts=attempts)
+                start_s=2, end_s=6, end_exclusive=True, **counts, attempts=attempts)
 
 
 def export_table(db, table, path):

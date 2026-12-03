@@ -173,7 +173,7 @@ def test_timed_attempt_export_uses_evidence_totals_and_preserves_counts(tmp_path
     records = [dict(campaign_id="c", scenario_id="s", attempt_id=attempt,
                     video_id="v", frame_id=fid, outcome="completed",
                     stage_times=dict(first_packet_monotonic_ns=arrival))
-               for attempt, fid, arrival in (("good", 0, 11_000_000_000),
+               for attempt, fid, arrival in (("good", 0, 12_000_000_000),
                                              ("good", 1, 16_000_000_000),
                                              ("bad", 0, 12_000_000_000))]
     write_jsonl(jobs, records)
@@ -207,9 +207,9 @@ def test_timed_attempt_export_uses_evidence_totals_and_preserves_counts(tmp_path
 
 
 
-def test_middle_five_seconds_preserves_outcomes_and_prunes_related_rows(tmp_path):
+def test_middle_four_seconds_preserves_outcomes_and_prunes_related_rows(tmp_path):
     start = 10_000_000_000
-    offsets = [999_999_999, 1_000_000_000, 5_999_999_999, 6_000_000_000, None]
+    offsets = [1_999_999_999, 2_000_000_000, 5_999_999_999, 6_000_000_000, None]
     evidence = dict(release=dict(start_monotonic_ns=start),
                     videos={"v": dict(ue_alias="pixel1", counters={"completed": 3, "failed": 2},
                                       frame_counts_validated=True)})

@@ -96,8 +96,8 @@ exit 0
     script = Path(__file__).parents[1] / "scripts/campaign_recover.sh"
     result = subprocess.run(["bash", str(script), "gnb_telemetry_invalid", "scenario", "attempt"],
                             env=dict(os.environ, PATH=f"{bins}:{os.environ['PATH']}",
-                                     AETHEREDGE_REPO_ROOT=str(repo),
-                                     AETHEREDGE_CAMPAIGN_DIR=str(tmp_path / "campaign"),
+                                     REPO_ROOT=str(repo),
+                                     CAMPAIGN_DIR=str(tmp_path / "campaign"),
                                      TRACE=str(trace), FAILURE=failure), capture_output=True, text=True)
     lines = trace.read_text().splitlines()
     stop = next(i for i, line in enumerate(lines) if "--phase stop" in line)

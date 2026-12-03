@@ -26,7 +26,7 @@ def campaign(tmp_path):
         videos={}
         for alias in aliases:
             vid=f'{sid}-{alias}';videos[vid]=dict(ue_alias=alias,application='detection')
-            for fid, offset in enumerate([999999999,1000000000,5999999999,6000000000,None]):
+            for fid, offset in enumerate([1999999999,2000000000,5999999999,6000000000,None]):
                 context=dict(campaign_id='c',scenario_id=sid,attempt_id=aid,run_id='run',video_id=vid,frame_id=fid, result_id=f'{sid}-{alias}-{fid}')
                 sends.append(dict(context,type='send_attempt',message_type='frame_result',monotonic_ns=16*10**9))
                 stage={} if offset is None else dict(first_packet_monotonic_ns=10**10+offset,decode_s=.002)
@@ -39,7 +39,7 @@ def campaign(tmp_path):
                         events[alias].append(dict(context,type='result_receipt',receipt_mono_ns=2000000000,outcome=outcome))
             # Invalid retry with same scenario/video/frame identity must be excluded.
             bad=dict(context,attempt_id='bad',frame_id=1)
-            jobs.append(dict(bad,type='frame_result',application='detection',outcome='completed',stage_times={'first_packet_monotonic_ns':11000000000}))
+            jobs.append(dict(bad,type='frame_result',application='detection',outcome='completed',stage_times={'first_packet_monotonic_ns':12000000000}))
             events[alias].append(dict(bad,type='transmitted',tx_mono_ns=1))
         ev=dict(release=dict(start_monotonic_ns=10**10),videos=videos,
                 confirmation=dict(association_snapshot=dict(run_id='run')))
