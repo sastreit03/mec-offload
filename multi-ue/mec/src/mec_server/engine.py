@@ -726,8 +726,10 @@ class Engine:
                 return receipt
 
             try:
-                # No await here: all UEs are queued before any write is awaited.
-                for u in users:
+                # Stagger initial release enqueueing by 1 ms between UEs.
+                for index, u in enumerate(users):
+                    if index:
+                        await asyncio.sleep(0.001)
                     receipts[u.uid] = queue_start(u)
                 queued_ns = time.monotonic_ns()
                 deadline = begin / 1e9 + 0.2

@@ -1388,7 +1388,7 @@ Do not infer these from the manifest campaign ID when analyzing a copied repeat.
 ```bash
 cd ~/mec-offload-ad/multi-ue
 export HOST_UE_LOG_CAMPAIGN="$CAMPAIGN"  # Change if its supervisor used another path.
-export MEC_HOST=sstreit@192.168.71.130
+export MEC_HOST=spark-core
 export ORIN_HOST=orin-ue
 export DESKTOP_UE_HOST="pc3-desktop-ue"
 export REVIEW="$PWD/runs/campaigns/$CAMPAIGN/diagnostics"
