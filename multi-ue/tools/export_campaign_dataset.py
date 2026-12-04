@@ -54,6 +54,10 @@ def sha256(path):
 
 
 def context(record):
+    # The warm-up namespace also protects UE/RAN logs that omit purpose.
+    # Returning no join identity excludes warm-up at every ingestion boundary.
+    if record.get("purpose") == "warmup" or str(record.get("scenario_id", "")).startswith("warmup-"):
+        return None, None, None
     return tuple(record.get(key) for key in CONTEXT)
 
 
@@ -235,6 +239,7 @@ def load_campaign(db, campaign_dir):
             "SELECT scenario_id,status,attempts,attempt_id,started_unix_ns,"
             "finished_unix_ns,error,evidence_json FROM scenarios"
         )
+        if row[0] in scenarios
     }
     video_map = {}
     assignments = {}

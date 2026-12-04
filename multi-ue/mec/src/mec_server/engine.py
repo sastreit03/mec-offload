@@ -175,6 +175,8 @@ class Engine:
         }
         self.root = Path(cfg.runs_dir) / cfg.run_id / "mec"
         self.scenario = None
+        self.scenario_purpose = "measurement"
+        self.scenario_stream_duration_s = 7.0
         self.scenario_error = None
         self.scenario_finalization = None
         self.scenario_report_source = None
@@ -279,6 +281,7 @@ class Engine:
         )
         if self.scenario:
             value.update(self.scenario)
+            value["purpose"] = self.scenario_purpose
         return value
 
     def contextual(self, message):
@@ -313,6 +316,14 @@ class Engine:
 
     def arm_scenario(self, value):
         context = self.validated_context(value)
+        # Warm-up shares the collection lifecycle, but has no manifest row.
+        purpose = value.get("purpose", "measurement")
+        if purpose not in ("measurement", "warmup"):
+            raise ValueError("invalid scenario purpose")
+        duration = value.get("stream_duration_s", 5.0 if purpose == "warmup" else 7.0)
+        expected_duration = 5.0 if purpose == "warmup" else 7.0
+        if type(duration) not in (int, float) or duration != expected_duration:
+            raise ValueError(f"{purpose} stream_duration_s must be {expected_duration}")
         assignments = {}
         for item in value.get("ues", []):
             alias = item.get("ue_alias")
@@ -333,10 +344,15 @@ class Engine:
                 item, frame_count=frame_count, source_start_frame=source_start
             )
         if self.scenario == context and self.scenario_assignments == assignments:
+            if (purpose != self.scenario_purpose
+                    or duration != self.scenario_stream_duration_s):
+                raise ValueError("scenario execution metadata mismatch")
             return dict(status="already_armed", **context)
         if not self.idle():
             raise ValueError("MEC must be idle before arming a scenario")
         self.scenario = context
+        self.scenario_purpose = purpose
+        self.scenario_stream_duration_s = float(duration)
         self.scenario_error = None
         self.scenario_finalization = None
         self.scenario_report_source = (self.last_report or {}).get("source_generation")
@@ -620,6 +636,8 @@ class Engine:
         # a UE reconnect cannot receive and restart the completed assignment.
         self.record.event("scenario_disarmed")
         self.scenario = None
+        self.scenario_purpose = "measurement"
+        self.scenario_stream_duration_s = 7.0
         self.scenario_assignments.clear()
         self.scenario_videos.clear()
         self.scenario_start_unix_ns = None
@@ -705,12 +723,14 @@ class Engine:
             self.scenario_start_unix_ns = time.time_ns()
             begin = time.monotonic_ns()
             # Every participating UE must deliver a complete frame in the first
-            # second. This uses the same release origin as the seven-second stop.
+            # second. This uses the same release origin as the timed stop.
             self.scenario_first_frame_handle = asyncio.get_running_loop().call_later(
                 1.0, self.check_scenario_first_frames, dict(context), begin + 1_000_000_000)
             # Elapsed MEC time, independent of source timestamps or frame rate.
-            self.scenario_stop_handle = asyncio.get_running_loop().call_later(
-                7.0, self.stop_scenario, dict(context))
+            # Schedule from MEC release, not runner polling or UE receipt time.
+            self.scenario_stop_handle = asyncio.get_running_loop().call_at(
+                begin / 1e9 + self.scenario_stream_duration_s,
+                self.stop_scenario, dict(context))
             for u in users:
                 self.videos[self.scenario_videos[u.alias]].expected_start = begin / 1e9
             receipts = {}
@@ -756,6 +776,8 @@ class Engine:
                         receipts[u.uid] = queue_start(u)
                 result = dict(
                     status="started", **context, start_unix_ns=self.scenario_start_unix_ns,
+                    purpose=self.scenario_purpose,
+                    stream_duration_s=self.scenario_stream_duration_s,
                     start_monotonic_ns=begin, queue_loop_ns=queued_ns - begin,
                     release_elapsed_ns=time.monotonic_ns() - begin,
                     sends={u.alias: [r.evidence() for r in history[u.uid]] for u in users},

@@ -42,6 +42,8 @@ def test_operator_stop_checkpoints_and_clears_armed_attempt(tmp_path):
     runner = MODULE.Runner(
         SimpleNamespace(output=str(tmp_path), max_attempts=3), [scenario], state
     )
+    # Exercise interruption of a measured attempt after successful warm-up.
+    runner.warmup_required = False
     runner.attempt = lambda *_: (_ for _ in ()).throw(
         MODULE.RunnerStopped("runner stopped")
     )
@@ -74,9 +76,109 @@ def test_completed_pilot_clears_final_assignment(tmp_path):
 
     assert state.row("scenario-a") == ("valid", 1)
     assert recovered == []
-    assert len(disarmed) == 1
-    assert disarmed[0][0] == scenario
-    assert disarmed[0][1].startswith("attempt-")
+    assert len(disarmed) == 2
+    assert disarmed[0][0]["purpose"] == "warmup"
+    assert disarmed[1][0] == scenario
+    assert disarmed[1][1].startswith("attempt-")
+
+
+def test_warmup_before_first_pending_and_after_invalid_attempt(tmp_path):
+    state = MODULE.State(tmp_path / "state.sqlite3", "manifest")
+    scenarios = [dict(scenario_id=f"s{i}", execution_index=i, ues=[{"ue_alias": "linux1"}])
+                 for i in range(3)]
+    state.register(scenarios[0])
+    state.start(scenarios[0], "previous")
+    state.finish("s0", "valid")
+    runner = MODULE.Runner(SimpleNamespace(output=str(tmp_path), max_attempts=3), scenarios, state)
+    runner.await_preflight = lambda *_: {}
+    calls = []
+    disarmed = []
+    runner.disarm = lambda s, a: disarmed.append(s["scenario_id"])
+    failed = False
+    def attempt(s, aid, before):
+        nonlocal failed
+        if s.get("purpose") == "warmup":
+            assert s["ues"] == scenarios[1]["ues"]
+            assert "execution_index" not in s
+            assert s["stream_duration_s"] == 5
+            assert state.row(s["scenario_id"]) is None
+            calls.append("warmup")
+        else:
+            # Successful warm-up must have completed and disarmed first.
+            assert disarmed[-1].startswith("warmup-")
+            calls.append(s["scenario_id"])
+            if not failed:
+                failed = True
+                raise RuntimeError("invalid radio")
+        return {"drained": True}
+    runner.attempt = attempt
+    def retire(*_):
+        runner.warmup_required = True
+    runner.retire_failed_attempt = retire
+    runner.run()
+    assert calls == ["warmup", "s1", "warmup", "s1", "s2"]
+    assert state.row("s0") == ("valid", 1)
+    assert state.row("s1") == ("valid", 2)
+    assert state.row("s2") == ("valid", 1)
+    assert state.counts() == {"valid": 3}
+    assert all("purpose" not in s for s in scenarios)
+
+
+@pytest.mark.parametrize("stop", [False, True])
+def test_unsuccessful_warmup_never_consumes_measurement_attempt(tmp_path, stop):
+    state = MODULE.State(tmp_path / "state.sqlite3", "manifest")
+    scenario = dict(scenario_id="s", execution_index=0)
+    runner = MODULE.Runner(SimpleNamespace(output=str(tmp_path), max_attempts=2), [scenario], state)
+    runner.await_preflight = lambda *_: {}
+    calls = []
+    cleaned = []
+    runner.recover = lambda *args: cleaned.append(args)
+    runner.retire_failed_attempt = lambda *args: cleaned.append(args)
+    def attempt(s, *_):
+        calls.append(s["scenario_id"])
+        raise MODULE.RunnerStopped("stop") if stop else RuntimeError("drain failed")
+    runner.attempt = attempt
+    if stop:
+        runner.run()
+    else:
+        with pytest.raises(SystemExit, match="warmup attempts exhausted"):
+            runner.run()
+    assert state.row("s") == ("pending", 0)
+    assert len(calls) == (1 if stop else 2)
+    assert len(set(calls)) == len(calls)
+    assert len(cleaned) == len(calls)
+
+
+def test_no_warmup_when_all_manifest_rows_are_valid(tmp_path):
+    state = MODULE.State(tmp_path / "state.sqlite3", "manifest")
+    scenario = dict(scenario_id="s", execution_index=0)
+    state.register(scenario)
+    state.start(scenario, "a")
+    state.finish("s", "valid")
+    runner = MODULE.Runner(SimpleNamespace(output=str(tmp_path), max_attempts=2), [scenario], state)
+    runner.warmup = lambda *_: pytest.fail("no pending measurement")
+    runner.disarm = lambda *_: None
+    runner.run()
+
+
+def test_recovery_between_warmup_and_measurement_requires_another_warmup(tmp_path):
+    state = MODULE.State(tmp_path / "state.sqlite3", "manifest")
+    runner = MODULE.Runner(SimpleNamespace(output=str(tmp_path), max_attempts=2),
+                           [dict(scenario_id="s", execution_index=0)], state)
+    order = []
+    restarted = False
+    def preflight(s):
+        nonlocal restarted
+        if not s.get("purpose") and not restarted:
+            restarted = True
+            runner.warmup_required = True  # Effect of recover() in await_preflight.
+        return {}
+    runner.await_preflight = preflight
+    runner.attempt = lambda s, *_: order.append(s.get("purpose", "measurement")) or {}
+    runner.disarm = lambda *_: None
+    runner.run()
+    assert order == ["warmup", "warmup", "measurement"]
+    assert state.row("s") == ("valid", 1)
 
 
 def test_association_failure_rejects_attempt_and_drains_without_restart(tmp_path, monkeypatch):
@@ -93,21 +195,27 @@ def test_association_failure_rejects_attempt_and_drains_without_restart(tmp_path
     disarmed = []
     runner.disarm = lambda *args: disarmed.append(args)
     runner.recover = lambda *_: pytest.fail("healthy drained attempt must not restart services")
+    runner.warmup_required = False
     runner.retire_failed_attempt(str(error.value), scenario, "attempt")
     assert disarmed == [(scenario, "attempt")]
+    assert runner.warmup_required
 
 
 @pytest.mark.parametrize("confirmed", [True, False])
-def test_attempt_requires_final_confirmation(tmp_path, monkeypatch, confirmed):
+@pytest.mark.parametrize("purpose", ["measurement", "warmup"])
+def test_attempt_requires_final_confirmation(tmp_path, monkeypatch, confirmed, purpose):
     context = dict(campaign_id="campaign", scenario_id="scenario", attempt_id="attempt")
     requests = []
     def http(_base, path, value):
         requests.append(path)
         if path.endswith("/arm"):
+            assert value["purpose"] == purpose
+            assert value["stream_duration_s"] == (5 if purpose == "warmup" else 7)
             return dict(status="armed")
         if path.endswith("/start"):
             assert "lead_s" not in value
-            return dict(status="started", start_unix_ns=1, queue_loop_ns=1)
+            return dict(status="started", start_unix_ns=1, queue_loop_ns=1,
+                        purpose=purpose, stream_duration_s=5 if purpose == "warmup" else 7)
         assert path.endswith("/finalize")
         return dict(context, status="finalized" if confirmed else "rejected")
     monkeypatch.setattr(MODULE, "http_json", http)
@@ -118,7 +226,7 @@ def test_attempt_requires_final_confirmation(tmp_path, monkeypatch, confirmed):
     runner.await_assignment_ack = lambda *_: None
     runner.wait = lambda *_: dict(videos={})
     runner.recoveries_without_start = 3
-    scenario = dict(campaign_id="campaign", scenario_id="scenario", ues=[], channel={})
+    scenario = dict(campaign_id="campaign", scenario_id="scenario", ues=[], channel={}, purpose=purpose)
     if confirmed:
         result = runner.attempt(scenario, "attempt", dict(awareness_generation="mec"))
         assert result["confirmation"]["attempt_id"] == "attempt"

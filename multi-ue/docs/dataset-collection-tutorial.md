@@ -1211,6 +1211,36 @@ hosts and campaign evidence directory.
 
 ## 20. Run and validate one initial scenario
 
+### Automatic warm-up before collection and after recovery
+
+The runner now performs one unmeasured warm-up before the first pending
+manifest scenario on every invocation (including resume). It copies that
+scenario's UE assignments, media, models, bitrates, and channel settings into
+an in-memory `warmup-…` scenario. The MEC issues its stop command five seconds
+after its start-release timestamp, then the usual result drain, frame-count
+checks, finalization, and disarm must succeed before measurement begins.
+Drain time is additional to the five-second traffic window.
+
+After an invalid measured attempt, the runner performs normal cleanup/recovery,
+then another warm-up before retrying. A successful measured scenario does not
+trigger another warm-up. Warm-ups have a separate retry budget using
+`--max-attempts`; exhaustion stops the campaign without consuming a measured
+attempt. A readiness recovery after warm-up also requires a fresh warm-up.
+
+Warm-ups are never appended to `scenarios.jsonl` or registered in the checkpoint's
+`scenarios` table, and do not affect manifest hashes, indices, or completion
+counts. Their full specification and completion evidence remain in
+`runner-events.jsonl` (`warmup_started` / `warmup_completed`); raw UE, MEC, and
+RAN evidence retains the unique warm-up IDs for diagnostics. Campaign analysis
+and dataset export exclude these records from frames, plots, and both the SLO
+numerator and denominator. Existing measured timing and selection windows are
+unchanged. Five seconds is an initial warm-up policy, not a guarantee that MCS
+has stabilized; inspect radio evidence to validate it.
+
+Deploy the updated MEC image and runner together. The runner rejects a MEC
+that does not confirm the five-second warm-up timing. No new runner flag or
+manifest regeneration is needed.
+
 Use the **RAN Spark** terminal with the recovery environment variables and,
 if needed, SSH agent loaded. Keep participating Pixel apps foregrounded and
 both Linux UE supervisors running. Set `CAMPAIGN` to the campaign being collected.

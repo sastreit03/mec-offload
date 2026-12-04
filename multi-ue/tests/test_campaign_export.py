@@ -11,6 +11,31 @@ def write_jsonl(path, records):
     path.write_text("".join(json.dumps(record) + "\n" for record in records))
 
 
+def test_warmup_is_excluded_at_every_ingestion_boundary(tmp_path):
+    db = export.create_database(tmp_path / "dataset.sqlite3")
+    # Exercise both explicit purpose and the reserved ID namespace. UE/RAN
+    # evidence need not copy the purpose field to remain safely excluded.
+    for sid, extra in [("warmup-test", {}), ("s", {"purpose": "warmup"})]:
+        context = dict(campaign_id="c", scenario_id=sid, attempt_id="a", **extra)
+        path = tmp_path / "events.jsonl"
+        write_jsonl(path, [
+            dict(context, type="descriptor", frame_id=0),
+            dict(context, type="mec_resources", snapshot={}),
+            dict(context, type="packet_loss"),
+            dict(type="radio_report", report=dict(context, ues={"u": {}})),
+            dict(context, type="transmitted", frame_id=0),
+            dict(context, type="result_receipt", frame_id=0, latency_ns=10**15),
+        ])
+        assert export.ingest_mec_events(db, [path]) == dict(descriptors=0, mec_resources=0, media_events=0)
+        assert export.ingest_ran(db, [path]) == 0
+        assert not export.ingest_ue(db, [f"linux1={path}"])
+        export.ingest_jobs(db, [path], {sid: {}}, {sid: ("valid", 1, "a")}, {}, {})
+    for table in ("frames", "descriptors", "mec_resources", "media_events",
+                  "ran_windows", "ue_transmissions", "ue_receipts"):
+        assert db.execute(f"SELECT count(*) FROM {table}").fetchone()[0] == 0
+    db.close()
+
+
 def test_frame_joins_every_overlapping_ran_and_mec_window(tmp_path):
     campaign = "campaign"
     scenario_id = "scenario"

@@ -195,6 +195,9 @@ def analyze(campaign_dir, slo_ms=150.0):
     def selected(path):
         inputs.append(str(path))
         for event in read_jsonl(path):
+            # Warm-up logs are retained for diagnosis, never for plots or SLOs.
+            if event.get('purpose') == 'warmup' or str(event.get('scenario_id', '')).startswith('warmup-'):
+                continue
             context = (event.get('scenario_id'), event.get('attempt_id'))
             if context not in valid or event.get('campaign_id') != campaign_id:
                 continue

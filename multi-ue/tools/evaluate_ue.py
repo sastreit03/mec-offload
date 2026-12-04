@@ -14,6 +14,9 @@ def evaluate(path):
     suspensions = 0
     for line in Path(path).read_text().splitlines():
         m = json.loads(line)
+        # Raw logs may include runner-managed warm-up before measured frames.
+        if m.get("purpose") == "warmup" or str(m.get("scenario_id", "")).startswith("warmup-"):
+            continue
         kind = m["type"]
         if kind == "admission_decision":
             admissions.append(bool(m["accepted"]))
@@ -70,7 +73,7 @@ def evaluate(path):
         admission_rate=sum(admissions) / len(admissions) if admissions else None,
         suspension_events=suspensions,
         failures_by_reason=dict(sorted(failures.items())),
-        denominator="all transmitted frames",
+        denominator="all transmitted frames excluding warmup",
         finalization="collect through last deadline + 5 seconds; later arrivals are amendments",
     )
 

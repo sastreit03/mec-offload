@@ -21,9 +21,13 @@ def end_message(**extra):
                 end_reason="scenario_stop", client_seq=10, **extra)
 
 
-def test_seven_second_deadline_queues_stop_and_is_cancelled_on_abort(armed):
+@pytest.mark.parametrize("purpose,seconds", [("measurement", 7), ("warmup", 5)])
+def test_release_deadline_queues_stop_and_is_cancelled_on_abort(armed, purpose, seconds):
     async def exercise():
         engine, ue, sent = armed
+        engine.arm_scenario(dict(CONTEXT, purpose=purpose, stream_duration_s=seconds, ues=[]))
+        engine.scenario_report_source = "edge-a"
+        engine.scenario_assignments[ue.alias] = {}
         video_for(engine, ue)
         ue.scenario_ack = (CONTEXT["attempt_id"], ue.generation, ue.alias)
         def sender(m):
@@ -37,7 +41,9 @@ def test_seven_second_deadline_queues_stop_and_is_cancelled_on_abort(armed):
         handle = engine.scenario_stop_handle
         first_frame_timer = engine.scenario_first_frame_handle
         assert abs(first_frame_timer.when() - result["start_monotonic_ns"] / 1e9 - 1) < .01
-        assert abs(handle.when() - result["start_monotonic_ns"] / 1e9 - 7) < .01
+        assert result["purpose"] == purpose
+        assert result["stream_duration_s"] == seconds
+        assert abs(handle.when() - result["start_monotonic_ns"] / 1e9 - seconds) < .01
         assert not any(m["type"] == "scenario_stop" for m in sent)
         # Execute the captured callback without seven seconds of wall-clock sleep.
         handle.cancel()
@@ -50,6 +56,22 @@ def test_seven_second_deadline_queues_stop_and_is_cancelled_on_abort(armed):
         assert timeout.cancelled()
         assert first_frame_timer.cancelled()
     asyncio.run(exercise())
+
+
+def test_warmup_arm_metadata_is_validated_and_cleared(armed):
+    engine, _, _ = armed
+    request = dict(CONTEXT, purpose="warmup", stream_duration_s=5, ues=[])
+    assert engine.arm_scenario(request)["status"] == "armed"
+    assert engine.arm_scenario(request)["status"] == "already_armed"
+    assert engine.join_context()["purpose"] == "warmup"
+    with pytest.raises(ValueError, match="metadata mismatch"):
+        engine.arm_scenario(dict(request, purpose="measurement", stream_duration_s=7))
+    for duration in (0, -1, 7, float("nan"), True):
+        with pytest.raises(ValueError, match="stream_duration_s"):
+            engine.arm_scenario(dict(request, stream_duration_s=duration))
+    engine.disarm_scenario(CONTEXT)
+    assert engine.scenario_purpose == "measurement"
+    assert engine.scenario_stream_duration_s == 7
 
 
 @pytest.mark.parametrize("received,invalid", [(70, False), (61, False), (60, True), (80, True)])

@@ -8,6 +8,7 @@ so restarting this process never regenerates or repeats a valid scenario.
 from __future__ import annotations
 
 import argparse
+import copy
 import fcntl
 import hashlib
 import json
@@ -149,6 +150,8 @@ class Runner:
         self.stop = False
         self.recovery_error = None
         self.recoveries_without_start = 0
+        # A new process never assumes the previous radio state survived the pause.
+        self.warmup_required = True
         self.events = Path(args.output) / "runner-events.jsonl"
         self.heartbeat = Path(args.output) / "runner-status.json"
         signal.signal(signal.SIGINT, self._stop)
@@ -190,6 +193,7 @@ class Runner:
         )
 
     def recover(self, reason, scenario, attempt_id):
+        self.warmup_required = True
         # Give each recovery a chance to restore readiness and start an attempt.
         # Exit before a fourth invocation; SystemExit bypasses retry handlers.
         if self.recoveries_without_start >= 3:
@@ -228,6 +232,7 @@ class Runner:
         An active failed attempt cannot be disarmed; its 409 reason is appended
         so the recovery hook restarts the MEC before the next arm request.
         """
+        self.warmup_required = True
         self.event("attempt_invalid", scenario_id=scenario["scenario_id"],
                    attempt_id=attempt_id, reason=reason)
         self.event("attempt_cleanup", scenario_id=scenario["scenario_id"],
@@ -573,6 +578,8 @@ class Runner:
             for key in ("campaign_id", "scenario_id", "ues")
         }
         payload["attempt_id"] = attempt_id
+        payload["purpose"] = scenario.get("purpose", "measurement")
+        payload["stream_duration_s"] = 5.0 if payload["purpose"] == "warmup" else 7.0
         armed = http_json(self.args.mec, "/api/scenario/arm", payload)
         if armed.get("status") not in ("armed", "already_armed"):
             raise RuntimeError(f"scenario arm failed: {armed}")
@@ -588,6 +595,10 @@ class Runner:
         )
         if started.get("status") != "started":
             raise RuntimeError(f"scenario start failed: {started}")
+        # Refuse an older MEC that silently ignores the five-second warm-up.
+        if payload["purpose"] == "warmup" and (
+                started.get("purpose") != "warmup" or started.get("stream_duration_s") != 5.0):
+            raise RuntimeError("MEC did not confirm five-second warmup")
         # Preparation alone is not progress: reset only after MEC releases UEs.
         self.recoveries_without_start = 0
         self.event(
@@ -627,6 +638,39 @@ class Runner:
             videos=after["videos"],
         )
 
+    def warmup(self, next_scenario):
+        """Run an unmeasured copy through the normal start/stop/drain checks."""
+        # Separate retry budget: a warm-up must not consume manifest attempts,
+        # and repeated failures after start must not create an infinite loop.
+        for number in range(1, self.args.max_attempts + 1):
+            scenario = copy.deepcopy(next_scenario)
+            scenario.update(scenario_id="warmup-" + uuid.uuid4().hex,
+                            purpose="warmup", duration_s=5.0, stream_duration_s=5.0)
+            scenario.pop("execution_index", None)
+            attempt_id = "attempt-" + uuid.uuid4().hex
+            before = self.await_preflight(scenario)
+            # The full generated specification is diagnostic evidence only.
+            # Never register it in State or append it to scenarios.jsonl.
+            self.event("warmup_started", scenario_id=scenario["scenario_id"],
+                       attempt_id=attempt_id, attempt_number=number,
+                       purpose="warmup", scenario=scenario,
+                       next_scenario_id=next_scenario["scenario_id"])
+            try:
+                evidence = self.attempt(scenario, attempt_id, before)
+                self.disarm(scenario, attempt_id)
+            except RunnerStopped as error:
+                self.recover(str(error), scenario, attempt_id)
+                raise
+            except Exception as error:
+                self.retire_failed_attempt(str(error), scenario, attempt_id)
+                continue
+            self.event("warmup_completed", scenario_id=scenario["scenario_id"],
+                       attempt_id=attempt_id, purpose="warmup", evidence=evidence)
+            self.warmup_required = False
+            return
+        self.event("campaign_aborted", reason="warmup attempts exhausted")
+        raise SystemExit("Campaign aborted: warmup attempts exhausted")
+
     def run(self):
         last_attempt = None
         for scenario in self.scenarios:
@@ -641,7 +685,13 @@ class Runner:
                 continue
             while attempts < self.args.max_attempts and not self.stop:
                 try:
+                    if self.warmup_required:
+                        self.warmup(scenario)
                     before = self.await_preflight(scenario)
+                    # Preflight recovery may have restarted the radio or MEC
+                    # after warm-up completed. Warm again before measuring.
+                    if self.warmup_required:
+                        continue
                 except RunnerStopped:
                     return
                 attempt_id = "attempt-" + uuid.uuid4().hex

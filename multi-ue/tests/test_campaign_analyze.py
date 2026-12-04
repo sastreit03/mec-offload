@@ -99,6 +99,27 @@ def test_manifest_integrity(campaign):
         analyze(campaign)
 
 
+def test_warmup_logs_do_not_change_dataset_or_slo(campaign):
+    before = analyze(campaign)
+    frames = (campaign / 'diagnostics/results/frames.csv').read_bytes()
+    # Mix a complete warm-up's records into the same collected files. Its
+    # arbitrarily large latency/failures must never enter plots or SLO counts.
+    for path in (campaign / 'diagnostics').rglob('*.jsonl'):
+        records = [json.loads(line) for line in path.read_text().splitlines()]
+        warm = []
+        for record in records:
+            record.update(scenario_id='warmup-test', attempt_id='warmup-attempt', purpose='warmup')
+            if record.get('type') == 'result_receipt':
+                record.update(receipt_mono_ns=10**15, outcome='failed')
+            warm.append(record)
+        with path.open('a') as stream:
+            stream.write(''.join(json.dumps(r) + '\n' for r in warm))
+    after = analyze(campaign)
+    assert after['groups'] == before['groups']
+    assert after['window_counts'] == before['window_counts']
+    assert (campaign / 'diagnostics/results/frames.csv').read_bytes() == frames
+
+
 def test_statistics_and_ecdf():
     assert stats([None])==dict(samples=0,mean_ms=None,median_ms=None,p95_ms=None,p99_ms=None)
     s=stats([0,100]);assert s['median_ms']==50 and s['p95_ms']==95 and s['p99_ms']==99

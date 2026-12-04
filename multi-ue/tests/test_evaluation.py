@@ -69,3 +69,21 @@ def test_admission_rate_and_failure_reasons(tmp_path):
         "execution_failed": 1,
         "missing_result": 1,
     }
+
+
+def test_warmup_does_not_change_raw_ue_slo(tmp_path):
+    path = tmp_path / "events"
+    records = [dict(type="transmitted", video_id="v", frame_id=0, tx_mono_ns=0),
+               dict(type="result_receipt", video_id="v", frame_id=0,
+                    outcome="completed", receipt_mono_ns=100_000_000)]
+    path.write_text("\n".join(map(json.dumps, records)))
+    before = module.evaluate(path)
+    for context in [dict(scenario_id="warmup-test"), dict(purpose="warmup")]:
+        records.extend([
+            dict(context, type="admission_decision", accepted=False),
+            dict(context, type="transmitted", video_id="warm", frame_id=0, tx_mono_ns=0),
+            dict(context, type="result_receipt", video_id="warm", frame_id=0,
+                 outcome="failed", receipt_mono_ns=10**15),
+        ])
+    path.write_text("\n".join(map(json.dumps, records)))
+    assert module.evaluate(path) == before
