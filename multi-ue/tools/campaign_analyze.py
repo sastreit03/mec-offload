@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize valid attempts with MEC arrival in [2,6) s and result send <=6 s.
+"""Summarize valid attempts with MEC arrival in [1,6) s and result send <=6 s.
 
 Usage: python3 tools/campaign_analyze.py --campaign-dir runs/campaigns/NAME
 Inputs: scenarios.jsonl, state.sqlite3, diagnostics/mec/{jobs,events}.jsonl, and
@@ -77,7 +77,7 @@ STAGE_INTERVALS.update({
 })
 STAGES = [*STAGE_SECONDS, 'mec_cuda_event', *STAGE_INTERVALS]
 SIGNED_STAGES = {'mec_stream_waiting_est'}
-SELECTION_RULE = 'mec-arrival-[2,6)-send-by-6-v1'
+SELECTION_RULE = 'mec-arrival-[1,6)-send-by-6-v1'
 
 
 def read_jsonl(path):
@@ -280,7 +280,7 @@ def analyze(campaign_dir, slo_ms=150.0):
             if type(arrival) is not int or arrival < 0:
                 counts['unknown_window'] += 1
                 continue
-            if not start + 2 * 10**9 <= arrival < start + 6 * 10**9:
+            if not start + 1 * 10**9 <= arrival < start + 6 * 10**9:
                 counts['outside_window'] += 1
                 continue
             counts['arrival_window'] += 1
@@ -349,7 +349,7 @@ def analyze(campaign_dir, slo_ms=150.0):
     result = dict(schema_version=2, campaign_id=campaign_id, run_id=next(iter(runs)),
                   selection_rule=SELECTION_RULE,
                   campaign_directory=str(campaign_dir), slo_threshold_ms=slo_ms,
-                  selection='Accepted valid attempts only; MEC first packet arrival in [2,6) seconds and earliest successful MEC WebSocket send at or before 6 seconds, relative to MEC scenario release',
+                  selection='Accepted valid attempts only; MEC first packet arrival in [1,6) seconds and earliest successful MEC WebSocket send at or before 6 seconds, relative to MEC scenario release',
                   latency_definition='First UE result receipt minus UE transmission timestamp; includes completed and failed result receipts',
                   percentile_definition='Linear interpolation at (n-1)*q; pooled samples are frame-weighted',
                   slo_definition='Completed result with UE latency <= threshold / arrival-window frames whose results were sent by 6 seconds; selected frames missing UE receipts fail; later UE receipts are retained',

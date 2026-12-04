@@ -146,10 +146,10 @@ The exporter writes to `--output`. Selection follows these rules:
    attempts remain in raw logs; they do not supply measurement rows.
 2. Validate full-attempt terminal-frame totals before filtering.
 3. Read the accepted attempt's `release.start_monotonic_ns` from runner evidence.
-4. Keep frames whose MEC `first_packet_monotonic_ns` is at least two seconds and
-   less than six seconds after that start: **[2 s, 6 s)**.
+4. Keep frames whose MEC `first_packet_monotonic_ns` is at least one second and
+   less than six seconds after that start: **[1 s, 6 s)**.
 5. Exclude frames without usable arrival timestamps and count them as
-   `unknown_window`. They cannot be reliably placed in the four-second interval.
+   `unknown_window`. They cannot be reliably placed in the five-second interval.
 6. Keep selected frames' outcomes and later processing/receipt measurements even
    when those measurements occur after six seconds. Failed frames with eligible
    arrival timestamps remain included.
@@ -185,7 +185,7 @@ in the feature CSVs represent multiple matched measurement intervals, not
 additional transmitted frames.
 
 `videos.csv` outcome and transmission counts describe the **whole attempt**, not
-just the exported four seconds. Manifest duration and frame-count fields are
+just the exported five seconds. Manifest duration and frame-count fields are
 requested/historical assignment metadata, not a count of retained frame rows.
 
 In `validation.json`, `full_attempt_frame_rows` and ingestion `counts` describe

@@ -340,7 +340,7 @@ at least C × A available segments per UE. These are generator requirements,
 not proof that a selected segment is long enough for runtime transmission.
 
 The MEC currently issues stop seven seconds after release and then drains.
-Export selects arrivals in `[2 s, 6 s)` relative to MEC release. `duration_s`
+Export selects arrivals in `[1 s, 6 s)` relative to MEC release. `duration_s`
 and the manifest's historical frame count do not change this timer. Sources
 must have enough remaining video for the entire transmission plus stop-command
 delay; a 150-frame extract is insufficient at 30 FPS. Reusing source content
@@ -1790,7 +1790,7 @@ PY
 Successful parsing is a transfer check, not a completeness audit. Analysis must
 verify accepted-attempt coverage and join UE transmissions/receipts with MEC
 jobs. Separate UE-set scenarios using the manifest, including two-Linux-UE runs. For the canonical
-collection window, select frames whose first MEC packet arrival is in `[2 s,
+collection window, select frames whose first MEC packet arrival is in `[1 s,
 6 s)` after the MEC scenario release, retaining later result receipts. Count
 unknown window membership and missing receipts explicitly. The exporter’s
 window rule is in [`export_campaign_dataset.py`](../tools/export_campaign_dataset.py).
@@ -1834,7 +1834,7 @@ Outputs go to `runs/campaigns/$CAMPAIGN/diagnostics/results/`:
 Groups use exact participating UE aliases, so different combinations with the
 same UE count remain separate. Group membership is listed in the JSON and
 Markdown. Statistics include only the checkpoint's selected valid attempts.
-Frame selection requires MEC first-packet arrival in `[2 s, 6 s)` and a
+Frame selection requires MEC first-packet arrival in `[1 s, 6 s)` and a
 successful MEC WebSocket send at or before 6 s, relative to MEC release.
 The analyzer requires `diagnostics/mec/events.jsonl` to match `send_attempt`
 records by result ID and scenario/attempt. Results sent after the cutoff or

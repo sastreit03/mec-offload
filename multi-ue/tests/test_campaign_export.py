@@ -232,9 +232,9 @@ def test_timed_attempt_export_uses_evidence_totals_and_preserves_counts(tmp_path
 
 
 
-def test_middle_four_seconds_preserves_outcomes_and_prunes_related_rows(tmp_path):
+def test_middle_five_seconds_preserves_outcomes_and_prunes_related_rows(tmp_path):
     start = 10_000_000_000
-    offsets = [1_999_999_999, 2_000_000_000, 5_999_999_999, 6_000_000_000, None]
+    offsets = [999_999_999, 1_000_000_000, 5_999_999_999, 6_000_000_000, None]
     evidence = dict(release=dict(start_monotonic_ns=start),
                     videos={"v": dict(ue_alias="pixel1", counters={"completed": 3, "failed": 2},
                                       frame_counts_validated=True)})
@@ -264,6 +264,7 @@ def test_middle_four_seconds_preserves_outcomes_and_prunes_related_rows(tmp_path
     report = export.validate(db, scenarios, states)
     assert report["status"] == "pass"
     window = export.select_export_window(db, states)
+    assert (window["start_s"], window["end_s"], window["end_exclusive"]) == (1, 6, True)
     assert (window["exported"], window["outside_window"], window["unknown_window"]) == (2, 2, 1)
     assert window["attempts"][0]["unknown_window"] == 1
     assert db.execute("SELECT frame_id,outcome,result_ready_monotonic_ns FROM frames ORDER BY frame_id").fetchall() == [

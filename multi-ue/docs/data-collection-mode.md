@@ -39,7 +39,7 @@ the nominal SLO.
 
 Queue bounds remain resource-safety controls rather than expected loss
 mechanisms. They must be sized for the full seven-second offered load plus stop-command
-delay, rather than only the four-second export window. If a
+delay, rather than only the five-second export window. If a
 hard bound or drain watchdog is reached, the entire scenario is invalid and
 the reason is recorded instead of silently treating the loss as normal data.
 
@@ -82,8 +82,8 @@ CUDA priority and both schedulers are fixed. The selected design contains
 - four common DNN/bitrate tiers; and
 - separate one-UE and four-UE cases.
 
-This is `111 × 3 × 4 × 2 = 2,664`. The four-second export window `[2 s, 6 s)`
-provides `2,664 × 4 = 10,656` seconds (2.96 hours) of retained scenario
+This is `111 × 3 × 4 × 2 = 2,664`. The five-second export window `[1 s, 6 s)`
+provides `2,664 × 5 = 13,320` seconds (3.70 hours) of retained scenario
 windows. Collection still runs for seven seconds per scenario, so the minimum
 collection time is `2,664 × 7 = 18,648` seconds (5.18 hours), excluding
 attachment, settling, stop-command delay, draining, validation, and transitions.
@@ -192,7 +192,7 @@ Exporter validation uses terminal outcome totals from accepted attempt evidence,
 not the manifest's historical fixed frame count; sent/received counts appear in
 `videos.csv`. Source files must contain enough frames after the assigned start
 position for seven seconds plus stop-command delay. Existing 150-frame segment
-validation alone does not establish that. Export selects the middle four seconds
+validation alone does not establish that. Export selects the middle five seconds
 of each accepted attempt using MEC first-packet arrival time, as described below.
 
 The arm payload also carries the complete per-UE assignment. Each UE registers
@@ -295,9 +295,9 @@ utilization does not measure individual CUDA-stream or kernel residency.
 
 ## Joined campaign export
 
-Frame rows are selected from `[2 s, 6 s)` relative to the accepted attempt's
+Frame rows are selected from `[1 s, 6 s)` relative to the accepted attempt's
 `release.start_monotonic_ns`, using `first_packet_monotonic_ns` from the same MEC
-clock. Exactly 2 seconds is included and exactly 6 seconds is excluded. Selected
+clock. Exactly 1 second is included and exactly 6 seconds is excluded. Selected
 frames retain their outcomes and complete processing measurements, even when
 processing finishes later. Timestamped failed frames remain eligible. Frames
 without a usable arrival timestamp are excluded and counted as `unknown_window`
