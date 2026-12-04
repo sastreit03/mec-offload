@@ -31,7 +31,7 @@ def plot_campaign(campaign_dir):
     results = Path(campaign_dir).resolve() / 'diagnostics/results'
     summary = json.loads((results/'summary.json').read_text())
     if summary.get('selection_rule') != SELECTION_RULE:
-        raise ValueError('Analysis lacks the MEC send-by-6s cutoff; rerun campaign_analyze.py first')
+        raise ValueError('Analysis lacks the MEC send-by-7s cutoff; rerun campaign_analyze.py first')
     with (results/'frames.csv').open() as stream:
         rows = list(csv.DictReader(stream))
     for row in rows:
@@ -39,7 +39,7 @@ def plot_campaign(campaign_dir):
             row['mec_worker_process_transfer'] = row.get('mec_queue_wait')
         sent = float(row.get('send_offset_s', 'nan'))
         arrival = float(row.get('arrival_offset_s', 'nan'))
-        if not (math.isfinite(sent) and math.isfinite(arrival) and 1 <= arrival < 6 and arrival <= sent <= 6):
+        if not (math.isfinite(sent) and math.isfinite(arrival) and 2 <= arrival < 7 and arrival <= sent <= 7):
             raise ValueError('CSV frame violates arrival/send selection; rerun analysis')
         for metric in ['ue_latency_ms', *STAGES]:
             raw = row.get(metric)
@@ -76,7 +76,7 @@ def plot_campaign(campaign_dir):
             if slo:
                 ax.axvline(summary['slo_threshold_ms'], color='black', linestyle='--', alpha=.6,
                            label=f"SLO {summary['slo_threshold_ms']:g} ms")
-            ax.set(title=f'{title}\n{title_prefix}\nMEC arrival [1,6) s; result sent by 6 s', xlabel='Latency (ms)', ylabel='Empirical cumulative probability')
+            ax.set(title=f'{title}\n{title_prefix}\nMEC arrival [2,7) s; result sent by 7 s', xlabel='Latency (ms)', ylabel='Empirical cumulative probability')
             if metric not in SIGNED_STAGES:
                 ax.set_xlim(left=0)
             else:
@@ -99,7 +99,7 @@ def plot_campaign(campaign_dir):
             draw(stage+'_cdf', stage.replace('_',' '), stage, [('All UEs',selected)])
     report = dict(campaign_id=summary['campaign_id'], run_id=summary['run_id'], generated=generated, skipped=skipped,
                   selection_rule=SELECTION_RULE,
-                  definition='ECDF of observed samples from valid attempts with MEC arrival in [1,6) s and successful MEC send at or before 6 s. Later UE receipts retained. Missing receipts/stages excluded. UE curves include failed result receipts; CDF at SLO is not necessarily SLO success rate.')
+                  definition='ECDF of observed samples from valid attempts with MEC arrival in [2,7) s and successful MEC send at or before 7 s. Later UE receipts retained. Missing receipts/stages excluded. UE curves include failed result receipts; CDF at SLO is not necessarily SLO success rate.')
     (results/'plots/index.json').write_text(json.dumps(report,indent=2)+'\n')
     print(f"Wrote {len(generated)} plot files to {results/'plots'}; skipped {len(skipped)} plots with no samples")
     return report

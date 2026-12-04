@@ -579,7 +579,7 @@ class Runner:
         }
         payload["attempt_id"] = attempt_id
         payload["purpose"] = scenario.get("purpose", "measurement")
-        payload["stream_duration_s"] = 5.0 if payload["purpose"] == "warmup" else 7.0
+        payload["stream_duration_s"] = 5.0 if payload["purpose"] == "warmup" else 8.0
         armed = http_json(self.args.mec, "/api/scenario/arm", payload)
         if armed.get("status") not in ("armed", "already_armed"):
             raise RuntimeError(f"scenario arm failed: {armed}")
@@ -787,7 +787,10 @@ def main():
     )
     parser.add_argument("--preflight-timeout", type=float, default=180)
     parser.add_argument("--max-radio-age", type=float, default=1.0)
-    parser.add_argument("--poll-interval", type=float, default=1)
+    parser.add_argument(
+        "--poll-interval", type=float, default=0.05,
+        help="seconds between status checks (default: 0.05); limits idle time between scenarios",
+    )
     parser.add_argument("--retry-delay", type=float, default=5)
     parser.add_argument("--recovery-timeout", type=float, default=420)
     parser.add_argument(

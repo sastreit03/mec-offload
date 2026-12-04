@@ -26,9 +26,9 @@ def campaign(tmp_path):
         videos={}
         for alias in aliases:
             vid=f'{sid}-{alias}';videos[vid]=dict(ue_alias=alias,application='detection')
-            for fid, offset in enumerate([999999999,1000000000,5999999999,6000000000,None]):
+            for fid, offset in enumerate([1999999999,2000000000,6999999999,7000000000,None]):
                 context=dict(campaign_id='c',scenario_id=sid,attempt_id=aid,run_id='run',video_id=vid,frame_id=fid, result_id=f'{sid}-{alias}-{fid}')
-                sends.append(dict(context,type='send_attempt',message_type='frame_result',monotonic_ns=16*10**9))
+                sends.append(dict(context,type='send_attempt',message_type='frame_result',monotonic_ns=17*10**9))
                 stage={} if offset is None else dict(first_packet_monotonic_ns=10**10+offset,decode_s=.002)
                 outcome='failed' if fid==2 else 'completed'
                 jobs.append(dict(context,type='frame_result',application='detection',outcome=outcome,stage_times=stage))
@@ -61,7 +61,7 @@ def campaign(tmp_path):
 
 def test_valid_selection_window_membership_and_missing_receipts(campaign):
     result=analyze(campaign)
-    assert result['selection_rule'] == 'mec-arrival-[1,6)-send-by-6-v1'
+    assert result['selection_rule'] == 'mec-arrival-[2,7)-send-by-7-v1'
     assert len(result['groups'])==3  # Two distinct pairs are not collapsed.
     assert result['window_counts']==dict(selected=10,arrival_window=10,outside_window=10,unknown_window=5)
     assert result['duplicates_ignored']['result_receipt']==5
@@ -134,7 +134,7 @@ def test_send_cutoff_duplicates_context_and_late_receipt(campaign):
     # s0 frame 1 is late; a different attempt's early send must not rescue it.
     for e in sends:
         if e['scenario_id']=='s0' and e['frame_id']==1:
-            e['monotonic_ns']=16*10**9+1
+            e['monotonic_ns']=17*10**9+1
             sends.append(dict(e,attempt_id='invalid',monotonic_ns=12*10**9))
             break
     # s1 pixel1 frame 1 has no send evidence; s1 pixel2 frame 1 has an

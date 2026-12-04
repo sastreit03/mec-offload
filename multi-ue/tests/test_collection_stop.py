@@ -21,7 +21,7 @@ def end_message(**extra):
                 end_reason="scenario_stop", client_seq=10, **extra)
 
 
-@pytest.mark.parametrize("purpose,seconds", [("measurement", 7), ("warmup", 5)])
+@pytest.mark.parametrize("purpose,seconds", [("measurement", 8), ("warmup", 5)])
 def test_release_deadline_queues_stop_and_is_cancelled_on_abort(armed, purpose, seconds):
     async def exercise():
         engine, ue, sent = armed
@@ -40,12 +40,12 @@ def test_release_deadline_queues_stop_and_is_cancelled_on_abort(armed, purpose, 
         result = await engine.start_scenario(CONTEXT)
         handle = engine.scenario_stop_handle
         first_frame_timer = engine.scenario_first_frame_handle
-        assert abs(first_frame_timer.when() - result["start_monotonic_ns"] / 1e9 - 1) < .01
+        assert abs(first_frame_timer.when() - result["start_monotonic_ns"] / 1e9 - 2) < .01
         assert result["purpose"] == purpose
         assert result["stream_duration_s"] == seconds
         assert abs(handle.when() - result["start_monotonic_ns"] / 1e9 - seconds) < .01
         assert not any(m["type"] == "scenario_stop" for m in sent)
-        # Execute the captured callback without seven seconds of wall-clock sleep.
+        # Execute the captured callback without eight seconds of wall-clock sleep.
         handle.cancel()
         engine.stop_scenario(CONTEXT)
         assert sum(m["type"] == "scenario_stop" for m in sent) == 1
@@ -65,13 +65,13 @@ def test_warmup_arm_metadata_is_validated_and_cleared(armed):
     assert engine.arm_scenario(request)["status"] == "already_armed"
     assert engine.join_context()["purpose"] == "warmup"
     with pytest.raises(ValueError, match="metadata mismatch"):
-        engine.arm_scenario(dict(request, purpose="measurement", stream_duration_s=7))
+        engine.arm_scenario(dict(request, purpose="measurement", stream_duration_s=8))
     for duration in (0, -1, 7, float("nan"), True):
         with pytest.raises(ValueError, match="stream_duration_s"):
             engine.arm_scenario(dict(request, stream_duration_s=duration))
     engine.disarm_scenario(CONTEXT)
     assert engine.scenario_purpose == "measurement"
-    assert engine.scenario_stream_duration_s == 7
+    assert engine.scenario_stream_duration_s == 8
 
 
 @pytest.mark.parametrize("received,invalid", [(70, False), (61, False), (60, True), (80, True)])
@@ -127,7 +127,7 @@ def test_zero_frame_end_is_reportable(armed):
 
 
 @pytest.mark.parametrize("arrival", [None, "partial", "on_time", "at_deadline", "late"])
-def test_first_second_requires_packet_from_every_ue(armed, arrival):
+def test_two_second_deadline_requires_packet_from_every_ue(armed, arrival):
     engine, ue, sent = armed
     first = video_for(engine, ue)
     other_messages = []
@@ -187,3 +187,42 @@ def test_packet_endpoints_preserve_receiver_clock_mapping(armed):
     assert f.times['complete_reception_monotonic_ns'] == 120
     assert f.times['complete_reception_unix_ns'] == 1020
     assert f.times['last_packet_reception_unix_ns'] == 1020
+
+
+@pytest.mark.parametrize("abort", [False, True])
+def test_linux2_half_gop_release_and_abort_during_delay(armed, abort):
+    async def exercise():
+        engine, second, _ = armed
+        # Insert linux2 first to ensure release order does not depend on hello order.
+        second.alias = "linux2"
+        first, _ = engine.hello(None, "12.1.1.3", lambda m: None)
+        first.alias = "linux1"
+        engine.scenario_assignments = {u.alias: {} for u in (first, second)}
+        sent_at = {}
+        for u in (first, second):
+            v = Video(u.alias, u.uid, "detection", 1, 0, state="ACTIVE",
+                      current={"fps": 10, "gop_frames": 10})
+            engine.videos[v.vid] = v
+            engine.scenario_videos[u.alias] = v.vid
+            u.scenario_ack = (CONTEXT["attempt_id"], u.generation, u.alias)
+            def sender(message, alias=u.alias):
+                if message["type"] == "scenario_start":
+                    sent_at[alias] = time.monotonic_ns()
+                    receipt = SendReceipt()
+                    receipt.finish()
+                    return receipt
+            u.sender = sender
+        if abort:
+            asyncio.get_running_loop().call_later(.05, engine.invalidate_scenario, "test_abort")
+            with pytest.raises(ValueError, match="changed during release"):
+                await engine.start_scenario(CONTEXT)
+            assert set(sent_at) == {"linux1"}
+        else:
+            result = await engine.start_scenario(CONTEXT)
+            assert result["start_delays_s"] == {"linux1": 0, "linux2": .5}
+            assert (sent_at["linux2"] - result["start_monotonic_ns"]) / 1e9 >= .5
+            assert sent_at["linux1"] < sent_at["linux2"]
+            assert engine.scenario_stop_handle.when() == pytest.approx(
+                result["start_monotonic_ns"] / 1e9 + 8, abs=.01)
+        engine.cancel_scenario_timers()
+    asyncio.run(exercise())

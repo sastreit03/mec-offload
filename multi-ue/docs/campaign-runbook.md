@@ -192,6 +192,10 @@ Then run on the **gNB Spark**:
 
 Do not press **Connect and stream** again while this command is running.
 
+The runner checks status every 50 ms by default (`--poll-interval 0.05`) to
+reduce idle time after warmup and between scenarios. Drain, finalization,
+and UE acknowledgement checks still complete before the next start.
+
 If media, terminal counters, or MEC drain state make no progress for 30
 seconds, the runner marks the attempt retryable and invokes automatic recovery.
 The separate 180-second scenario timeout remains the total upper bound.
@@ -429,7 +433,7 @@ section.
 
 The runner allows a connected UE ten seconds to restore its control WebSocket
 before declaring the attempt failed. This avoids discarding a complete radio
-and compute record because of one missed one-second status poll. A longer
+and compute record because of one missed status poll. A longer
 disconnect remains an attempt failure.
 
 Before retrying any failed attempt, the runner asks the MEC to disarm it. A

@@ -18,7 +18,7 @@ remain outstanding.
 - Each application has an independent FIFO queue. Frames from UEs using the
   same application share that queue in arrival order. Tracking additionally
   preserves frame order within each video before updating ByteTrack state.
-- The MEC issues a stop command seven seconds after it begins releasing the
+- The MEC issues a stop command eight seconds after it begins releasing the
   scenario, using monotonic elapsed time. UEs stop when the command arrives.
   The MEC then drains accepted work and sends the remaining results.
 
@@ -38,7 +38,7 @@ frame, but lateness alone is not a failure. Results are returned even after
 the nominal SLO.
 
 Queue bounds remain resource-safety controls rather than expected loss
-mechanisms. They must be sized for the full seven-second offered load plus stop-command
+mechanisms. They must be sized for the full eight-second offered load plus stop-command
 delay, rather than only the five-second export window. If a
 hard bound or drain watchdog is reached, the entire scenario is invalid and
 the reason is recorded instead of silently treating the loss as normal data.
@@ -82,10 +82,10 @@ CUDA priority and both schedulers are fixed. The selected design contains
 - four common DNN/bitrate tiers; and
 - separate one-UE and four-UE cases.
 
-This is `111 × 3 × 4 × 2 = 2,664`. The five-second export window `[1 s, 6 s)`
+This is `111 × 3 × 4 × 2 = 2,664`. The five-second export window `[2 s, 7 s)`
 provides `2,664 × 5 = 13,320` seconds (3.70 hours) of retained scenario
-windows. Collection still runs for seven seconds per scenario, so the minimum
-collection time is `2,664 × 7 = 18,648` seconds (5.18 hours), excluding
+windows. Collection still runs for eight seconds per scenario, so the minimum
+collection time is `2,664 × 8 = 21,312` seconds (5.92 hours), excluding
 attachment, settling, stop-command delay, draining, validation, and transitions.
 
 The three statistical-channel speeds are 0, 1, and 10 m/s, and the
@@ -147,6 +147,11 @@ attempt. This prevents an uplink-associated UE with a failed downlink bearer
 from silently omitting its video while the other UEs continue.
 
 After all readiness acknowledgements, the runner requests immediate release.
+The MEC releases linux1 at t=0 and linux2 at `gop_frames / fps / 2` seconds
+(0.5 s for 10 frames at 10 FPS). Other aliases start at t=0. The delay yields
+the event loop, and an aborted attempt cannot enqueue the delayed start.
+Warmup uses the same stagger but retains its five-second common stop.
+Release evidence includes `start_delays_s` and actual control-write timestamps.
 The MEC queues `scenario_start` for every participating UE before waiting for
 local WebSocket write results. One 0.2-second wait covers the initial batch;
 one additional 0.2-second stage allows at most one replacement of an unsent or
@@ -165,14 +170,13 @@ retry count, and success/failure. Missing timestamps display as `n/a`; pending
 writes remain labeled pending. Terminal output runs outside the event loop. No future timestamp or
 release-delay command is used, and `--start-lead-s` is no longer a runner option.
 
-One second after release begins, MEC checks that every participating UE has
-provided at least one complete frame. A partial frame does not satisfy this
-check. Missing UEs invalidate the attempt with `scenario_first_frame_timeout`;
-the existing abort path stops all participating UEs and the runner retries the
-scenario. The check uses the frame's MEC reception timestamp, so a delayed timer
-callback cannot accept a frame that arrived after the one-second deadline.
+Two seconds after release begins, MEC checks that every participating UE has
+provided its first packet. A complete frame is not required. Missing UEs
+invalidate the attempt with `scenario_first_packet_timeout`; the existing abort
+path stops all participating UEs and the runner retries the scenario. The check
+uses the receiver timestamp, so packets at or after the deadline cannot satisfy it.
 
-Seven seconds after release begins, MEC queues `scenario_stop` for every
+Eight seconds after measurement release begins, MEC queues `scenario_stop` for every
 participating UE. Each UE checks a stop flag between UDP packets, excludes an
 interrupted frame from `frames_fully_sent`, and reports that count in the existing
 `video_end` message with `end_reason: scenario_stop`. The control connection stays
@@ -191,7 +195,7 @@ The runner requires confirmed frame counts and final association confirmation.
 Exporter validation uses terminal outcome totals from accepted attempt evidence,
 not the manifest's historical fixed frame count; sent/received counts appear in
 `videos.csv`. Source files must contain enough frames after the assigned start
-position for seven seconds plus stop-command delay. Existing 150-frame segment
+position for eight seconds plus stop-command delay. Existing 150-frame segment
 validation alone does not establish that. Export selects the middle five seconds
 of each accepted attempt using MEC first-packet arrival time, as described below.
 
@@ -295,9 +299,9 @@ utilization does not measure individual CUDA-stream or kernel residency.
 
 ## Joined campaign export
 
-Frame rows are selected from `[1 s, 6 s)` relative to the accepted attempt's
+Frame rows are selected from `[2 s, 7 s)` relative to the accepted attempt's
 `release.start_monotonic_ns`, using `first_packet_monotonic_ns` from the same MEC
-clock. Exactly 1 second is included and exactly 6 seconds is excluded. Selected
+clock. Exactly 2 seconds is included and exactly 7 seconds is excluded. Selected
 frames retain their outcomes and complete processing measurements, even when
 processing finishes later. Timestamped failed frames remain eligible. Frames
 without a usable arrival timestamp are excluded and counted as `unknown_window`
@@ -307,7 +311,7 @@ An attempt without a usable MEC start timestamp cannot be exported; no media
 frame-number or wall-clock fallback is used.
 
 Full-attempt terminal counts are validated before filtering. Scenario/video
-metadata and sent/received counts still describe the full seven-second attempt;
+metadata and sent/received counts still describe the full eight-second attempt;
 `full_attempt_frame_rows` and ingestion `counts` also describe the unfiltered
 evidence. `frame_rows`, join statistics, and `collection_window` describe the
 filtered dataset. Unrelated descriptors, UE transmissions/receipts, and telemetry

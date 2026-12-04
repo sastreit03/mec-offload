@@ -17,8 +17,8 @@ def assignment():
 def test_asset_identity_and_minimum_duration():
     ue = assignment()
     key, count = stage.asset_key(ue, 10, 10, 1280, 720)
-    assert count == 80
-    assert key == "px1-" + "a" * 64 + "-3-80-1280x720-10-10-1000000"
+    assert count == 90
+    assert key == "px1-" + "a" * 64 + "-3-90-1280x720-10-10-1000000"
     assert stage.asset_key(dict(ue, frame_count=150), 10, 10, 1280, 720)[1] == 150
     with pytest.raises(ValueError, match="SHA-256"):
         stage.asset_key(dict(ue, media_sha256="bad"), 10, 10, 1280, 720)

@@ -32,8 +32,8 @@ def asset_key(ue, fps, gop, width, height):
     sha = ue["media_sha256"].lower()
     if not re.fullmatch("[0-9a-f]{64}", sha):
         raise ValueError("invalid source SHA-256")
-    # MEC sends stop at 7 seconds. Keep at least another second on the handset.
-    count = max(int(ue["frame_count"]), 8 * fps)
+    # MEC sends stop at 8 seconds. Keep at least another second on the handset.
+    count = max(int(ue["frame_count"]), 9 * fps)
     return (f"px1-{sha}-{ue['source_start_frame']}-{count}-{width}x{height}"
             f"-{fps}-{gop}-{ue['bitrate_bps']}"), count
 

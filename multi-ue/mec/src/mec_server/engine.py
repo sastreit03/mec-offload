@@ -176,7 +176,7 @@ class Engine:
         self.root = Path(cfg.runs_dir) / cfg.run_id / "mec"
         self.scenario = None
         self.scenario_purpose = "measurement"
-        self.scenario_stream_duration_s = 7.0
+        self.scenario_stream_duration_s = 8.0
         self.scenario_error = None
         self.scenario_finalization = None
         self.scenario_report_source = None
@@ -320,8 +320,8 @@ class Engine:
         purpose = value.get("purpose", "measurement")
         if purpose not in ("measurement", "warmup"):
             raise ValueError("invalid scenario purpose")
-        duration = value.get("stream_duration_s", 5.0 if purpose == "warmup" else 7.0)
-        expected_duration = 5.0 if purpose == "warmup" else 7.0
+        duration = value.get("stream_duration_s", 5.0 if purpose == "warmup" else 8.0)
+        expected_duration = 5.0 if purpose == "warmup" else 8.0
         if type(duration) not in (int, float) or duration != expected_duration:
             raise ValueError(f"{purpose} stream_duration_s must be {expected_duration}")
         assignments = {}
@@ -637,7 +637,7 @@ class Engine:
         self.record.event("scenario_disarmed")
         self.scenario = None
         self.scenario_purpose = "measurement"
-        self.scenario_stream_duration_s = 7.0
+        self.scenario_stream_duration_s = 8.0
         self.scenario_assignments.clear()
         self.scenario_videos.clear()
         self.scenario_start_unix_ns = None
@@ -702,7 +702,7 @@ class Engine:
             await asyncio.sleep(0.05)
 
     async def start_scenario(self, value):
-        """Queue all releases, then await local writes in at most two rounds."""
+        """Stagger linux2 by half a GOP, then confirm local control writes."""
         context = self.validated_context(value)
         async with self.admission_lock:
             if self.scenario != context:
@@ -722,17 +722,23 @@ class Engine:
             await self.freeze_association_probes(context, users, generations)
             self.scenario_start_unix_ns = time.time_ns()
             begin = time.monotonic_ns()
-            # Every participating UE must deliver a complete frame in the first
-            # second. This uses the same release origin as the timed stop.
+            # Every participating UE must deliver its first packet before two
+            # seconds. Complete-frame delivery is not required by this timer.
+            # Use the same scenario origin as the common stop timer.
             self.scenario_first_frame_handle = asyncio.get_running_loop().call_later(
-                1.0, self.check_scenario_first_frames, dict(context), begin + 1_000_000_000)
+                2.0, self.check_scenario_first_frames, dict(context), begin + 2_000_000_000)
             # Elapsed MEC time, independent of source timestamps or frame rate.
             # Schedule from MEC release, not runner polling or UE receipt time.
             self.scenario_stop_handle = asyncio.get_running_loop().call_at(
                 begin / 1e9 + self.scenario_stream_duration_s,
                 self.stop_scenario, dict(context))
+            # Preserve each encoder's normal GOP; shift only linux2's release.
+            delays = {}
             for u in users:
-                self.videos[self.scenario_videos[u.alias]].expected_start = begin / 1e9
+                video = self.videos[self.scenario_videos[u.alias]]
+                delays[u.alias] = (video.current["gop_frames"] / video.current["fps"] / 2
+                                   if u.alias == "linux2" else 0.0)
+                video.expected_start = begin / 1e9 + delays[u.alias]
             receipts = {}
             history = {u.uid: [] for u in users}
             queued_ns = None
@@ -746,13 +752,16 @@ class Engine:
                 return receipt
 
             try:
-                # Stagger initial release enqueueing by 1 ms between UEs.
-                for index, u in enumerate(users):
-                    if index:
-                        await asyncio.sleep(0.001)
+                for u in sorted(users, key=lambda u: delays[u.alias]):
+                    # Sleep yields the event loop; stop/abort timers remain active.
+                    await asyncio.sleep(max(0, begin / 1e9 + delays[u.alias] - time.monotonic()))
+                    if (self.scenario != context or self.scenario_error or self.scenario_stop_sent
+                            or any(not peer.connected or peer.generation != generations[peer.uid]
+                                   for peer in users)):
+                        raise ValueError("scenario or connection changed during release")
                     receipts[u.uid] = queue_start(u)
                 queued_ns = time.monotonic_ns()
-                deadline = begin / 1e9 + 0.2
+                deadline = time.monotonic() + 0.2
                 for round_index in range(2):
                     pending = [r.done for r in receipts.values() if not r.done.done()]
                     if pending:
@@ -778,7 +787,7 @@ class Engine:
                     status="started", **context, start_unix_ns=self.scenario_start_unix_ns,
                     purpose=self.scenario_purpose,
                     stream_duration_s=self.scenario_stream_duration_s,
-                    start_monotonic_ns=begin, queue_loop_ns=queued_ns - begin,
+                    start_delays_s=delays, start_monotonic_ns=begin, queue_loop_ns=queued_ns - begin,
                     release_elapsed_ns=time.monotonic_ns() - begin,
                     sends={u.alias: [r.evidence() for r in history[u.uid]] for u in users},
                 )

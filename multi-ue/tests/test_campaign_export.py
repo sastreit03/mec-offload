@@ -199,7 +199,7 @@ def test_timed_attempt_export_uses_evidence_totals_and_preserves_counts(tmp_path
                     video_id="v", frame_id=fid, outcome="completed",
                     stage_times=dict(first_packet_monotonic_ns=arrival))
                for attempt, fid, arrival in (("good", 0, 12_000_000_000),
-                                             ("good", 1, 16_000_000_000),
+                                             ("good", 1, 17_000_000_000),
                                              ("bad", 0, 12_000_000_000))]
     write_jsonl(jobs, records)
     ran = tmp_path / "ran.jsonl"
@@ -234,7 +234,7 @@ def test_timed_attempt_export_uses_evidence_totals_and_preserves_counts(tmp_path
 
 def test_middle_five_seconds_preserves_outcomes_and_prunes_related_rows(tmp_path):
     start = 10_000_000_000
-    offsets = [999_999_999, 1_000_000_000, 5_999_999_999, 6_000_000_000, None]
+    offsets = [1_999_999_999, 2_000_000_000, 6_999_999_999, 7_000_000_000, None]
     evidence = dict(release=dict(start_monotonic_ns=start),
                     videos={"v": dict(ue_alias="pixel1", counters={"completed": 3, "failed": 2},
                                       frame_counts_validated=True)})
@@ -264,7 +264,7 @@ def test_middle_five_seconds_preserves_outcomes_and_prunes_related_rows(tmp_path
     report = export.validate(db, scenarios, states)
     assert report["status"] == "pass"
     window = export.select_export_window(db, states)
-    assert (window["start_s"], window["end_s"], window["end_exclusive"]) == (1, 6, True)
+    assert (window["start_s"], window["end_s"], window["end_exclusive"]) == (2, 7, True)
     assert (window["exported"], window["outside_window"], window["unknown_window"]) == (2, 2, 1)
     assert window["attempts"][0]["unknown_window"] == 1
     assert db.execute("SELECT frame_id,outcome,result_ready_monotonic_ns FROM frames ORDER BY frame_id").fetchall() == [

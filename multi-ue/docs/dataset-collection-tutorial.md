@@ -339,8 +339,8 @@ must have exactly `videos_per_ue` inventory entries; each file must have at leas
 at least C × A available segments per UE. These are generator requirements,
 not proof that a selected segment is long enough for runtime transmission.
 
-The MEC currently issues stop seven seconds after release and then drains.
-Export selects arrivals in `[1 s, 6 s)` relative to MEC release. `duration_s`
+The MEC currently issues stop eight seconds after release and then drains.
+Export selects arrivals in `[2 s, 7 s)` relative to MEC release. `duration_s`
 and the manifest's historical frame count do not change this timer. Sources
 must have enough remaining video for the entire transmission plus stop-command
 delay; a 150-frame extract is insufficient at 30 FPS. Reusing source content
@@ -428,7 +428,7 @@ campaign frame rate.
 
 Next, generate the manifest in a fresh campaign directory and inspect the
 selected files and starting positions. Verify each selected source has enough
-playable duration for the seven-second transmission plus stop-command delay
+playable duration for the eight-second transmission plus stop-command delay
 before deploying and running it.
 
 ## 11. Generate the immutable manifest
@@ -559,7 +559,7 @@ ffprobe -v error -select_streams v:0 \
 ```
 
 Replace the filename with one printed above. Require enough remaining playable
-duration after the selected start for seven seconds plus stop-command delay.
+duration after the selected start for eight seconds plus stop-command delay.
 Hash/metadata checks do not replace decode validation or a live client check.
 If an input or assignment is wrong, correct it and generate into a fresh,
 uniquely named campaign directory. Do not manually edit the manifest or lock.
@@ -647,8 +647,8 @@ real-time pacing. A newly uploaded file is verified before its final rename.
 Each `.pav` contains the key, frame count and sequential length-prefixed Annex-B
 access units with an IDR flag. The app builds its in-memory frame table during
 scenario preparation. The encoder covers the larger of the assigned frame
-count and eight seconds at the assigned fps, allowing one second beyond the
-current seven-second stop timer. A short source fails staging. If the stop is
+count and nine seconds at the assigned fps, allowing one second beyond the
+current eight-second stop timer. A short source fails staging. If the stop is
 delayed beyond the available content the app reports a sender failure.
 
 After the last handset, run this check before starting the campaign:
@@ -1790,8 +1790,8 @@ PY
 Successful parsing is a transfer check, not a completeness audit. Analysis must
 verify accepted-attempt coverage and join UE transmissions/receipts with MEC
 jobs. Separate UE-set scenarios using the manifest, including two-Linux-UE runs. For the canonical
-collection window, select frames whose first MEC packet arrival is in `[1 s,
-6 s)` after the MEC scenario release, retaining later result receipts. Count
+collection window, select frames whose first MEC packet arrival is in `[2 s,
+7 s)` after the MEC scenario release, retaining later result receipts. Count
 unknown window membership and missing receipts explicitly. The exporter’s
 window rule is in [`export_campaign_dataset.py`](../tools/export_campaign_dataset.py).
 Store generated summaries separately from this raw review directory.
@@ -1834,12 +1834,12 @@ Outputs go to `runs/campaigns/$CAMPAIGN/diagnostics/results/`:
 Groups use exact participating UE aliases, so different combinations with the
 same UE count remain separate. Group membership is listed in the JSON and
 Markdown. Statistics include only the checkpoint's selected valid attempts.
-Frame selection requires MEC first-packet arrival in `[1 s, 6 s)` and a
-successful MEC WebSocket send at or before 6 s, relative to MEC release.
+Frame selection requires MEC first-packet arrival in `[2 s, 7 s)` and a
+successful MEC WebSocket send at or before 7 s, relative to MEC release.
 The analyzer requires `diagnostics/mec/events.jsonl` to match `send_attempt`
 records by result ID and scenario/attempt. Results sent after the cutoff or
 without send evidence are excluded from UE and MEC statistics and the SLO
-denominator; exclusion counts are reported. UE receipts after six seconds
+denominator; exclusion counts are reported. UE receipts after seven seconds
 remain eligible if the MEC send met the cutoff. UE latency is
 first result receipt minus transmission time on the same UE clock. Failed
 result receipts are included in latency distributions. Missing receipts count

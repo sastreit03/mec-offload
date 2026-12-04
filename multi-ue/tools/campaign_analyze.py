@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize valid attempts with MEC arrival in [1,6) s and result send <=6 s.
+"""Summarize valid attempts with MEC arrival in [2,7) s and result send <=7 s.
 
 Usage: python3 tools/campaign_analyze.py --campaign-dir runs/campaigns/NAME
 Inputs: scenarios.jsonl, state.sqlite3, diagnostics/mec/{jobs,events}.jsonl, and
@@ -77,7 +77,7 @@ STAGE_INTERVALS.update({
 })
 STAGES = [*STAGE_SECONDS, 'mec_cuda_event', *STAGE_INTERVALS]
 SIGNED_STAGES = {'mec_stream_waiting_est'}
-SELECTION_RULE = 'mec-arrival-[1,6)-send-by-6-v1'
+SELECTION_RULE = 'mec-arrival-[2,7)-send-by-7-v1'
 
 
 def read_jsonl(path):
@@ -280,7 +280,7 @@ def analyze(campaign_dir, slo_ms=150.0):
             if type(arrival) is not int or arrival < 0:
                 counts['unknown_window'] += 1
                 continue
-            if not start + 1 * 10**9 <= arrival < start + 6 * 10**9:
+            if not start + 2 * 10**9 <= arrival < start + 7 * 10**9:
                 counts['outside_window'] += 1
                 continue
             counts['arrival_window'] += 1
@@ -293,7 +293,7 @@ def analyze(campaign_dir, slo_ms=150.0):
                 continue
             if sent < arrival:
                 raise ValueError(f'{key}: result send precedes first packet arrival')
-            if sent > start + 6 * 10**9:
+            if sent > start + 7 * 10**9:
                 counts['sent_after_cutoff'] += 1
                 continue
             counts['selected'] += 1
@@ -349,10 +349,10 @@ def analyze(campaign_dir, slo_ms=150.0):
     result = dict(schema_version=2, campaign_id=campaign_id, run_id=next(iter(runs)),
                   selection_rule=SELECTION_RULE,
                   campaign_directory=str(campaign_dir), slo_threshold_ms=slo_ms,
-                  selection='Accepted valid attempts only; MEC first packet arrival in [1,6) seconds and earliest successful MEC WebSocket send at or before 6 seconds, relative to MEC scenario release',
+                  selection='Accepted valid attempts only; MEC first packet arrival in [2,7) seconds and earliest successful MEC WebSocket send at or before 7 seconds, relative to MEC scenario release',
                   latency_definition='First UE result receipt minus UE transmission timestamp; includes completed and failed result receipts',
                   percentile_definition='Linear interpolation at (n-1)*q; pooled samples are frame-weighted',
-                  slo_definition='Completed result with UE latency <= threshold / arrival-window frames whose results were sent by 6 seconds; selected frames missing UE receipts fail; later UE receipts are retained',
+                  slo_definition='Completed result with UE latency <= threshold / arrival-window frames whose results were sent by 7 seconds; selected frames missing UE receipts fail; later UE receipts are retained',
                   mec_timing_notes='Same-host durations. Missing stages excluded, not zero. CUDA event overlaps inference; processing includes pre/inference/post, excludes reorder/tracking. Serialization excludes disk replay, socket queue, network.',
                   window_counts=dict(window), checkpoint_status_counts=dict(Counter(r['status'] for r in states)),
                   duplicates_ignored=dict(duplicates), warnings=warnings, inputs=inputs,
@@ -386,7 +386,7 @@ def analyze(campaign_dir, slo_ms=150.0):
 def write_markdown(path, result):
     lines = [f"# Latency summary: {result['campaign_id']}", '',
              f"MEC run: `{result['run_id']}`. SLO: {result['slo_threshold_ms']:g} ms.", '',
-             result['selection']+'. UE receipts after 6 seconds remain eligible when the MEC send met the cutoff.', '',
+             result['selection']+'. UE receipts after 7 seconds remain eligible when the MEC send met the cutoff.', '',
              result['slo_definition']+'.', '',
              result['latency_definition']+'. Missing results are excluded from latency statistics but fail the SLO.', '',
              'All latency values are milliseconds; percentiles use linear interpolation.', '']

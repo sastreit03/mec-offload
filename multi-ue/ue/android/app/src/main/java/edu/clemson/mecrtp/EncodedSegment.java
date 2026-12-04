@@ -25,7 +25,7 @@ final class EncodedSegment {
   }
 
   static int count(JSONObject assignment, int fps) throws Exception {
-    return Math.max(assignment.getInt("frame_count"), 8 * fps);
+    return Math.max(assignment.getInt("frame_count"), 9 * fps);
   }
 
   static EncodedSegment read(InputStream source, String key, String name, int count, int gop)

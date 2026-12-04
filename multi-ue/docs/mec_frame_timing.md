@@ -231,7 +231,7 @@ python tools/campaign_plot.py --campaign-dir runs/campaigns/VALIDATION_NAME
 
 The plotter imports the analyzer's stage registry, so new metrics automatically
 produce CDFs; old logs yield missing samples and skipped plots. Valid-attempt
-selection, arrival window **[1 s, 6 s)** and successful MEC send **<=6 s** remain
+selection, arrival window **[2 s, 7 s)** and successful MEC send **<=7 s** remain
 unchanged. Inspect CPU wall/thread time, RLE run count and optional GC overlap
 for segmentation tails, then executor/handoff/serialization/send/persistence
 timings. Compare measured overhead and latency distributions before deploying

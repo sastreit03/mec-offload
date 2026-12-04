@@ -17,7 +17,7 @@ def load_frames(folder, assignment, cfg):
     width, height, fps, gop, rate = (cfg[k] for k in PROFILE)
     if rate != assignment["bitrate_bps"]:
         raise ValueError("Assigned and admitted bitrates differ")
-    count = max(assignment["frame_count"], 8 * fps)
+    count = max(assignment["frame_count"], 9 * fps)
     key = f"px1-{sha}-{assignment['source_start_frame']}-{count}-{width}x{height}-{fps}-{gop}-{rate}"
     paths = list(folder.glob(key + "-*.pav"))
     if len(paths) != 1:

@@ -210,12 +210,12 @@ def test_attempt_requires_final_confirmation(tmp_path, monkeypatch, confirmed, p
         requests.append(path)
         if path.endswith("/arm"):
             assert value["purpose"] == purpose
-            assert value["stream_duration_s"] == (5 if purpose == "warmup" else 7)
+            assert value["stream_duration_s"] == (5 if purpose == "warmup" else 8)
             return dict(status="armed")
         if path.endswith("/start"):
             assert "lead_s" not in value
             return dict(status="started", start_unix_ns=1, queue_loop_ns=1,
-                        purpose=purpose, stream_duration_s=5 if purpose == "warmup" else 7)
+                        purpose=purpose, stream_duration_s=5 if purpose == "warmup" else 8)
         assert path.endswith("/finalize")
         return dict(context, status="finalized" if confirmed else "rejected")
     monkeypatch.setattr(MODULE, "http_json", http)

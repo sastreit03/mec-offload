@@ -29,9 +29,9 @@ class Campaign(unittest.IsolatedAsyncioTestCase):
             cfg = dict(width=16,height=16,fps=10,gop_frames=10,bitrate_bps=100000,
                        config_version=1,plan_version=1)
             sha = "a"*64
-            key = f"px1-{sha}-0-80-16x16-10-10-100000"
-            data = struct.pack(">4sH",b"PAV1",len(key))+key.encode()+struct.pack(">I",80)
-            for i in range(80):
+            key = f"px1-{sha}-0-90-16x16-10-10-100000"
+            data = struct.pack(">4sH",b"PAV1",len(key))+key.encode()+struct.pack(">I",90)
+            for i in range(90):
                 au = b"\0\0\0\1"+(b"\x65" if i%10==0 else b"\x41")+b"x"*2000
                 data += struct.pack(">IB",len(au),int(i%10==0))+au
             (root/f"{key}-{hashlib.sha256(data).hexdigest()}.pav").write_bytes(data)
@@ -146,9 +146,9 @@ class Campaign(unittest.IsolatedAsyncioTestCase):
         cfg = dict(width=16, height=16, fps=1, gop_frames=1, bitrate_bps=100)
         sha = "e"*64
         assignment = dict(media_sha256=sha, source_start_frame=0, frame_count=8, bitrate_bps=100)
-        key = f"px1-{sha}-0-8-16x16-1-1-100"
-        data = struct.pack(">4sH", b"PAV1", len(key)) + key.encode() + struct.pack(">I", 8)
-        data += (struct.pack(">IB", 5, 1) + bytes.fromhex("0000000165")) * 8
+        key = f"px1-{sha}-0-9-16x16-1-1-100"
+        data = struct.pack(">4sH", b"PAV1", len(key)) + key.encode() + struct.pack(">I", 9)
+        data += (struct.pack(">IB", 5, 1) + bytes.fromhex("0000000165")) * 9
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             (path / (key + "-" + "0"*64 + ".pav")).write_bytes(data)
