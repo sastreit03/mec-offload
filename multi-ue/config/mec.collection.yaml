@@ -1,11 +1,11 @@
 # Fixed-policy dataset collection. These defaults support manual runs; the
 # campaign arm contract selects and validates each UE's manifest candidate.
-run_id: 20261204-pilot-mps-collection
+run_id: 20261204-pilot-no-mps-collection
 mode: collection
 catalog: tasks.yaml
 profiles: profiles.collection.yaml
 backend: torchscript
-mps_enabled: true
+mps_enabled: false
 advertised_ip: 192.168.72.136
 edgeric_target: 192.168.71.140:50052
 runs_dir: runs
