@@ -733,10 +733,12 @@ class Engine:
                 begin / 1e9 + self.scenario_stream_duration_s,
                 self.stop_scenario, dict(context))
             # Preserve each encoder's normal GOP; shift only linux2's release.
+            # current is observed from incoming media and is None before start.
+            # Use the validated settings also used to construct the UE config.
             delays = {}
             for u in users:
                 video = self.videos[self.scenario_videos[u.alias]]
-                delays[u.alias] = (video.current["gop_frames"] / video.current["fps"] / 2
+                delays[u.alias] = (self.cfg.gop_frames / self.cfg.fps / 2
                                    if u.alias == "linux2" else 0.0)
                 video.expected_start = begin / 1e9 + delays[u.alias]
             receipts = {}

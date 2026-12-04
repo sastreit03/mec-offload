@@ -199,9 +199,12 @@ def test_linux2_half_gop_release_and_abort_during_delay(armed, abort):
         first.alias = "linux1"
         engine.scenario_assignments = {u.alias: {} for u in (first, second)}
         sent_at = {}
+        engine.cfg.fps = 10
+        engine.cfg.gop_frames = 10
         for u in (first, second):
-            v = Video(u.alias, u.uid, "detection", 1, 0, state="ACTIVE",
-                      current={"fps": 10, "gop_frames": 10})
+            v = Video(u.alias, u.uid, "detection", 1, 0, state="AWAITING_DELIVERY")
+            # Before release, no descriptor has arrived to populate current.
+            assert v.current is None
             engine.videos[v.vid] = v
             engine.scenario_videos[u.alias] = v.vid
             u.scenario_ack = (CONTEXT["attempt_id"], u.generation, u.alias)
