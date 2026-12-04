@@ -6,7 +6,8 @@ max_sessions: 64
 # Aetheredge: Initially treat new-data TBS as payload; MEC progress remains confirmed.
 payload_fraction: 1.0
 capacity_max_age_s: 0.3
-log_weight_samples: true
+# Weight samples are only logged outside shadow mode; radio/resource logs remain enabled.
+log_weight_samples: false
 utility:
   b_min: 1.0
   delta_s: 0.0005

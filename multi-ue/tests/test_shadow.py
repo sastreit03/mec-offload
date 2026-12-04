@@ -1,4 +1,5 @@
 import asyncio
+import json
 from pathlib import Path
 import yaml
 from muApp_mec.runtime import Runtime
@@ -29,6 +30,8 @@ def test_shadow_runtime_never_publishes_weight_actions(tmp_path):
             listen="127.0.0.1:0",
             trace_file=str(tmp_path / "none"),
             runs_dir=str(tmp_path / "edge"),
+            # Even an older config requesting samples must not log shadow weights.
+            log_weight_samples=True,
         )
         adapter = Adapter()
         runtime = Runtime(cfg, adapter)
@@ -38,5 +41,8 @@ def test_shadow_runtime_never_publishes_weight_actions(tmp_path):
         await asyncio.gather(task, return_exceptions=True)
         assert adapter.index > 1 and adapter.sent == [] and adapter.closed
         assert (runtime.root / "associations.json").is_file()
+        events = [json.loads(line) for line in (runtime.root / "events.jsonl").read_text().splitlines()]
+        assert events  # Other diagnostic events are still recorded.
+        assert not any(event["type"] == "weights" for event in events)
 
     asyncio.run(exercise())

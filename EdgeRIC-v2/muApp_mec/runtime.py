@@ -940,7 +940,9 @@ class Runtime:
                     action = {bindings[u].rnti: v for u, v in w.items()}
                     if self.cfg["mode"] == "heuristic":
                         self.adapter.send(self.last_index, action)
-                    if self.cfg.get("log_weight_samples"):
+                    # Shadow mode never applies these actions. Logging every
+                    # metric tick (often empty) dwarfs the useful radio reports.
+                    if self.cfg["mode"] != "shadow" and self.cfg.get("log_weight_samples"):
                         self.event(
                             "weights",
                             shadow=self.cfg["mode"] == "shadow",
