@@ -1,5 +1,6 @@
 import asyncio
 import json
+import time
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,46 @@ CONTEXT = {
     "scenario_id": "scenario-001",
     "attempt_id": "attempt-001",
 }
+
+
+@pytest.mark.parametrize("purpose", ["warmup", "measurement"])
+@pytest.mark.parametrize("wrong_key", ["run_id", "campaign_id", "scenario_id", "attempt_id"])
+def test_radio_reports_without_purpose_refresh_armed_watchdog(tmp_path, purpose, wrong_key):
+    """Use the actual receive loop: checking radio health alone misses fencing bugs."""
+    async def exercise():
+        cfg, catalog, profiles = development_config(tmp_path)
+        cfg.mode = "collection"
+        cfg.runs_dir = str(tmp_path)
+        engine = Engine(cfg, catalog, profiles)
+        engine.arm_scenario(dict(CONTEXT, purpose=purpose))
+        # A rejected report would leave this expired and invalidate the attempt.
+        engine.scenario_report_at = time.monotonic() - 10
+        stale_at = engine.scenario_report_at
+        report = dict(CONTEXT, run_id=cfg.run_id, source_generation="edge-a",
+                      sequence=1, association_losses={}, evidence_errors=0,
+                      telemetry_errors={}, metric_age_s=0.0, ues={})
+
+        async def stream(request):
+            assert request["purpose"] == purpose
+            yield dict(report, **{wrong_key: "wrong"})
+            assert engine.last_report is None
+            assert engine.scenario_report_at == stale_at
+            # Match EdgeRIC's wire schema: no purpose field, but exact IDs.
+            report["window_end_unix_ns"] = time.time_ns()
+            yield report
+            assert engine.last_report == report
+            assert engine.scenario_report_at > stale_at
+            engine.check_scenario_report_timeout()
+            assert engine.scenario_error is None
+            raise asyncio.CancelledError
+
+        engine.rpc.stream = stream
+        try:
+            with pytest.raises(asyncio.CancelledError):
+                await asyncio.wait_for(engine.receive_reports(), timeout=1)
+        finally:
+            engine.record.close()
+    asyncio.run(exercise())
 
 
 @pytest.mark.parametrize("sample_age,lease_left,valid", [

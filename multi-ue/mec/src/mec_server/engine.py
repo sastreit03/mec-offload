@@ -3186,7 +3186,12 @@ class Engine:
                     received_unix_ns = time.time_ns()
                     if r.get("run_id") != self.cfg.run_id:
                         continue
-                    expected = self.join_context()
+                    # purpose describes local execution/evidence, not radio
+                    # identity. EdgeRIC echoes only the established join keys;
+                    # requiring purpose would discard every armed report.
+                    context = self.join_context()
+                    expected = {key: context[key] for key in (
+                        "run_id", "campaign_id", "scenario_id", "attempt_id")}
                     actual = {key: r.get(key) for key in expected}
                     if actual != expected:
                         self.record.event(
