@@ -12,12 +12,13 @@ runs_dir: runs
 weights_dir: weights
 fps: 10
 gop_frames: 10
-applications: [detection, segmentation]
+applications: [detection, segmentation, tracking]
 priority_streams: [-3]
 gop_policy: fixed
 priority_policy: fixed
 fixed_candidates:
   detection: detection-yolo26x-500k
+  tracking: tracking-yolo26m-1000k
   segmentation: segmentation-segformer-b3-500k
 keyframe_interleaving:
   enabled: true
