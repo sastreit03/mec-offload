@@ -146,6 +146,11 @@ class Runner:
     def __init__(self, args, scenarios, state):
         self.args = args
         self.scenarios = scenarios
+        # Stable across retries/resume; generated warmups are outside this count.
+        self.scenario_positions = {
+            scenario["scenario_id"]: index
+            for index, scenario in enumerate(scenarios, start=1)
+        }
         self.state = state
         self.stop = False
         self.recovery_error = None
@@ -177,6 +182,9 @@ class Runner:
                 "scenario_valid": "VALID",
             }.get(kind, kind.replace("_", " ").upper())
             fields = [time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(item["unix_ns"] / 1e9))]
+            position = self.scenario_positions.get(value.get("scenario_id"))
+            if position is not None:
+                fields.append(f"progress={position}/{len(self.scenarios)}")
             for key, name in (("scenario_id", "scenario"), ("attempt_id", "attempt"),
                               ("attempt_number", "number")):
                 if key in value:
