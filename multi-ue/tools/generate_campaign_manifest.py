@@ -241,12 +241,49 @@ def validate_config(config):
             raise ValueError("radio sample_rate_hz must equal fft_size * subcarrier_spacing_hz")
 
 
+def assign_independent_segments(config, inventory, scenarios):
+    """Use one shared subset once per UE, without same-scenario collisions."""
+    aliases = list(config["ues"])
+    if len(aliases) != 2 or any(
+        {u["ue_alias"] for u in s["ues"]} != set(aliases) for s in scenarios
+    ):
+        raise ValueError("independent_segments_per_ue requires two UEs in every scenario")
+    pools = {}
+    for alias, slots in media_slots(config, inventory).items():
+        # Content hashes identify a segment even when filenames differ between UEs.
+        pools[alias] = {(s["media_sha256"], s["source_start_frame"]): s for s in slots}
+        if len(pools[alias]) != len(slots):
+            raise ValueError(f"duplicate media segments for {alias}")
+    keys = sorted(pools[aliases[0]])
+    if set(keys) != set(pools[aliases[1]]):
+        raise ValueError("independent_segments_per_ue requires matching media pools")
+    count = len(scenarios)
+    if count < 2 or count > len(keys):
+        raise ValueError(f"need at least two scenarios and {count} unique segments; available {len(keys)}")
+    random.Random(int(digest([config["campaign_seed"], "shared-media-subset"])[:16], 16)).shuffle(keys)
+    first = keys[:count]
+    second = list(first)
+    rng = random.Random(int(digest([config["campaign_seed"], "independent-media", aliases[1]])[:16], 16))
+    # Sattolo's shuffle guarantees no element stays at its original position.
+    # Both UEs use the same subset exactly once, but never the same segment together.
+    for index in range(count - 1, 0, -1):
+        other = rng.randrange(index)
+        second[index], second[other] = second[other], second[index]
+    for index, scenario in enumerate(scenarios):
+        assignment = {aliases[0]: first[index], aliases[1]: second[index]}
+        for ue in scenario["ues"]:
+            ue.update(pools[ue["ue_alias"]][assignment[ue["ue_alias"]]])
+
+
 def build(config, catalog, inventory):
     validate_config(config)
     candidates = candidate_index(catalog)
     conditions = channel_conditions(config)
     tier_assignment_mode = config.get("tier_assignment", "shared")
-    if tier_assignment_mode == "shared":
+    independent_media = config["media"].get("selection") == "independent_segments_per_ue"
+    if independent_media:
+        media = slot_cycles = None
+    elif tier_assignment_mode == "shared":
         media = media_assignments(config, inventory, conditions)
         slot_cycles = None
     else:
@@ -290,7 +327,9 @@ def build(config, catalog, inventory):
                 key = (app, tier[app], bitrate)
                 if key not in candidates:
                     raise ValueError(f"catalog has no candidate {key}")
-                if slot_cycles is None:
+                if independent_media:
+                    asset = {}  # Assigned after scenario ordering is finalized below.
+                elif slot_cycles is None:
                     asset = media[(condition["condition_id"], rotation_number, ue)]
                 else:
                     slots = slot_cycles[ue]
@@ -341,6 +380,8 @@ def build(config, catalog, inventory):
         raise ValueError(f"generated {len(scenarios)} scenarios; expected {expected}")
     if config["execution"].get("randomize_order"):
         random.Random(config["campaign_seed"]).shuffle(scenarios)
+    if independent_media:
+        assign_independent_segments(config, inventory, scenarios)
     for index, scenario in enumerate(scenarios):
         scenario["execution_index"] = index
     return scenarios

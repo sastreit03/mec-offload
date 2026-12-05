@@ -3,6 +3,7 @@ from itertools import product
 from pathlib import Path
 
 import yaml
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,6 +12,57 @@ SPEC = importlib.util.spec_from_file_location(
 )
 MANIFEST = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MANIFEST)
+
+
+def full_campaign_inputs():
+    config = yaml.safe_load((ROOT / "config/campaigns/20261205-no-mps-full.yaml").read_text())
+    catalog = yaml.safe_load((ROOT / "config/tasks.yaml").read_text())
+    pools = {
+        alias: [dict(media_id=f"video-{i}", path=f"/datasets/video-{i}.mov",
+                     sha256=f"{i + 1:064x}", source_frames=1200)
+                for i in range(178)]
+        for alias in config["ues"]
+    }
+    return config, catalog, {"pools": pools}
+
+
+def test_full_campaign_independent_segments_and_complete_configuration_pairs():
+    config, catalog, media = full_campaign_inputs()
+    scenarios = MANIFEST.build(config, catalog, media)
+    assert scenarios == MANIFEST.build(config, catalog, media)
+    assert len(scenarios) == 2304
+    assert len({s["scenario_id"] for s in scenarios}) == 2304
+    segments = {alias: set() for alias in config["ues"]}
+    pairs = set()
+    for index, scenario in enumerate(scenarios):
+        assert scenario["execution_index"] == index
+        assert scenario["factors"]["ue_set"] == "two_ue"
+        first, second = scenario["ues"]
+        keys = [(u["media_sha256"], u["source_start_frame"]) for u in scenario["ues"]]
+        assert keys[0] != keys[1]
+        for ue, key in zip(scenario["ues"], keys):
+            assert ue["frame_count"] == 90
+            assert 0 <= ue["source_start_frame"] <= 1080
+            assert ue["source_start_frame"] % 90 == 0
+            segments[ue["ue_alias"]].add(key)
+        pairs.add((first["candidate_id"], second["candidate_id"]))
+    assert len(segments["linux1"]) == 2304
+    assert segments["linux1"] == segments["linux2"]
+    candidates = {c["id"] for c in catalog["configurations"]
+                  if c["bitrate_bps"] in {500000, 1000000, 2000000, 4000000}}
+    assert len(candidates) == 48
+    assert pairs == set(product(candidates, repeat=2))
+
+
+def test_independent_media_rejects_insufficient_or_mismatched_pools():
+    config, catalog, media = full_campaign_inputs()
+    config["media"]["segments_per_video"] = 12
+    with pytest.raises(ValueError, match="unique segments"):
+        MANIFEST.build(config, catalog, media)
+    config["media"]["segments_per_video"] = 13
+    media["pools"]["linux2"][0]["sha256"] = "f" * 64
+    with pytest.raises(ValueError, match="matching media pools"):
+        MANIFEST.build(config, catalog, media)
 
 
 def inventory(config):

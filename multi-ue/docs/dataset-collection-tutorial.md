@@ -325,12 +325,26 @@ Check support before preparing the media:
   channel condition, application rotation, and UE, and reuses it across tiers
   and UE sets. It does **not** implement selection by UE/tier with reuse across
   applications.
-- With `tier_assignment: per_ue`, it cycles through a seeded per-UE segment list
+- With `media.selection: independent_segments_per_ue`, every scenario must have
+  the same two UEs and both inventories must contain the same segment pool.
+  The generator selects one seeded subset with one segment per scenario, then
+  assigns it in different orders to the UEs. Each UE uses every selected segment
+  once; the two UEs never receive the identical segment in the same scenario.
+  Different segments may come from the same video. Insufficient unique segments
+  cause an error instead of cycling. This rule takes precedence over the legacy
+  rules below.
+- Otherwise, with `tier_assignment: per_ue`, it cycles through a seeded per-UE segment list
   as assignments are generated. This does not guarantee paired content across
   applications or UE sets.
-- `media.selection` is descriptive in the current generator; editing that text
-  does not change the selection algorithm. Unsupported reuse rules require
-  implementation and verification before manifest generation.
+- Other `media.selection` values retain the legacy behavior described above;
+  arbitrary new names do not implement additional selection algorithms.
+
+For `20261205-no-mps-full`, use only `two_ue: [linux1, linux2]`, nine
+application rotations, 16 tiers and `tier_assignment: per_ue`. This produces
+2,304 paired scenarios with randomized execution order. The full inventory has
+178 videos with 13 validated 90-frame segments each (2,314 available); the
+independent selection rule uses 2,304 of these for each UE. Warmups are outside
+the manifest and retries retain their original assignments.
 
 Choose `media.videos_per_ue`, `segments_per_video`, and
 `frames_per_scenario` together with the media inventory. Every declared UE

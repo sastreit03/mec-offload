@@ -1,0 +1,156 @@
+schema_version: 1
+campaign_name: 20261205-no-mps-full
+campaign_seed: 20261123
+
+duration_s: 5
+fps: 10
+gop_frames: 10
+
+# This profile is part of every scenario ID and exported dataset row.
+radio:
+  profile_id: band78-51prb
+  carrier_prbs: 51
+  nominal_bandwidth_mhz: 20
+  center_frequency_hz: 3309480000
+  subcarrier_spacing_hz: 30000
+  fft_size: 1024
+  sample_rate_hz: 30720000
+  threequarter_sampling: false
+
+policies:
+  ran_scheduler: proportional_fair
+  edgeric_mode: shadow
+  mec_mode: collection
+  mec_queue: fifo_per_application
+  cuda_priority: -3
+  drain_timeout_s: 120
+
+ues:
+  linux1: {kind: linux, hardware: NVIDIA Jetson AGX Orin}
+  linux2: {kind: linux, hardware: Ubuntu 22.04 desktop, CPU-only OAI, B210}
+
+ue_sets:
+  #one_ue: [linux1]
+  two_ue: [linux1, linux2]
+  #four_ue: [pixel1, pixel2, pixel3, linux1]
+
+# Applications: {detection, tracking, segmentation}
+application_rotations:
+  - linux1: segmentation
+    linux2: segmentation
+  - linux1: segmentation
+    linux2: detection
+  - linux1: segmentation
+    linux2: tracking
+  - linux1: detection
+    linux2: detection
+  - linux1: detection
+    linux2: segmentation
+  - linux1: detection
+    linux2: tracking
+  - linux1: tracking
+    linux2: tracking
+  - linux1: tracking
+    linux2: segmentation
+  - linux1: tracking
+    linux2: detection
+
+# Full cross-product of four bitrates and four model sizes per application.
+# Each UE chooses its tier independently (16 x 16 paired tier assignments).
+tier_assignment: per_ue
+tiers:
+  - tier: 0
+    bitrate_bps: 500000
+    detection: yolo26n
+    tracking: yolo26n
+    segmentation: segformer-b0
+  - tier: 1
+    bitrate_bps: 500000
+    detection: yolo26m
+    tracking: yolo26m
+    segmentation: segformer-b1
+  - tier: 2
+    bitrate_bps: 500000
+    detection: yolo26l
+    tracking: yolo26l
+    segmentation: segformer-b2
+  - tier: 3
+    bitrate_bps: 500000
+    detection: yolo26x
+    tracking: yolo26x
+    segmentation: segformer-b3
+  - tier: 4
+    bitrate_bps: 1000000
+    detection: yolo26n
+    tracking: yolo26n
+    segmentation: segformer-b0
+  - tier: 5
+    bitrate_bps: 1000000
+    detection: yolo26m
+    tracking: yolo26m
+    segmentation: segformer-b1
+  - tier: 6
+    bitrate_bps: 1000000
+    detection: yolo26l
+    tracking: yolo26l
+    segmentation: segformer-b2
+  - tier: 7
+    bitrate_bps: 1000000
+    detection: yolo26x
+    tracking: yolo26x
+    segmentation: segformer-b3
+  - tier: 8
+    bitrate_bps: 2000000
+    detection: yolo26n
+    tracking: yolo26n
+    segmentation: segformer-b0
+  - tier: 9
+    bitrate_bps: 2000000
+    detection: yolo26m
+    tracking: yolo26m
+    segmentation: segformer-b1
+  - tier: 10
+    bitrate_bps: 2000000
+    detection: yolo26l
+    tracking: yolo26l
+    segmentation: segformer-b2
+  - tier: 11
+    bitrate_bps: 2000000
+    detection: yolo26x
+    tracking: yolo26x
+    segmentation: segformer-b3
+  - tier: 12
+    bitrate_bps: 4000000
+    detection: yolo26n
+    tracking: yolo26n
+    segmentation: segformer-b0
+  - tier: 13
+    bitrate_bps: 4000000
+    detection: yolo26m
+    tracking: yolo26m
+    segmentation: segformer-b1
+  - tier: 14
+    bitrate_bps: 4000000
+    detection: yolo26l
+    tracking: yolo26l
+    segmentation: segformer-b2
+  - tier: 15
+    bitrate_bps: 4000000
+    detection: yolo26x
+    tracking: yolo26x
+    segmentation: segformer-b3
+
+channels:
+  enabled: false
+
+media:
+  # Same 2,304-segment subset, used once per UE in different seeded orders.
+  selection: independent_segments_per_ue
+  videos_per_ue: 178
+  frames_per_scenario: 90
+  segments_per_video: 13
+
+execution:
+  randomize_order: true
+  expected_scenarios: 2304
+  checkpoint_database: runs/campaigns/20261205-no-mps-full/state.sqlite3
