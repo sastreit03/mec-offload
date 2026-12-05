@@ -384,8 +384,8 @@ import hashlib
 from pathlib import Path
 import yaml
 
-inventory = yaml.safe_load(Path('config/campaigns/media-inventory-pilot-linux.yaml').read_text())
-source = Path('datasets/campaign-v2')
+inventory = yaml.safe_load(Path('config/campaigns/media-inventory-full.yaml').read_text())
+source = Path('datasets/campaign-full')
 verified = {}
 for alias, assets in inventory['pools'].items():
     print(alias, len(assets), 'inventory entries')
@@ -439,7 +439,7 @@ chosen above. These shell variables are reused in the inspection commands:
 ```bash
 cd ~/mec-offload-ad/multi-ue
 #CAMPAIGN="my-campaign-v1"  # Replace with your campaign_name.
-INVENTORY="config/campaigns/media-inventory-pilot-linux.yaml"
+INVENTORY="config/campaigns/media-inventory-full.yaml"
 CAMPAIGN_DIR="${PWD}/runs/campaigns/${CAMPAIGN}"
 
 if [ -e "$CAMPAIGN_DIR" ]; then
@@ -991,10 +991,10 @@ cd ~/mec-offload-ad/multi-ue
 docker inspect oai-nr-ue --format 'status={{.State.Status}}'
 docker exec oai-nr-ue ip -4 addr show oaitun_ue1
 docker exec oai-nr-ue python3 -c \
-  'from pathlib import Path; p=Path("/datasets/campaign-v2"); print("dataset exists:", p.is_dir()); print("videos:", len(list(p.glob("*.mov")))); print("client mounted:", Path("/multi-ue/ue/linux/src/mec_ue/client.py").is_file())'
+  'from pathlib import Path; p=Path("/datasets/campaign-full"); print("dataset exists:", p.is_dir()); print("videos:", len(list(p.glob("*.mov")))); print("client mounted:", Path("/multi-ue/ue/linux/src/mec_ue/client.py").is_file())'
 ```
 
-Replace `/datasets/campaign-v2` if the chosen inventory uses a different path.
+Replace `/datasets/campaign-full` if the chosen inventory uses a different path.
 Require the tunnel IPv4 address, the expected video count, and mounted client
 code. If anything is missing, fix attachment or mounts before starting the
 client. See [`docker-compose.ue-mec.yaml`](../../ue/config/common/docker-compose.ue-mec.yaml)
@@ -1093,7 +1093,7 @@ cd ~/mec-offload-ad/multi-ue
 #CAMPAIGN=my-new-campaign  # Replace with the campaign directory name you are starting.
 ./scripts/softue-client-supervisor.sh \
   --ue-alias linux1 \
-  --source-dir /datasets/campaign-v2 \
+  --source-dir /datasets/campaign-full \
   --logs "/multi-ue/runs/$CAMPAIGN/ue/linux1" \
   --preview-port 0
 ```
@@ -1105,7 +1105,7 @@ cd ~/mec-offload-ad/multi-ue
 #CAMPAIGN=my-new-campaign  # Replace with the campaign directory name you are starting.
 ./scripts/softue-client-supervisor.sh \
   --ue-alias linux2 \
-  --source-dir /datasets/campaign-v2 \
+  --source-dir /datasets/campaign-full \
   --logs "/multi-ue/runs/$CAMPAIGN/ue/linux2" \
   --preview-port 0
 ```

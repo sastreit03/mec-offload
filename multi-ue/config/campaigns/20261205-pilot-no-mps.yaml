@@ -86,9 +86,9 @@ channels:
 
 media:
   selection: unique_segment_per_channel_rotation_and_ue
-  videos_per_ue: 42
-  frames_per_scenario: 150
-  segments_per_video: 1
+  videos_per_ue: 178
+  frames_per_scenario: 90
+  segments_per_video: 4
 
 execution:
   randomize_order: true

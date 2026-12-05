@@ -1,0 +1,3567 @@
+schema_version: 1
+pools:
+  pixel1:
+  - media_id: 009215e2-ea063b28
+    path: /sdcard/Movies/AetheredgeCampaign/009215e2-ea063b28.mov
+    sha256: fa66608afe9084ab4b9c63f5dbf024d505dbe59fe901104389137c85d4e14bd6
+    source_frames: 1204
+  - media_id: 00322f82-286ab9b3
+    path: /sdcard/Movies/AetheredgeCampaign/00322f82-286ab9b3.mov
+    sha256: d7a6b6eec8e543805368dc6645d0b3e5be9173c7a63fa67c15710672f06b72d0
+    source_frames: 1203
+  - media_id: 006c0799-10697723
+    path: /sdcard/Movies/AetheredgeCampaign/006c0799-10697723.mov
+    sha256: 85d94d06d4e9f9be43f32382bb9fba8c5f1c572363eca56eb795aece67b964a5
+    source_frames: 1207
+  - media_id: 02621ea2-399eaeb2
+    path: /sdcard/Movies/AetheredgeCampaign/02621ea2-399eaeb2.mov
+    sha256: 4a5f7406ab9c672f123cb9204b81a306d65476df46da07b0df9f6b2847b49fa2
+    source_frames: 1203
+  - media_id: 02b7b9ee-4cd88e31
+    path: /sdcard/Movies/AetheredgeCampaign/02b7b9ee-4cd88e31.mov
+    sha256: 20a60511e941c79b096388ede91066c74d2fb3566b640e1b5a62e77ec3689fb9
+    source_frames: 1208
+  - media_id: 01dd2e02-88356eaa
+    path: /sdcard/Movies/AetheredgeCampaign/01dd2e02-88356eaa.mov
+    sha256: a5a726440623f2f28c0cb4d21735f6e7e3b252574b5f3f3ca3ad1208f2df6726
+    source_frames: 1210
+  - media_id: 0045e757-66a334b5
+    path: /sdcard/Movies/AetheredgeCampaign/0045e757-66a334b5.mov
+    sha256: ec2517303c4a0592742747623fc01fde205d360334af9ce4633fe21d30d67c98
+    source_frames: 1202
+  - media_id: 00f42f6b-b1ca1f6c
+    path: /sdcard/Movies/AetheredgeCampaign/00f42f6b-b1ca1f6c.mov
+    sha256: 4562e7cee0c125c7503c0d766991c25156e7fac8f8a7802c39a38043ff86d1e3
+    source_frames: 1202
+  - media_id: 0081e3ea-3f7b0282
+    path: /sdcard/Movies/AetheredgeCampaign/0081e3ea-3f7b0282.mov
+    sha256: 49db5cbdbdb03270f363bf0cd5bbb126095333cb443ee0acd1527f435ec0285d
+    source_frames: 1210
+  - media_id: 0217af10-63bbd387
+    path: /sdcard/Movies/AetheredgeCampaign/0217af10-63bbd387.mov
+    sha256: d0bd4bfece3cc0dd5f4c658b83ed278a58efb0f554d02c5c2216c3972c5ddc62
+    source_frames: 1205
+  - media_id: 00714cd3-48d6b290
+    path: /sdcard/Movies/AetheredgeCampaign/00714cd3-48d6b290.mov
+    sha256: 7b9b7430fb1c5832e128eefc9124dcee8182fc069f2e7ad7121069aa3d57620b
+    source_frames: 1212
+  - media_id: 0035afff-bd191d6a
+    path: /sdcard/Movies/AetheredgeCampaign/0035afff-bd191d6a.mov
+    sha256: 49ce47ba9d44d033e94e7025594e92379ba5aa1fb75d761cd3b1e9c5cecf6e69
+    source_frames: 1205
+  - media_id: 0234afb5-874e7f20
+    path: /sdcard/Movies/AetheredgeCampaign/0234afb5-874e7f20.mov
+    sha256: 5494a94fdada763e1df3d2d562f0ee6b59b7392cfe098cef72cfdf3580851b38
+    source_frames: 1204
+  - media_id: 024dd592-94359ff1
+    path: /sdcard/Movies/AetheredgeCampaign/024dd592-94359ff1.mov
+    sha256: f0a5ce9811bd607fb9975e2b3ca2585d96ee5dfd04d391677f0a82b2e460f676
+    source_frames: 1210
+  - media_id: 00eb41b2-6bbff2ca
+    path: /sdcard/Movies/AetheredgeCampaign/00eb41b2-6bbff2ca.mov
+    sha256: 5fafb960180325e5327c11043608fe352d2a1fe08cbecca21ff05e6e66a2671d
+    source_frames: 1207
+  - media_id: 0168e22b-dad440f5
+    path: /sdcard/Movies/AetheredgeCampaign/0168e22b-dad440f5.mov
+    sha256: c9a0127680fd969798c55c88e5f02e51adf69b53447c6893dcfb48a293f147f6
+    source_frames: 1207
+  - media_id: 01a54273-6df5e1d3
+    path: /sdcard/Movies/AetheredgeCampaign/01a54273-6df5e1d3.mov
+    sha256: fb337a16c0cc13a2c1d13151bf9c68b8587e9e2c87d6a6f87cd18f43498c62f6
+    source_frames: 1209
+  - media_id: 007c11bf-f6da335c
+    path: /sdcard/Movies/AetheredgeCampaign/007c11bf-f6da335c.mov
+    sha256: d77a803641479f1f82cc96f7237e43bdb2dfc9d7ab1082b454d3a85aaf785e37
+    source_frames: 1207
+  - media_id: 0094ffe5-596e38bd
+    path: /sdcard/Movies/AetheredgeCampaign/0094ffe5-596e38bd.mov
+    sha256: 9d99405c19bb41f1e980b0d418b61880702b63fe52852608a8920650635c0711
+    source_frames: 1212
+  - media_id: 006fdb67-a1455b77
+    path: /sdcard/Movies/AetheredgeCampaign/006fdb67-a1455b77.mov
+    sha256: 7082cd5af5e74679de72634fe3999c02e1348c8170149f1605c2112d49c33980
+    source_frames: 1202
+  - media_id: 01ce75e2-fc93bd7e
+    path: /sdcard/Movies/AetheredgeCampaign/01ce75e2-fc93bd7e.mov
+    sha256: 7a407244d4650f0710e3be66fa67fff7608bf7e3bb82d058ab97ced36a1e1ba1
+    source_frames: 1200
+  - media_id: 005ee183-0100ac18
+    path: /sdcard/Movies/AetheredgeCampaign/005ee183-0100ac18.mov
+    sha256: 9c74fbce53411d8b80d4e5c29bf26626850c0629d1612be21c78376c12e3227c
+    source_frames: 1213
+  - media_id: 0096bcca-bfb5ea6c
+    path: /sdcard/Movies/AetheredgeCampaign/0096bcca-bfb5ea6c.mov
+    sha256: ee885c3efcb6e1383452c3d036c1589ad8891d231b81194bf24f7f8a28372ebe
+    source_frames: 1213
+  - media_id: 02a79112-1c04010d
+    path: /sdcard/Movies/AetheredgeCampaign/02a79112-1c04010d.mov
+    sha256: c47642c6499158d07a720224527e4167af130a18a11dae91c68a6fb02473c663
+    source_frames: 1206
+  - media_id: 01d3a4d7-aaf41e75
+    path: /sdcard/Movies/AetheredgeCampaign/01d3a4d7-aaf41e75.mov
+    sha256: 53333c8e33b689055658849c5fcd0ae6679ab59cd5cadb83c8fdc90493973d43
+    source_frames: 1210
+  - media_id: 02097021-05dcbf23
+    path: /sdcard/Movies/AetheredgeCampaign/02097021-05dcbf23.mov
+    sha256: bdf636671fad9f979faaed5f895c505f791ea30a5561cf5f34a1b647c1eee11b
+    source_frames: 1211
+  - media_id: 002b485a-3f6603f2
+    path: /sdcard/Movies/AetheredgeCampaign/002b485a-3f6603f2.mov
+    sha256: 2a587d4efd344c3bf9a75a9560aae2290859fe66563f4978cc03ed4b64927ce8
+    source_frames: 1203
+  - media_id: 01d3a4d7-7940d3f0
+    path: /sdcard/Movies/AetheredgeCampaign/01d3a4d7-7940d3f0.mov
+    sha256: bc63dce8fae75bf5deec0e958b82e2dc356cc02958e2bf7d2e419fa6b8107aea
+    source_frames: 1212
+  - media_id: 00d15d58-9197cde5
+    path: /sdcard/Movies/AetheredgeCampaign/00d15d58-9197cde5.mov
+    sha256: 6665b4ca9a8c3182b63a3a5a8348e26388c7a13d00f189265fba91733976ffbd
+    source_frames: 1203
+  - media_id: 01a4deab-0f7d41cc
+    path: /sdcard/Movies/AetheredgeCampaign/01a4deab-0f7d41cc.mov
+    sha256: 9a22940fa456e8e0cff60460df1ea7c0151b7a425e24ff1a98beb6233ae650bf
+    source_frames: 1206
+  - media_id: 002d290d-90f2bab2
+    path: /sdcard/Movies/AetheredgeCampaign/002d290d-90f2bab2.mov
+    sha256: adea3374f6098607418006a6970b5e2bbb9dd84aecd94eaad7ffe6bb8a746912
+    source_frames: 1210
+  - media_id: 000f157f-30b30f5e
+    path: /sdcard/Movies/AetheredgeCampaign/000f157f-30b30f5e.mov
+    sha256: 8782671084d580d26ae2a88fcaf8d31126a0f8249ceaa79fccbb8b9f49cf8f8d
+    source_frames: 1216
+  - media_id: 01ccbe43-9852f803
+    path: /sdcard/Movies/AetheredgeCampaign/01ccbe43-9852f803.mov
+    sha256: 05866446222444676f84756e52a01abad1ea78a13df42950ba0b99e512702f44
+    source_frames: 1206
+  - media_id: 0229e497-f4eed706
+    path: /sdcard/Movies/AetheredgeCampaign/0229e497-f4eed706.mov
+    sha256: 4c8f74d5310bda2f411516d79df0567bd692231248087bf73083c11e00cee031
+    source_frames: 1210
+  - media_id: 01a4deab-9d5e5a17
+    path: /sdcard/Movies/AetheredgeCampaign/01a4deab-9d5e5a17.mov
+    sha256: e3a61fe70484c529566a3efdf42ce2eb91edd56e5ed277b09323a1810125099c
+    source_frames: 1215
+  - media_id: 0045e757-088840fc
+    path: /sdcard/Movies/AetheredgeCampaign/0045e757-088840fc.mov
+    sha256: fe50ad58b26c73bf2c74961c35d232d6264644b32fd41b5a42972c599813310b
+    source_frames: 1210
+  - media_id: 019cd27a-04f32671
+    path: /sdcard/Movies/AetheredgeCampaign/019cd27a-04f32671.mov
+    sha256: 684c7f23948e06527e47993b989d3055dca4f1ca3c03c2282e0ae6af3762844b
+    source_frames: 1207
+  - media_id: 0276479f-18918bff
+    path: /sdcard/Movies/AetheredgeCampaign/0276479f-18918bff.mov
+    sha256: 5c99877e24033de97c314370e229948a94c3479d4b5d89a7e7dc00e167670502
+    source_frames: 1205
+  - media_id: 0263b4e2-dcbc1fb8
+    path: /sdcard/Movies/AetheredgeCampaign/0263b4e2-dcbc1fb8.mov
+    sha256: a89a2636870a65d75ecb8ed31039e291c97705686b379d40d7e826636d4eb0a3
+    source_frames: 1202
+  - media_id: 02b3f1b2-eb3e84c6
+    path: /sdcard/Movies/AetheredgeCampaign/02b3f1b2-eb3e84c6.mov
+    sha256: cdcf374ef95c7cc4cc0f2e1d1d82c47429fa094cbf82bece6da4989ece95a4cf
+    source_frames: 1206
+  - media_id: 012c118a-b3092f3b
+    path: /sdcard/Movies/AetheredgeCampaign/012c118a-b3092f3b.mov
+    sha256: a06b87df375169e2f74ef7289e3e2c6314e26e68e5c4c98623333c2f400cc798
+    source_frames: 1207
+  - media_id: 00423717-eba4da41
+    path: /sdcard/Movies/AetheredgeCampaign/00423717-eba4da41.mov
+    sha256: f21c2928a72040c54437807169238107ad1131f110a3faaa3fbdaf887c64412c
+    source_frames: 1206
+  - media_id: 007ae77f-79995643
+    path: /sdcard/Movies/AetheredgeCampaign/007ae77f-79995643.mov
+    sha256: 28410b2a79bb0ee1dc84ab2e00b748f4987aeaec3a2baae31659b6bc3606c1ff
+    source_frames: 1208
+  - media_id: 008d2a0a-ac995caf
+    path: /sdcard/Movies/AetheredgeCampaign/008d2a0a-ac995caf.mov
+    sha256: 3be8ac660a87de55eadd7acc6b36ee8230d5a5daaafde21f208074718a098c03
+    source_frames: 1209
+  - media_id: 026e1e49-771df1d9
+    path: /sdcard/Movies/AetheredgeCampaign/026e1e49-771df1d9.mov
+    sha256: 3e828cbf13172c6611c492826be1c1f39932549a7551d15bf3c15a41f0d59273
+    source_frames: 1208
+  - media_id: 00d7268f-fd4487be
+    path: /sdcard/Movies/AetheredgeCampaign/00d7268f-fd4487be.mov
+    sha256: a36f5de6874da2f8c572703aa883f365065571a16e9f147ec5784945ca75814e
+    source_frames: 1216
+  - media_id: 024ac038-8a8b481c
+    path: /sdcard/Movies/AetheredgeCampaign/024ac038-8a8b481c.mov
+    sha256: 2028dafb06cebf685c0b1e17034a149c4d9ff72d5b1fb19e49a7c20559651275
+    source_frames: 1206
+  - media_id: 009b0eb2-bbef939f
+    path: /sdcard/Movies/AetheredgeCampaign/009b0eb2-bbef939f.mov
+    sha256: 5a5a5044f322bc175efc465ea8cb83edbf7c2fe85ba22d18c6831cb90e8e914c
+    source_frames: 1200
+  - media_id: 007aeb45-3e75ce0e
+    path: /sdcard/Movies/AetheredgeCampaign/007aeb45-3e75ce0e.mov
+    sha256: 2d89b4ba07a1225aa15c5d9369e6ab33cac5211f9b0c2b877f9d5534569caf9c
+    source_frames: 1213
+  - media_id: 004071a4-ef4bf541
+    path: /sdcard/Movies/AetheredgeCampaign/004071a4-ef4bf541.mov
+    sha256: ff01fe181a58bbe7a26b2d591d678fd230ca423fd196e4bb27d418160746f4f6
+    source_frames: 1212
+  - media_id: 0060b445-5acc00ed
+    path: /sdcard/Movies/AetheredgeCampaign/0060b445-5acc00ed.mov
+    sha256: 9a4d0d71f1779f922bac7d6291efadaec790699456d5fe1384aa04cb73c7b635
+    source_frames: 1210
+  - media_id: 006a4209-4f3bf6cf
+    path: /sdcard/Movies/AetheredgeCampaign/006a4209-4f3bf6cf.mov
+    sha256: 3d0919d09b7b12f885f99755ad4a44c48fcd5e31c02669b99b70e9a42bb14cf7
+    source_frames: 1209
+  - media_id: 0062298d-2d787502
+    path: /sdcard/Movies/AetheredgeCampaign/0062298d-2d787502.mov
+    sha256: ee0292f9e6ca46af1cbf6624cfac0e6e6dcefe99507207813c689b043638c2a9
+    source_frames: 1205
+  - media_id: 024b92c0-0a350fc3
+    path: /sdcard/Movies/AetheredgeCampaign/024b92c0-0a350fc3.mov
+    sha256: d1e25e0120dccf965eaa617dccd8da2327fb43ae1c85e476359f1681e6d3e67a
+    source_frames: 1213
+  - media_id: 00cf8e3d-4683d983
+    path: /sdcard/Movies/AetheredgeCampaign/00cf8e3d-4683d983.mov
+    sha256: 992903295590583c3283eabf54bd30114198e983d515e4cf8c8a0fabecd79752
+    source_frames: 1205
+  - media_id: 01a0fe55-298688cb
+    path: /sdcard/Movies/AetheredgeCampaign/01a0fe55-298688cb.mov
+    sha256: d3cab54b394e40bd080b6d31cdae35122fed9440081e64e17e289fdace33e1fa
+    source_frames: 1211
+  - media_id: 01aeb4e2-7d6000f2
+    path: /sdcard/Movies/AetheredgeCampaign/01aeb4e2-7d6000f2.mov
+    sha256: abd9deb11c834859140cdc37d2c8512e25a784e13a7903c4d8738b3c09b99e9f
+    source_frames: 1208
+  - media_id: 0088cf04-319858ad
+    path: /sdcard/Movies/AetheredgeCampaign/0088cf04-319858ad.mov
+    sha256: 9419866ffa5bb9fb08a274b3abe0fda368001f655adec7e4f83ed622b5382b60
+    source_frames: 1205
+  - media_id: 003baca5-70c87fc6
+    path: /sdcard/Movies/AetheredgeCampaign/003baca5-70c87fc6.mov
+    sha256: c64fa406abfd48ed16bf7d7d0c531e467239eddd17b476d09b21763bba00d26b
+    source_frames: 1203
+  - media_id: 011f8556-41affeb2
+    path: /sdcard/Movies/AetheredgeCampaign/011f8556-41affeb2.mov
+    sha256: a47497128f39b9299c66d4f181cd1b956f987dd4a93e3fe11da63c1a860f7cb3
+    source_frames: 1205
+  - media_id: 0141ab5f-fc9afdd2
+    path: /sdcard/Movies/AetheredgeCampaign/0141ab5f-fc9afdd2.mov
+    sha256: 3a3298dbf2fbcd0de361db2be9357b76c89a345cd4bc2d3285e20386146faaf1
+    source_frames: 1213
+  - media_id: 01dc8414-3e5938b1
+    path: /sdcard/Movies/AetheredgeCampaign/01dc8414-3e5938b1.mov
+    sha256: ca705b96cce4ee3168e5537218b766d3f224cc9526791e4ffd209459010953d8
+    source_frames: 1214
+  - media_id: 010526ea-7a0c620d
+    path: /sdcard/Movies/AetheredgeCampaign/010526ea-7a0c620d.mov
+    sha256: 61796daab24724af99422fa81a77a211b3e93ee607df6a8baff16c658408050f
+    source_frames: 1208
+  - media_id: 01c4035b-bcaeb067
+    path: /sdcard/Movies/AetheredgeCampaign/01c4035b-bcaeb067.mov
+    sha256: ae1ac95196cf26103a929f9cbae1145e07af796f98a7d87af5bae5ac2734e6b1
+    source_frames: 1209
+  - media_id: 00721168-56efa5c2
+    path: /sdcard/Movies/AetheredgeCampaign/00721168-56efa5c2.mov
+    sha256: 526347204f3d2ee42a56bbf87c7c832ab7ca01ca1a42cfe0c883c1bd298ca39d
+    source_frames: 1205
+  - media_id: 014324ec-d139c447
+    path: /sdcard/Movies/AetheredgeCampaign/014324ec-d139c447.mov
+    sha256: debc56f532740116e1578bb11b38fc27aa40f60cae270cefee2fcd05c14d1eb3
+    source_frames: 1205
+  - media_id: 0048f391-e9bfaf62
+    path: /sdcard/Movies/AetheredgeCampaign/0048f391-e9bfaf62.mov
+    sha256: 4ef08c7b8714c0cd2478d37841c51d529eafca75b6284a67d6dd9044ea8235dc
+    source_frames: 1213
+  - media_id: 02669bf6-e34063e6
+    path: /sdcard/Movies/AetheredgeCampaign/02669bf6-e34063e6.mov
+    sha256: ea774f6619936820785728cde41d3edb915521765581840639a625ea4bd04b53
+    source_frames: 1211
+  - media_id: 02191150-4615d36f
+    path: /sdcard/Movies/AetheredgeCampaign/02191150-4615d36f.mov
+    sha256: aa762fce1ced2af2a95dab74a8f3a61cda1163fdb0bb27796ef4976a83223189
+    source_frames: 1212
+  - media_id: 029aad77-628b9c45
+    path: /sdcard/Movies/AetheredgeCampaign/029aad77-628b9c45.mov
+    sha256: 251f24524f5eebe510363192b61b4fc42cbda5d954760366e4b785e0ca6f382b
+    source_frames: 1210
+  - media_id: 00202076-9eaa8e42
+    path: /sdcard/Movies/AetheredgeCampaign/00202076-9eaa8e42.mov
+    sha256: 84fd08d9cdedea2e8c3a5d42f7c8418a7b9761f392cc7f31b5cd651f14d7bb2f
+    source_frames: 1208
+  - media_id: 01ff2210-c4cd7f4f
+    path: /sdcard/Movies/AetheredgeCampaign/01ff2210-c4cd7f4f.mov
+    sha256: 5faf4992b9023cbba4fa6324a88a4051c136f2cfd74180d87b702cbc34d4cf7f
+    source_frames: 1209
+  - media_id: 0033b19f-65613f7e
+    path: /sdcard/Movies/AetheredgeCampaign/0033b19f-65613f7e.mov
+    sha256: ec88c7187ce748a3558d3cd6f2caf722d5ac0727c7d7adb9344a856c94f62256
+    source_frames: 1208
+  - media_id: 00b93c6e-6298aa25
+    path: /sdcard/Movies/AetheredgeCampaign/00b93c6e-6298aa25.mov
+    sha256: 629e6eb9c70bb69e6291028543af5b87b19949715a7810c1ce538f41cdc71e7a
+    source_frames: 1203
+  - media_id: 028258e3-9d6e3ffa
+    path: /sdcard/Movies/AetheredgeCampaign/028258e3-9d6e3ffa.mov
+    sha256: 214e8114ebf6089bce9f95644890984f5fe3c0cfd120bc73758b96b44481c666
+    source_frames: 1212
+  - media_id: 00313a01-b53a2998
+    path: /sdcard/Movies/AetheredgeCampaign/00313a01-b53a2998.mov
+    sha256: 8d741c1c832cae4c3503df847ea9afb715b1acc9f6175aaa23953f0735f4bd3e
+    source_frames: 1205
+  - media_id: 017e2d3b-765af5a6
+    path: /sdcard/Movies/AetheredgeCampaign/017e2d3b-765af5a6.mov
+    sha256: 14623ab515afbefaf227bea8a4a73623806c39d2e51123676d7e767885aff613
+    source_frames: 1200
+  - media_id: 021c0ade-877a81e9
+    path: /sdcard/Movies/AetheredgeCampaign/021c0ade-877a81e9.mov
+    sha256: b6797983ae6432dd5683befb3d5690371a9701f3b30b13acac4d7b337f5c5d6c
+    source_frames: 1204
+  - media_id: 00488b40-0a8cf1a0
+    path: /sdcard/Movies/AetheredgeCampaign/00488b40-0a8cf1a0.mov
+    sha256: 4dc855dee6e86545f0a49085ba4f4c9645dcbc0f327ba8333e5e1f1531ea7000
+    source_frames: 1216
+  - media_id: 023b022b-be4d30c6
+    path: /sdcard/Movies/AetheredgeCampaign/023b022b-be4d30c6.mov
+    sha256: 39fe940e4665a742e244d838e2093ab7d2c07a6e04b2273005f86c741a6ba40b
+    source_frames: 1212
+  - media_id: 00268999-9f6d5823
+    path: /sdcard/Movies/AetheredgeCampaign/00268999-9f6d5823.mov
+    sha256: ca52274b28c90c2a8bbd5b5deb5cbd402d9f3ee101814c5363467d15df001f0c
+    source_frames: 1207
+  - media_id: 0065fe83-c80cf6c3
+    path: /sdcard/Movies/AetheredgeCampaign/0065fe83-c80cf6c3.mov
+    sha256: 30208ff5a3602b8c085ff59da15415920bfc2ac47df1de886afbe86e9b426205
+    source_frames: 1203
+  - media_id: 00a820ef-2b98dcf5
+    path: /sdcard/Movies/AetheredgeCampaign/00a820ef-2b98dcf5.mov
+    sha256: 5f083bf031787d2b0f9209dd8af8c22ebab98f8e4c1ef00471c7c07b52b8aca1
+    source_frames: 1209
+  - media_id: 001c5339-9a6cdd3e
+    path: /sdcard/Movies/AetheredgeCampaign/001c5339-9a6cdd3e.mov
+    sha256: 29224dd437f35d6031753ed264186e925b2e5f49b3a6c0b2a0b58356e3cfb1c5
+    source_frames: 1205
+  - media_id: 015ccf71-4b65f4bf
+    path: /sdcard/Movies/AetheredgeCampaign/015ccf71-4b65f4bf.mov
+    sha256: 2c50b3f9024be06484abebdfaa471d6d8939442416a8a3d3152faf6ae23aad94
+    source_frames: 1206
+  - media_id: 024817df-f92d7680
+    path: /sdcard/Movies/AetheredgeCampaign/024817df-f92d7680.mov
+    sha256: 360e6174d3c9c5ed6b69565fe1f1d71b25b35939be75fd5902df2930b212e5c7
+    source_frames: 1209
+  - media_id: 019b6143-8c8d343e
+    path: /sdcard/Movies/AetheredgeCampaign/019b6143-8c8d343e.mov
+    sha256: 108917c5343a619f74a3e622d30a6e134d07e7d1111e6e6e192f74f5b1615d84
+    source_frames: 1206
+  - media_id: 015f23ad-5049df48
+    path: /sdcard/Movies/AetheredgeCampaign/015f23ad-5049df48.mov
+    sha256: 44ddba0ee1b1f42b08139fcb091ea32f6692740e02cf779774383153d4b919ce
+    source_frames: 1210
+  - media_id: 01c5fd90-949d2d90
+    path: /sdcard/Movies/AetheredgeCampaign/01c5fd90-949d2d90.mov
+    sha256: af03d40c7e7c255773c82bc615c135eeae0ccf875740f3400bec88e4a56721d6
+    source_frames: 1211
+  - media_id: 028daae4-27c30b20
+    path: /sdcard/Movies/AetheredgeCampaign/028daae4-27c30b20.mov
+    sha256: ad3f1f6dde432fe90912629f22c283f59e9680d9b829d34eab2c407173627cb5
+    source_frames: 1210
+  - media_id: 021009a2-432c266f
+    path: /sdcard/Movies/AetheredgeCampaign/021009a2-432c266f.mov
+    sha256: e4715105dee07644253df24596d2a44121003db5b8a26409b179bbe1e65c33dc
+    source_frames: 1202
+  - media_id: 0062298d-e6abad2f
+    path: /sdcard/Movies/AetheredgeCampaign/0062298d-e6abad2f.mov
+    sha256: 6d14dfcbbf90a27c12ad1b62fb4a3b4a772c9f561e55f729ff6725a80102c3ee
+    source_frames: 1211
+  - media_id: 00a820ef-d655700e
+    path: /sdcard/Movies/AetheredgeCampaign/00a820ef-d655700e.mov
+    sha256: f62889580e48367250776c24ce4745175892c5751f55aa5a818ddda8e022b718
+    source_frames: 1210
+  - media_id: 002d290d-fa2a8964
+    path: /sdcard/Movies/AetheredgeCampaign/002d290d-fa2a8964.mov
+    sha256: 6fdaee7e04492cba47d8142c36ef080b0b51f5e68f59c549e74ed71fcb765ed0
+    source_frames: 1206
+  - media_id: 022bf1ed-b3675f44
+    path: /sdcard/Movies/AetheredgeCampaign/022bf1ed-b3675f44.mov
+    sha256: 950408edd4631f065da0b7ad4affe4612669de6520fd51437362dc6320cb2eb1
+    source_frames: 1209
+  - media_id: 02522f64-cf006cd5
+    path: /sdcard/Movies/AetheredgeCampaign/02522f64-cf006cd5.mov
+    sha256: 895f4bc76f6247a124929d552341e17383e70b42382a3323e11ff0cb7d552b74
+    source_frames: 1202
+  - media_id: 002685b6-856c17f7
+    path: /sdcard/Movies/AetheredgeCampaign/002685b6-856c17f7.mov
+    sha256: 84129a69e03b020a3cd65cdc0de8ac9aedfb10cddbde193ad1294b11bd77f929
+    source_frames: 1212
+  - media_id: 016a73c3-ee66beda
+    path: /sdcard/Movies/AetheredgeCampaign/016a73c3-ee66beda.mov
+    sha256: 9e5d85987806548548384cbe35e32183963f82cd64f29457870761b59b65e11a
+    source_frames: 1206
+  - media_id: 0096bcca-095d2c02
+    path: /sdcard/Movies/AetheredgeCampaign/0096bcca-095d2c02.mov
+    sha256: 9b4040835a9bedaf582c6245a2e4c312f07ebd862c9fa7f33129caf784eafb9b
+    source_frames: 1208
+  - media_id: 013742f1-3a043a4e
+    path: /sdcard/Movies/AetheredgeCampaign/013742f1-3a043a4e.mov
+    sha256: c1d96f738e5b8800f9270184ab6f20717552c2d0d084ab484a2a7dbae5a8fffa
+    source_frames: 1208
+  - media_id: 028b5d16-45f7e11a
+    path: /sdcard/Movies/AetheredgeCampaign/028b5d16-45f7e11a.mov
+    sha256: 71a5c7b1950a86d1166ad3f8c6c37fc78300e0b85f8cd29325bb18d513b2260c
+    source_frames: 1208
+  - media_id: 01dc1bbe-8919b3d8
+    path: /sdcard/Movies/AetheredgeCampaign/01dc1bbe-8919b3d8.mov
+    sha256: bb4a29a8ffca773af3320fd49db9efd5922eae2db2de9dfa452cd5159d19a1f7
+    source_frames: 1203
+  - media_id: 0128cdde-289cd9e9
+    path: /sdcard/Movies/AetheredgeCampaign/0128cdde-289cd9e9.mov
+    sha256: 20bafa07eecd3d7d73333f1fadae2970444cb5b9c8f1a118550eecf4d43814b5
+    source_frames: 1205
+  - media_id: 00f0dd0f-5e9c9557
+    path: /sdcard/Movies/AetheredgeCampaign/00f0dd0f-5e9c9557.mov
+    sha256: 46c988cb8608476d336254e1feefe449257115eb0768e047307bd9a4456a630d
+    source_frames: 1210
+  - media_id: 015ccf71-56e8d5b8
+    path: /sdcard/Movies/AetheredgeCampaign/015ccf71-56e8d5b8.mov
+    sha256: 60bb698179b59ec58128f535037fb22d0141699903e8ad07b9810b4adf1b5b58
+    source_frames: 1201
+  - media_id: 026d68d3-bb2704f1
+    path: /sdcard/Movies/AetheredgeCampaign/026d68d3-bb2704f1.mov
+    sha256: 8f48f6a7015353f318d15a604e39df4d7345f682b51331ffca1772b937479620
+    source_frames: 1207
+  - media_id: 016c5aac-f5e49c84
+    path: /sdcard/Movies/AetheredgeCampaign/016c5aac-f5e49c84.mov
+    sha256: 85eedd1cbea031ad926adbbb51f33292f9fe3825299c080e0663b673249875d6
+    source_frames: 1208
+  - media_id: 0256f56a-35c8e2fe
+    path: /sdcard/Movies/AetheredgeCampaign/0256f56a-35c8e2fe.mov
+    sha256: ec4dad0f4dd950e39aa6cdf687f61732addb8dbc09db8a7b4c7ec7a01a21234b
+    source_frames: 1212
+  - media_id: 00f89335-1825f637
+    path: /sdcard/Movies/AetheredgeCampaign/00f89335-1825f637.mov
+    sha256: a80991852200dbd83b24559050f4220c5c2d33d8bf5fd1eec83e33706c8c8807
+    source_frames: 1208
+  - media_id: 0051e391-d32a618e
+    path: /sdcard/Movies/AetheredgeCampaign/0051e391-d32a618e.mov
+    sha256: b9c05c98535290a322041f0c62d8315c9eaaf847f29c3fe1f31255a5d492ecee
+    source_frames: 1248
+  - media_id: 0096bcca-369281bd
+    path: /sdcard/Movies/AetheredgeCampaign/0096bcca-369281bd.mov
+    sha256: afb895ff3f72ee734b75bb1f02c3b1b58fe35dc6679f98e49f11b2a8e36253e9
+    source_frames: 1204
+  - media_id: 00a1176f-0652080e
+    path: /sdcard/Movies/AetheredgeCampaign/00a1176f-0652080e.mov
+    sha256: d0ba4f84d34a9ed2c88d8d2bf5aa8d8eb9973b91c39a06062fe7330e614252d2
+    source_frames: 1210
+  - media_id: 01041028-15488454
+    path: /sdcard/Movies/AetheredgeCampaign/01041028-15488454.mov
+    sha256: 8cacdb620ce5d8d1d4b0838b2ae894b053f03e37a079965123753ad14c5b2801
+    source_frames: 1207
+  - media_id: 01551335-542af6dd
+    path: /sdcard/Movies/AetheredgeCampaign/01551335-542af6dd.mov
+    sha256: d82a68fa09b9599af12829dee846dc88301db10efa2e4481cd354e3e2e1848a2
+    source_frames: 1211
+  - media_id: 01fa77d0-e86c6400
+    path: /sdcard/Movies/AetheredgeCampaign/01fa77d0-e86c6400.mov
+    sha256: b5b33af2833c791ea6260725f5a78a91da2c70aae0118e6187054e8fa97bdc08
+    source_frames: 1208
+  - media_id: 00a0f008-3c67908e
+    path: /sdcard/Movies/AetheredgeCampaign/00a0f008-3c67908e.mov
+    sha256: 024651a98f9f25bf9297b44d371fc0333307e52ba981afc90cf2b524d2474a5d
+    source_frames: 1210
+  - media_id: 027e72be-8b4f222c
+    path: /sdcard/Movies/AetheredgeCampaign/027e72be-8b4f222c.mov
+    sha256: 5e46f38fec0f7dc21d5544a3843f6cce52acc7af85f7844e73de29948afb6ace
+    source_frames: 1204
+  - media_id: 02a0f142-1b621396
+    path: /sdcard/Movies/AetheredgeCampaign/02a0f142-1b621396.mov
+    sha256: 8f67abb191446e066f015bea8a1a0ed0d58c2d6c0208b510f63cbf9f7f45ca51
+    source_frames: 1204
+  - media_id: 029abf56-094a6f08
+    path: /sdcard/Movies/AetheredgeCampaign/029abf56-094a6f08.mov
+    sha256: c844511f1aa0d1efd187f9a1611453584ad69574b5418c60dd5624bee647ef95
+    source_frames: 1211
+  - media_id: 01ee7c33-667e3aa0
+    path: /sdcard/Movies/AetheredgeCampaign/01ee7c33-667e3aa0.mov
+    sha256: 0ec051375731059a019a93144765702503ca34a41284727af0441ce7c521b5b2
+    source_frames: 1204
+  - media_id: 02a54ddc-ed40d4d2
+    path: /sdcard/Movies/AetheredgeCampaign/02a54ddc-ed40d4d2.mov
+    sha256: 77a55de707bf6e3a4a1d98d3254bbc4651cca944f234bc53ec2ecd602bd0b79a
+    source_frames: 1212
+  - media_id: 01ab0f6d-b74b888d
+    path: /sdcard/Movies/AetheredgeCampaign/01ab0f6d-b74b888d.mov
+    sha256: b529768da3afa2d77052847a78ad57c8e0986767a83fc15f70437571b9a926f9
+    source_frames: 1208
+  - media_id: 01dfa9c5-8e06d106
+    path: /sdcard/Movies/AetheredgeCampaign/01dfa9c5-8e06d106.mov
+    sha256: b4d162d64d7546e3bb637008f72839c3cc30b7227120dfbcd660248efdab6f9b
+    source_frames: 1208
+  - media_id: 026ebbcd-610bf3b0
+    path: /sdcard/Movies/AetheredgeCampaign/026ebbcd-610bf3b0.mov
+    sha256: 67798d34a4825867345a4e60ecbbff6c47df556994dae6ca4e7f6d0cbb693d85
+    source_frames: 1203
+  - media_id: 01f087ee-aa19ac33
+    path: /sdcard/Movies/AetheredgeCampaign/01f087ee-aa19ac33.mov
+    sha256: d210f6f442e7be38bd0bc2a999da7d236155573e8df4fc9560598f67bc154511
+    source_frames: 1206
+  - media_id: 00618cec-ef92ac05
+    path: /sdcard/Movies/AetheredgeCampaign/00618cec-ef92ac05.mov
+    sha256: 0e79ae0d6781ca76365fc4a912890ca397fc686430856f7cfdcc274408c1c7ad
+    source_frames: 1205
+  - media_id: 0081e27b-17bf4a9e
+    path: /sdcard/Movies/AetheredgeCampaign/0081e27b-17bf4a9e.mov
+    sha256: 1f6dfb7bbb2a02bcabc654e052adc864763b74ff5e20c46c3b67ead3ccc9bbbb
+    source_frames: 1215
+  - media_id: 0135988f-6e5c56c0
+    path: /sdcard/Movies/AetheredgeCampaign/0135988f-6e5c56c0.mov
+    sha256: 138fca9d51e67bb4a7e04a43ee2f29de6f1224597bdb72a62c727c1776a443d5
+    source_frames: 1209
+  - media_id: 0210494e-d9c8ceee
+    path: /sdcard/Movies/AetheredgeCampaign/0210494e-d9c8ceee.mov
+    sha256: 35974f1df923d756fccefcb8916eca3b911efe18b74425c5cc34f2dcc06c46a6
+    source_frames: 1208
+  - media_id: 0059f17f-f0882eef
+    path: /sdcard/Movies/AetheredgeCampaign/0059f17f-f0882eef.mov
+    sha256: ea8296b0249d9e4bc251bc07ed0dda8b3c96cf46c2bca564b9cd3d89fdf41080
+    source_frames: 1206
+  - media_id: 028a3713-d915c80e
+    path: /sdcard/Movies/AetheredgeCampaign/028a3713-d915c80e.mov
+    sha256: 5dc48cb1ae09257cfe4be4666c8d115d8ce777e81c150cc7da3fd294901da923
+    source_frames: 1207
+  - media_id: 010526ea-98dc9803
+    path: /sdcard/Movies/AetheredgeCampaign/010526ea-98dc9803.mov
+    sha256: a18168d9e7a684095c8c9a0ea3937612a3ebb7701246794d2d3e412ac3376600
+    source_frames: 1211
+  - media_id: 02740cb3-7fd9b733
+    path: /sdcard/Movies/AetheredgeCampaign/02740cb3-7fd9b733.mov
+    sha256: 059ac0e3505f775e4fe680682b2d53186a2c6969689bdf93912f7fc8f0b59b00
+    source_frames: 1208
+  - media_id: 0134102e-d43de666
+    path: /sdcard/Movies/AetheredgeCampaign/0134102e-d43de666.mov
+    sha256: 26c23c1d5c96e2d5d92e9df0e37add4c50e0688da2af694c54a59ca967f96e81
+    source_frames: 1209
+  - media_id: 02739c8c-301f2697
+    path: /sdcard/Movies/AetheredgeCampaign/02739c8c-301f2697.mov
+    sha256: 5cf52a7406f208e9441e14c07eeb2249556519ea4f0db12bf18b1b258833855a
+    source_frames: 1203
+  - media_id: 021329f5-28a4b3ef
+    path: /sdcard/Movies/AetheredgeCampaign/021329f5-28a4b3ef.mov
+    sha256: b7af007d99bed203966ddffaa16f4594b22d1b85c9056630572b0a0536c0816f
+    source_frames: 1203
+  - media_id: 00e42886-bd5ed543
+    path: /sdcard/Movies/AetheredgeCampaign/00e42886-bd5ed543.mov
+    sha256: d0e0a61e2d04fd5a549032d1305a3e465435c4bb095e409dfb12e50ea2e3eccb
+    source_frames: 1207
+  - media_id: 0124dfa6-30a430dc
+    path: /sdcard/Movies/AetheredgeCampaign/0124dfa6-30a430dc.mov
+    sha256: bcc7b85358a3cd39d032b3cf002dd19bd0cc806bb8e2c533b3aefec9fb3c68a9
+    source_frames: 1202
+  - media_id: 01a4075d-544ddc3c
+    path: /sdcard/Movies/AetheredgeCampaign/01a4075d-544ddc3c.mov
+    sha256: e0400b0b43be9edc0684ca39a28f79fdb46cc54ae6da2db2467374b8d2dca63f
+    source_frames: 1205
+  - media_id: 010a3063-d255402b
+    path: /sdcard/Movies/AetheredgeCampaign/010a3063-d255402b.mov
+    sha256: 85b7a94138a061220d8572a23be32fafcaa3b0904ba03045e90ee6aa24bafb8b
+    source_frames: 1205
+  - media_id: 006fdb67-526bb14e
+    path: /sdcard/Movies/AetheredgeCampaign/006fdb67-526bb14e.mov
+    sha256: 445cf039b56cf31dcd3adbe61570fc5388603d3d5bd1a135f84e8d469a893202
+    source_frames: 1206
+  - media_id: 027a8c42-c52d5d6b
+    path: /sdcard/Movies/AetheredgeCampaign/027a8c42-c52d5d6b.mov
+    sha256: bdd6da685371a3f6b1d93dd073ff67b3c3f4e014ca2a34f2fed5d9c3d10eaee2
+    source_frames: 1210
+  - media_id: 001c5339-08faca55
+    path: /sdcard/Movies/AetheredgeCampaign/001c5339-08faca55.mov
+    sha256: f2def80c0d13a914551c55552f50a00a09497d7ea76714d55871f949a92a89c6
+    source_frames: 1210
+  - media_id: 00cf8e3d-3d27efb0
+    path: /sdcard/Movies/AetheredgeCampaign/00cf8e3d-3d27efb0.mov
+    sha256: ac96e94cde48eb9fe7afc9b947dcca9d495e2c52ec97e9f76759c4106267541d
+    source_frames: 1211
+  - media_id: 01f54fd9-6fd0dab3
+    path: /sdcard/Movies/AetheredgeCampaign/01f54fd9-6fd0dab3.mov
+    sha256: a862f46a096eaef274a35d2c60c446f8df672d4fc37df9871efed0cc70eddeda
+    source_frames: 1212
+  - media_id: 0030f434-3eb4a3a9
+    path: /sdcard/Movies/AetheredgeCampaign/0030f434-3eb4a3a9.mov
+    sha256: 3fa57581049420dba705e850423b4691d56480a1780723a61dc30c06ec5067ec
+    source_frames: 1214
+  - media_id: 00e100a8-a5e1ece9
+    path: /sdcard/Movies/AetheredgeCampaign/00e100a8-a5e1ece9.mov
+    sha256: 603a8c78fa44d1e95205a741d6d9cd35a13af4b0e5ebd0cb87c495500b157156
+    source_frames: 1206
+  - media_id: 011aeca1-fe5af665
+    path: /sdcard/Movies/AetheredgeCampaign/011aeca1-fe5af665.mov
+    sha256: 3831fcd2981eec58c08c3ef1a455fceb9b94b2759a74f6eda328058855d41858
+    source_frames: 1208
+  - media_id: 009c662e-91aa5a86
+    path: /sdcard/Movies/AetheredgeCampaign/009c662e-91aa5a86.mov
+    sha256: 994c213d308b9ac6403d03b9f160547e88f832e2da618d7fe42df562b289a698
+    source_frames: 1213
+  - media_id: 01534bbe-6b88ae77
+    path: /sdcard/Movies/AetheredgeCampaign/01534bbe-6b88ae77.mov
+    sha256: b00bc0bfd51154fb5f2ad42d77fd9eb21039f701f3f66b07a645b9d28ddc0209
+    source_frames: 1212
+  - media_id: 00cea101-293a30b5
+    path: /sdcard/Movies/AetheredgeCampaign/00cea101-293a30b5.mov
+    sha256: c271dda4f9ee54532f37c9d83f6fd35a886ddb7ed63e6aabfa758d9d459ffba1
+    source_frames: 1208
+  - media_id: 01983d1d-10abe0ba
+    path: /sdcard/Movies/AetheredgeCampaign/01983d1d-10abe0ba.mov
+    sha256: 0923444252e7c7cdd4574e3eccc6f7c72d17571ff073fb001b3c2d2c42a65539
+    source_frames: 1206
+  - media_id: 011b09ca-9529e701
+    path: /sdcard/Movies/AetheredgeCampaign/011b09ca-9529e701.mov
+    sha256: 8ac698fc95cc7ffc440a42d98ff637d10a0ae1f99a5dc206abd0eedff2ff6084
+    source_frames: 1206
+  - media_id: 0168e22b-175c805f
+    path: /sdcard/Movies/AetheredgeCampaign/0168e22b-175c805f.mov
+    sha256: 7b9874f2a1d36c90b3f9f7f86ef665641840a1cdd65f2fa2a143f79d72099282
+    source_frames: 1205
+  - media_id: 00ffeef4-b105ce4d
+    path: /sdcard/Movies/AetheredgeCampaign/00ffeef4-b105ce4d.mov
+    sha256: d40214029384f0c41ff69d33a3dffe8a477d8582840bec8c0de207ba3cf539ed
+    source_frames: 1207
+  - media_id: 01f7bbd1-2f36d7a2
+    path: /sdcard/Movies/AetheredgeCampaign/01f7bbd1-2f36d7a2.mov
+    sha256: 8115baecda415ebf440ba62f7a80614bc582388a5aec3e87623afd28d86c852c
+    source_frames: 1207
+  - media_id: 02927def-14c4c3cb
+    path: /sdcard/Movies/AetheredgeCampaign/02927def-14c4c3cb.mov
+    sha256: 377167e594e5d1b9518eddf080a41ad5944b8033050762cdd437a234ea712c23
+    source_frames: 1219
+  - media_id: 006a7635-ec8fe02c
+    path: /sdcard/Movies/AetheredgeCampaign/006a7635-ec8fe02c.mov
+    sha256: 0375e387b068da83e13ad924742777931d41bc1450a9a7d6f6ece18352b8aff5
+    source_frames: 1208
+  - media_id: 015b88d3-888cc0b1
+    path: /sdcard/Movies/AetheredgeCampaign/015b88d3-888cc0b1.mov
+    sha256: d50278cd0e10a0ca485b2203f95dcf18ff69be4e9eed01656288c5732b6f07ff
+    source_frames: 1212
+  - media_id: 01d87368-a0c0bc84
+    path: /sdcard/Movies/AetheredgeCampaign/01d87368-a0c0bc84.mov
+    sha256: 105f7f408107ff5e5d65376e6854282bec3a4747137053651877fea735480ebd
+    source_frames: 1207
+  - media_id: 02a70c1f-6f18e57f
+    path: /sdcard/Movies/AetheredgeCampaign/02a70c1f-6f18e57f.mov
+    sha256: 04b452ad086be7c10ebee4ec4c5809ab0c4993b1cb88025f5e348f57b813c02b
+    source_frames: 1215
+  - media_id: 0081da60-5fa22cc6
+    path: /sdcard/Movies/AetheredgeCampaign/0081da60-5fa22cc6.mov
+    sha256: 624d89c865db1fb5e1f2d116815b7918ca9e2ff6ee95771ceda192719d1cd88e
+    source_frames: 1203
+  - media_id: 00067cfb-5adfaaa7
+    path: /sdcard/Movies/AetheredgeCampaign/00067cfb-5adfaaa7.mov
+    sha256: 0e4b58a307eabd235ea584457a71e04d528a9d62a6bed414abd5214e8db090ba
+    source_frames: 1214
+  - media_id: 012c8623-1782dc8b
+    path: /sdcard/Movies/AetheredgeCampaign/012c8623-1782dc8b.mov
+    sha256: 52d24b1c3c0e373ea3aebc7fc1def85ae851a45aa0cdb6d5c511a3ae562b625c
+    source_frames: 1211
+  - media_id: 004071a4-4e8a363a
+    path: /sdcard/Movies/AetheredgeCampaign/004071a4-4e8a363a.mov
+    sha256: a2f1b44d8b6c82836c082f2b7dec1593f575f950356ae24063ac607428bf3c99
+    source_frames: 1209
+  - media_id: 00d79c0a-23bea078
+    path: /sdcard/Movies/AetheredgeCampaign/00d79c0a-23bea078.mov
+    sha256: 8d3b3e428e6339d8460c3f546ac1d358cd08b163dc171b90e3cf5a1eca946326
+    source_frames: 1204
+  - media_id: 019c8305-3a3be0d6
+    path: /sdcard/Movies/AetheredgeCampaign/019c8305-3a3be0d6.mov
+    sha256: 411dee3f4b480337e0bec7a1f45b4be3b7f0afd838c1a3f67dfc3a1991245e7c
+    source_frames: 1206
+  - media_id: 00ad8a92-c4851839
+    path: /sdcard/Movies/AetheredgeCampaign/00ad8a92-c4851839.mov
+    sha256: 16cfcbbb072650b55e9d830b51003bd226db6aee42255d807b6713182274324e
+    source_frames: 1212
+  - media_id: 019588c0-aa3dbd00
+    path: /sdcard/Movies/AetheredgeCampaign/019588c0-aa3dbd00.mov
+    sha256: 73c1edaf09841e10d3f9d05f0a2e465b3775fa2f4bbef13a463ff56f799b0b03
+    source_frames: 1212
+  - media_id: 010b452c-2636b85e
+    path: /sdcard/Movies/AetheredgeCampaign/010b452c-2636b85e.mov
+    sha256: 7332684d10427b5f2964dacc9e2b80eae2806bfa0ba82f0949eeaebbff0ae723
+    source_frames: 1205
+  - media_id: 0081e3ea-4551210e
+    path: /sdcard/Movies/AetheredgeCampaign/0081e3ea-4551210e.mov
+    sha256: 262c36bf50dd1cdb86408aa89684faf38bc36cc02eb52392b40e8f65704e43cc
+    source_frames: 1208
+  - media_id: 020fb8c8-9a194dc3
+    path: /sdcard/Movies/AetheredgeCampaign/020fb8c8-9a194dc3.mov
+    sha256: 57d830bac8ad0d16a03201591333ab4994133082a3c685c64c589f13625cc550
+    source_frames: 1215
+  - media_id: 0245bba2-d34755ef
+    path: /sdcard/Movies/AetheredgeCampaign/0245bba2-d34755ef.mov
+    sha256: 0f9bfd0523774b752eee95305e751f60ebd7c1691f710493643ff514c1de9b44
+    source_frames: 1204
+  - media_id: 01cce42a-cd2acad5
+    path: /sdcard/Movies/AetheredgeCampaign/01cce42a-cd2acad5.mov
+    sha256: 1cb6fae71801a97697afa47bb65acf81059e101d2d93364841d6e95a60ccaf2e
+    source_frames: 1214
+  - media_id: 013162b0-ddbabae8
+    path: /sdcard/Movies/AetheredgeCampaign/013162b0-ddbabae8.mov
+    sha256: af3786f36ffbc259cda56369532decf1b247fa6eb406c720584ae8826ed88c6d
+    source_frames: 1207
+  - media_id: 0135c724-efe26d29
+    path: /sdcard/Movies/AetheredgeCampaign/0135c724-efe26d29.mov
+    sha256: 85552fb253ecf04a28ddd534cd6604343dc279feea18a942c8b959ee9d7b5077
+    source_frames: 1211
+  - media_id: 0171a405-03235e12
+    path: /sdcard/Movies/AetheredgeCampaign/0171a405-03235e12.mov
+    sha256: c49d2156971fc29cb747c57a2dc8bfad01de6a24b5dea4fb8f80f849e4cc9acd
+    source_frames: 1207
+  - media_id: 01c5cd64-192464e1
+    path: /sdcard/Movies/AetheredgeCampaign/01c5cd64-192464e1.mov
+    sha256: da869145fb098149379d0966162034841f3c32a30901b15786911468ec9a202e
+    source_frames: 1278
+  pixel2:
+  - media_id: 009215e2-ea063b28
+    path: /sdcard/Movies/AetheredgeCampaign/009215e2-ea063b28.mov
+    sha256: fa66608afe9084ab4b9c63f5dbf024d505dbe59fe901104389137c85d4e14bd6
+    source_frames: 1204
+  - media_id: 00322f82-286ab9b3
+    path: /sdcard/Movies/AetheredgeCampaign/00322f82-286ab9b3.mov
+    sha256: d7a6b6eec8e543805368dc6645d0b3e5be9173c7a63fa67c15710672f06b72d0
+    source_frames: 1203
+  - media_id: 006c0799-10697723
+    path: /sdcard/Movies/AetheredgeCampaign/006c0799-10697723.mov
+    sha256: 85d94d06d4e9f9be43f32382bb9fba8c5f1c572363eca56eb795aece67b964a5
+    source_frames: 1207
+  - media_id: 02621ea2-399eaeb2
+    path: /sdcard/Movies/AetheredgeCampaign/02621ea2-399eaeb2.mov
+    sha256: 4a5f7406ab9c672f123cb9204b81a306d65476df46da07b0df9f6b2847b49fa2
+    source_frames: 1203
+  - media_id: 02b7b9ee-4cd88e31
+    path: /sdcard/Movies/AetheredgeCampaign/02b7b9ee-4cd88e31.mov
+    sha256: 20a60511e941c79b096388ede91066c74d2fb3566b640e1b5a62e77ec3689fb9
+    source_frames: 1208
+  - media_id: 01dd2e02-88356eaa
+    path: /sdcard/Movies/AetheredgeCampaign/01dd2e02-88356eaa.mov
+    sha256: a5a726440623f2f28c0cb4d21735f6e7e3b252574b5f3f3ca3ad1208f2df6726
+    source_frames: 1210
+  - media_id: 0045e757-66a334b5
+    path: /sdcard/Movies/AetheredgeCampaign/0045e757-66a334b5.mov
+    sha256: ec2517303c4a0592742747623fc01fde205d360334af9ce4633fe21d30d67c98
+    source_frames: 1202
+  - media_id: 00f42f6b-b1ca1f6c
+    path: /sdcard/Movies/AetheredgeCampaign/00f42f6b-b1ca1f6c.mov
+    sha256: 4562e7cee0c125c7503c0d766991c25156e7fac8f8a7802c39a38043ff86d1e3
+    source_frames: 1202
+  - media_id: 0081e3ea-3f7b0282
+    path: /sdcard/Movies/AetheredgeCampaign/0081e3ea-3f7b0282.mov
+    sha256: 49db5cbdbdb03270f363bf0cd5bbb126095333cb443ee0acd1527f435ec0285d
+    source_frames: 1210
+  - media_id: 0217af10-63bbd387
+    path: /sdcard/Movies/AetheredgeCampaign/0217af10-63bbd387.mov
+    sha256: d0bd4bfece3cc0dd5f4c658b83ed278a58efb0f554d02c5c2216c3972c5ddc62
+    source_frames: 1205
+  - media_id: 00714cd3-48d6b290
+    path: /sdcard/Movies/AetheredgeCampaign/00714cd3-48d6b290.mov
+    sha256: 7b9b7430fb1c5832e128eefc9124dcee8182fc069f2e7ad7121069aa3d57620b
+    source_frames: 1212
+  - media_id: 0035afff-bd191d6a
+    path: /sdcard/Movies/AetheredgeCampaign/0035afff-bd191d6a.mov
+    sha256: 49ce47ba9d44d033e94e7025594e92379ba5aa1fb75d761cd3b1e9c5cecf6e69
+    source_frames: 1205
+  - media_id: 0234afb5-874e7f20
+    path: /sdcard/Movies/AetheredgeCampaign/0234afb5-874e7f20.mov
+    sha256: 5494a94fdada763e1df3d2d562f0ee6b59b7392cfe098cef72cfdf3580851b38
+    source_frames: 1204
+  - media_id: 024dd592-94359ff1
+    path: /sdcard/Movies/AetheredgeCampaign/024dd592-94359ff1.mov
+    sha256: f0a5ce9811bd607fb9975e2b3ca2585d96ee5dfd04d391677f0a82b2e460f676
+    source_frames: 1210
+  - media_id: 00eb41b2-6bbff2ca
+    path: /sdcard/Movies/AetheredgeCampaign/00eb41b2-6bbff2ca.mov
+    sha256: 5fafb960180325e5327c11043608fe352d2a1fe08cbecca21ff05e6e66a2671d
+    source_frames: 1207
+  - media_id: 0168e22b-dad440f5
+    path: /sdcard/Movies/AetheredgeCampaign/0168e22b-dad440f5.mov
+    sha256: c9a0127680fd969798c55c88e5f02e51adf69b53447c6893dcfb48a293f147f6
+    source_frames: 1207
+  - media_id: 01a54273-6df5e1d3
+    path: /sdcard/Movies/AetheredgeCampaign/01a54273-6df5e1d3.mov
+    sha256: fb337a16c0cc13a2c1d13151bf9c68b8587e9e2c87d6a6f87cd18f43498c62f6
+    source_frames: 1209
+  - media_id: 007c11bf-f6da335c
+    path: /sdcard/Movies/AetheredgeCampaign/007c11bf-f6da335c.mov
+    sha256: d77a803641479f1f82cc96f7237e43bdb2dfc9d7ab1082b454d3a85aaf785e37
+    source_frames: 1207
+  - media_id: 0094ffe5-596e38bd
+    path: /sdcard/Movies/AetheredgeCampaign/0094ffe5-596e38bd.mov
+    sha256: 9d99405c19bb41f1e980b0d418b61880702b63fe52852608a8920650635c0711
+    source_frames: 1212
+  - media_id: 006fdb67-a1455b77
+    path: /sdcard/Movies/AetheredgeCampaign/006fdb67-a1455b77.mov
+    sha256: 7082cd5af5e74679de72634fe3999c02e1348c8170149f1605c2112d49c33980
+    source_frames: 1202
+  - media_id: 01ce75e2-fc93bd7e
+    path: /sdcard/Movies/AetheredgeCampaign/01ce75e2-fc93bd7e.mov
+    sha256: 7a407244d4650f0710e3be66fa67fff7608bf7e3bb82d058ab97ced36a1e1ba1
+    source_frames: 1200
+  - media_id: 005ee183-0100ac18
+    path: /sdcard/Movies/AetheredgeCampaign/005ee183-0100ac18.mov
+    sha256: 9c74fbce53411d8b80d4e5c29bf26626850c0629d1612be21c78376c12e3227c
+    source_frames: 1213
+  - media_id: 0096bcca-bfb5ea6c
+    path: /sdcard/Movies/AetheredgeCampaign/0096bcca-bfb5ea6c.mov
+    sha256: ee885c3efcb6e1383452c3d036c1589ad8891d231b81194bf24f7f8a28372ebe
+    source_frames: 1213
+  - media_id: 02a79112-1c04010d
+    path: /sdcard/Movies/AetheredgeCampaign/02a79112-1c04010d.mov
+    sha256: c47642c6499158d07a720224527e4167af130a18a11dae91c68a6fb02473c663
+    source_frames: 1206
+  - media_id: 01d3a4d7-aaf41e75
+    path: /sdcard/Movies/AetheredgeCampaign/01d3a4d7-aaf41e75.mov
+    sha256: 53333c8e33b689055658849c5fcd0ae6679ab59cd5cadb83c8fdc90493973d43
+    source_frames: 1210
+  - media_id: 02097021-05dcbf23
+    path: /sdcard/Movies/AetheredgeCampaign/02097021-05dcbf23.mov
+    sha256: bdf636671fad9f979faaed5f895c505f791ea30a5561cf5f34a1b647c1eee11b
+    source_frames: 1211
+  - media_id: 002b485a-3f6603f2
+    path: /sdcard/Movies/AetheredgeCampaign/002b485a-3f6603f2.mov
+    sha256: 2a587d4efd344c3bf9a75a9560aae2290859fe66563f4978cc03ed4b64927ce8
+    source_frames: 1203
+  - media_id: 01d3a4d7-7940d3f0
+    path: /sdcard/Movies/AetheredgeCampaign/01d3a4d7-7940d3f0.mov
+    sha256: bc63dce8fae75bf5deec0e958b82e2dc356cc02958e2bf7d2e419fa6b8107aea
+    source_frames: 1212
+  - media_id: 00d15d58-9197cde5
+    path: /sdcard/Movies/AetheredgeCampaign/00d15d58-9197cde5.mov
+    sha256: 6665b4ca9a8c3182b63a3a5a8348e26388c7a13d00f189265fba91733976ffbd
+    source_frames: 1203
+  - media_id: 01a4deab-0f7d41cc
+    path: /sdcard/Movies/AetheredgeCampaign/01a4deab-0f7d41cc.mov
+    sha256: 9a22940fa456e8e0cff60460df1ea7c0151b7a425e24ff1a98beb6233ae650bf
+    source_frames: 1206
+  - media_id: 002d290d-90f2bab2
+    path: /sdcard/Movies/AetheredgeCampaign/002d290d-90f2bab2.mov
+    sha256: adea3374f6098607418006a6970b5e2bbb9dd84aecd94eaad7ffe6bb8a746912
+    source_frames: 1210
+  - media_id: 000f157f-30b30f5e
+    path: /sdcard/Movies/AetheredgeCampaign/000f157f-30b30f5e.mov
+    sha256: 8782671084d580d26ae2a88fcaf8d31126a0f8249ceaa79fccbb8b9f49cf8f8d
+    source_frames: 1216
+  - media_id: 01ccbe43-9852f803
+    path: /sdcard/Movies/AetheredgeCampaign/01ccbe43-9852f803.mov
+    sha256: 05866446222444676f84756e52a01abad1ea78a13df42950ba0b99e512702f44
+    source_frames: 1206
+  - media_id: 0229e497-f4eed706
+    path: /sdcard/Movies/AetheredgeCampaign/0229e497-f4eed706.mov
+    sha256: 4c8f74d5310bda2f411516d79df0567bd692231248087bf73083c11e00cee031
+    source_frames: 1210
+  - media_id: 01a4deab-9d5e5a17
+    path: /sdcard/Movies/AetheredgeCampaign/01a4deab-9d5e5a17.mov
+    sha256: e3a61fe70484c529566a3efdf42ce2eb91edd56e5ed277b09323a1810125099c
+    source_frames: 1215
+  - media_id: 0045e757-088840fc
+    path: /sdcard/Movies/AetheredgeCampaign/0045e757-088840fc.mov
+    sha256: fe50ad58b26c73bf2c74961c35d232d6264644b32fd41b5a42972c599813310b
+    source_frames: 1210
+  - media_id: 019cd27a-04f32671
+    path: /sdcard/Movies/AetheredgeCampaign/019cd27a-04f32671.mov
+    sha256: 684c7f23948e06527e47993b989d3055dca4f1ca3c03c2282e0ae6af3762844b
+    source_frames: 1207
+  - media_id: 0276479f-18918bff
+    path: /sdcard/Movies/AetheredgeCampaign/0276479f-18918bff.mov
+    sha256: 5c99877e24033de97c314370e229948a94c3479d4b5d89a7e7dc00e167670502
+    source_frames: 1205
+  - media_id: 0263b4e2-dcbc1fb8
+    path: /sdcard/Movies/AetheredgeCampaign/0263b4e2-dcbc1fb8.mov
+    sha256: a89a2636870a65d75ecb8ed31039e291c97705686b379d40d7e826636d4eb0a3
+    source_frames: 1202
+  - media_id: 02b3f1b2-eb3e84c6
+    path: /sdcard/Movies/AetheredgeCampaign/02b3f1b2-eb3e84c6.mov
+    sha256: cdcf374ef95c7cc4cc0f2e1d1d82c47429fa094cbf82bece6da4989ece95a4cf
+    source_frames: 1206
+  - media_id: 012c118a-b3092f3b
+    path: /sdcard/Movies/AetheredgeCampaign/012c118a-b3092f3b.mov
+    sha256: a06b87df375169e2f74ef7289e3e2c6314e26e68e5c4c98623333c2f400cc798
+    source_frames: 1207
+  - media_id: 00423717-eba4da41
+    path: /sdcard/Movies/AetheredgeCampaign/00423717-eba4da41.mov
+    sha256: f21c2928a72040c54437807169238107ad1131f110a3faaa3fbdaf887c64412c
+    source_frames: 1206
+  - media_id: 007ae77f-79995643
+    path: /sdcard/Movies/AetheredgeCampaign/007ae77f-79995643.mov
+    sha256: 28410b2a79bb0ee1dc84ab2e00b748f4987aeaec3a2baae31659b6bc3606c1ff
+    source_frames: 1208
+  - media_id: 008d2a0a-ac995caf
+    path: /sdcard/Movies/AetheredgeCampaign/008d2a0a-ac995caf.mov
+    sha256: 3be8ac660a87de55eadd7acc6b36ee8230d5a5daaafde21f208074718a098c03
+    source_frames: 1209
+  - media_id: 026e1e49-771df1d9
+    path: /sdcard/Movies/AetheredgeCampaign/026e1e49-771df1d9.mov
+    sha256: 3e828cbf13172c6611c492826be1c1f39932549a7551d15bf3c15a41f0d59273
+    source_frames: 1208
+  - media_id: 00d7268f-fd4487be
+    path: /sdcard/Movies/AetheredgeCampaign/00d7268f-fd4487be.mov
+    sha256: a36f5de6874da2f8c572703aa883f365065571a16e9f147ec5784945ca75814e
+    source_frames: 1216
+  - media_id: 024ac038-8a8b481c
+    path: /sdcard/Movies/AetheredgeCampaign/024ac038-8a8b481c.mov
+    sha256: 2028dafb06cebf685c0b1e17034a149c4d9ff72d5b1fb19e49a7c20559651275
+    source_frames: 1206
+  - media_id: 009b0eb2-bbef939f
+    path: /sdcard/Movies/AetheredgeCampaign/009b0eb2-bbef939f.mov
+    sha256: 5a5a5044f322bc175efc465ea8cb83edbf7c2fe85ba22d18c6831cb90e8e914c
+    source_frames: 1200
+  - media_id: 007aeb45-3e75ce0e
+    path: /sdcard/Movies/AetheredgeCampaign/007aeb45-3e75ce0e.mov
+    sha256: 2d89b4ba07a1225aa15c5d9369e6ab33cac5211f9b0c2b877f9d5534569caf9c
+    source_frames: 1213
+  - media_id: 004071a4-ef4bf541
+    path: /sdcard/Movies/AetheredgeCampaign/004071a4-ef4bf541.mov
+    sha256: ff01fe181a58bbe7a26b2d591d678fd230ca423fd196e4bb27d418160746f4f6
+    source_frames: 1212
+  - media_id: 0060b445-5acc00ed
+    path: /sdcard/Movies/AetheredgeCampaign/0060b445-5acc00ed.mov
+    sha256: 9a4d0d71f1779f922bac7d6291efadaec790699456d5fe1384aa04cb73c7b635
+    source_frames: 1210
+  - media_id: 006a4209-4f3bf6cf
+    path: /sdcard/Movies/AetheredgeCampaign/006a4209-4f3bf6cf.mov
+    sha256: 3d0919d09b7b12f885f99755ad4a44c48fcd5e31c02669b99b70e9a42bb14cf7
+    source_frames: 1209
+  - media_id: 0062298d-2d787502
+    path: /sdcard/Movies/AetheredgeCampaign/0062298d-2d787502.mov
+    sha256: ee0292f9e6ca46af1cbf6624cfac0e6e6dcefe99507207813c689b043638c2a9
+    source_frames: 1205
+  - media_id: 024b92c0-0a350fc3
+    path: /sdcard/Movies/AetheredgeCampaign/024b92c0-0a350fc3.mov
+    sha256: d1e25e0120dccf965eaa617dccd8da2327fb43ae1c85e476359f1681e6d3e67a
+    source_frames: 1213
+  - media_id: 00cf8e3d-4683d983
+    path: /sdcard/Movies/AetheredgeCampaign/00cf8e3d-4683d983.mov
+    sha256: 992903295590583c3283eabf54bd30114198e983d515e4cf8c8a0fabecd79752
+    source_frames: 1205
+  - media_id: 01a0fe55-298688cb
+    path: /sdcard/Movies/AetheredgeCampaign/01a0fe55-298688cb.mov
+    sha256: d3cab54b394e40bd080b6d31cdae35122fed9440081e64e17e289fdace33e1fa
+    source_frames: 1211
+  - media_id: 01aeb4e2-7d6000f2
+    path: /sdcard/Movies/AetheredgeCampaign/01aeb4e2-7d6000f2.mov
+    sha256: abd9deb11c834859140cdc37d2c8512e25a784e13a7903c4d8738b3c09b99e9f
+    source_frames: 1208
+  - media_id: 0088cf04-319858ad
+    path: /sdcard/Movies/AetheredgeCampaign/0088cf04-319858ad.mov
+    sha256: 9419866ffa5bb9fb08a274b3abe0fda368001f655adec7e4f83ed622b5382b60
+    source_frames: 1205
+  - media_id: 003baca5-70c87fc6
+    path: /sdcard/Movies/AetheredgeCampaign/003baca5-70c87fc6.mov
+    sha256: c64fa406abfd48ed16bf7d7d0c531e467239eddd17b476d09b21763bba00d26b
+    source_frames: 1203
+  - media_id: 011f8556-41affeb2
+    path: /sdcard/Movies/AetheredgeCampaign/011f8556-41affeb2.mov
+    sha256: a47497128f39b9299c66d4f181cd1b956f987dd4a93e3fe11da63c1a860f7cb3
+    source_frames: 1205
+  - media_id: 0141ab5f-fc9afdd2
+    path: /sdcard/Movies/AetheredgeCampaign/0141ab5f-fc9afdd2.mov
+    sha256: 3a3298dbf2fbcd0de361db2be9357b76c89a345cd4bc2d3285e20386146faaf1
+    source_frames: 1213
+  - media_id: 01dc8414-3e5938b1
+    path: /sdcard/Movies/AetheredgeCampaign/01dc8414-3e5938b1.mov
+    sha256: ca705b96cce4ee3168e5537218b766d3f224cc9526791e4ffd209459010953d8
+    source_frames: 1214
+  - media_id: 010526ea-7a0c620d
+    path: /sdcard/Movies/AetheredgeCampaign/010526ea-7a0c620d.mov
+    sha256: 61796daab24724af99422fa81a77a211b3e93ee607df6a8baff16c658408050f
+    source_frames: 1208
+  - media_id: 01c4035b-bcaeb067
+    path: /sdcard/Movies/AetheredgeCampaign/01c4035b-bcaeb067.mov
+    sha256: ae1ac95196cf26103a929f9cbae1145e07af796f98a7d87af5bae5ac2734e6b1
+    source_frames: 1209
+  - media_id: 00721168-56efa5c2
+    path: /sdcard/Movies/AetheredgeCampaign/00721168-56efa5c2.mov
+    sha256: 526347204f3d2ee42a56bbf87c7c832ab7ca01ca1a42cfe0c883c1bd298ca39d
+    source_frames: 1205
+  - media_id: 014324ec-d139c447
+    path: /sdcard/Movies/AetheredgeCampaign/014324ec-d139c447.mov
+    sha256: debc56f532740116e1578bb11b38fc27aa40f60cae270cefee2fcd05c14d1eb3
+    source_frames: 1205
+  - media_id: 0048f391-e9bfaf62
+    path: /sdcard/Movies/AetheredgeCampaign/0048f391-e9bfaf62.mov
+    sha256: 4ef08c7b8714c0cd2478d37841c51d529eafca75b6284a67d6dd9044ea8235dc
+    source_frames: 1213
+  - media_id: 02669bf6-e34063e6
+    path: /sdcard/Movies/AetheredgeCampaign/02669bf6-e34063e6.mov
+    sha256: ea774f6619936820785728cde41d3edb915521765581840639a625ea4bd04b53
+    source_frames: 1211
+  - media_id: 02191150-4615d36f
+    path: /sdcard/Movies/AetheredgeCampaign/02191150-4615d36f.mov
+    sha256: aa762fce1ced2af2a95dab74a8f3a61cda1163fdb0bb27796ef4976a83223189
+    source_frames: 1212
+  - media_id: 029aad77-628b9c45
+    path: /sdcard/Movies/AetheredgeCampaign/029aad77-628b9c45.mov
+    sha256: 251f24524f5eebe510363192b61b4fc42cbda5d954760366e4b785e0ca6f382b
+    source_frames: 1210
+  - media_id: 00202076-9eaa8e42
+    path: /sdcard/Movies/AetheredgeCampaign/00202076-9eaa8e42.mov
+    sha256: 84fd08d9cdedea2e8c3a5d42f7c8418a7b9761f392cc7f31b5cd651f14d7bb2f
+    source_frames: 1208
+  - media_id: 01ff2210-c4cd7f4f
+    path: /sdcard/Movies/AetheredgeCampaign/01ff2210-c4cd7f4f.mov
+    sha256: 5faf4992b9023cbba4fa6324a88a4051c136f2cfd74180d87b702cbc34d4cf7f
+    source_frames: 1209
+  - media_id: 0033b19f-65613f7e
+    path: /sdcard/Movies/AetheredgeCampaign/0033b19f-65613f7e.mov
+    sha256: ec88c7187ce748a3558d3cd6f2caf722d5ac0727c7d7adb9344a856c94f62256
+    source_frames: 1208
+  - media_id: 00b93c6e-6298aa25
+    path: /sdcard/Movies/AetheredgeCampaign/00b93c6e-6298aa25.mov
+    sha256: 629e6eb9c70bb69e6291028543af5b87b19949715a7810c1ce538f41cdc71e7a
+    source_frames: 1203
+  - media_id: 028258e3-9d6e3ffa
+    path: /sdcard/Movies/AetheredgeCampaign/028258e3-9d6e3ffa.mov
+    sha256: 214e8114ebf6089bce9f95644890984f5fe3c0cfd120bc73758b96b44481c666
+    source_frames: 1212
+  - media_id: 00313a01-b53a2998
+    path: /sdcard/Movies/AetheredgeCampaign/00313a01-b53a2998.mov
+    sha256: 8d741c1c832cae4c3503df847ea9afb715b1acc9f6175aaa23953f0735f4bd3e
+    source_frames: 1205
+  - media_id: 017e2d3b-765af5a6
+    path: /sdcard/Movies/AetheredgeCampaign/017e2d3b-765af5a6.mov
+    sha256: 14623ab515afbefaf227bea8a4a73623806c39d2e51123676d7e767885aff613
+    source_frames: 1200
+  - media_id: 021c0ade-877a81e9
+    path: /sdcard/Movies/AetheredgeCampaign/021c0ade-877a81e9.mov
+    sha256: b6797983ae6432dd5683befb3d5690371a9701f3b30b13acac4d7b337f5c5d6c
+    source_frames: 1204
+  - media_id: 00488b40-0a8cf1a0
+    path: /sdcard/Movies/AetheredgeCampaign/00488b40-0a8cf1a0.mov
+    sha256: 4dc855dee6e86545f0a49085ba4f4c9645dcbc0f327ba8333e5e1f1531ea7000
+    source_frames: 1216
+  - media_id: 023b022b-be4d30c6
+    path: /sdcard/Movies/AetheredgeCampaign/023b022b-be4d30c6.mov
+    sha256: 39fe940e4665a742e244d838e2093ab7d2c07a6e04b2273005f86c741a6ba40b
+    source_frames: 1212
+  - media_id: 00268999-9f6d5823
+    path: /sdcard/Movies/AetheredgeCampaign/00268999-9f6d5823.mov
+    sha256: ca52274b28c90c2a8bbd5b5deb5cbd402d9f3ee101814c5363467d15df001f0c
+    source_frames: 1207
+  - media_id: 0065fe83-c80cf6c3
+    path: /sdcard/Movies/AetheredgeCampaign/0065fe83-c80cf6c3.mov
+    sha256: 30208ff5a3602b8c085ff59da15415920bfc2ac47df1de886afbe86e9b426205
+    source_frames: 1203
+  - media_id: 00a820ef-2b98dcf5
+    path: /sdcard/Movies/AetheredgeCampaign/00a820ef-2b98dcf5.mov
+    sha256: 5f083bf031787d2b0f9209dd8af8c22ebab98f8e4c1ef00471c7c07b52b8aca1
+    source_frames: 1209
+  - media_id: 001c5339-9a6cdd3e
+    path: /sdcard/Movies/AetheredgeCampaign/001c5339-9a6cdd3e.mov
+    sha256: 29224dd437f35d6031753ed264186e925b2e5f49b3a6c0b2a0b58356e3cfb1c5
+    source_frames: 1205
+  - media_id: 015ccf71-4b65f4bf
+    path: /sdcard/Movies/AetheredgeCampaign/015ccf71-4b65f4bf.mov
+    sha256: 2c50b3f9024be06484abebdfaa471d6d8939442416a8a3d3152faf6ae23aad94
+    source_frames: 1206
+  - media_id: 024817df-f92d7680
+    path: /sdcard/Movies/AetheredgeCampaign/024817df-f92d7680.mov
+    sha256: 360e6174d3c9c5ed6b69565fe1f1d71b25b35939be75fd5902df2930b212e5c7
+    source_frames: 1209
+  - media_id: 019b6143-8c8d343e
+    path: /sdcard/Movies/AetheredgeCampaign/019b6143-8c8d343e.mov
+    sha256: 108917c5343a619f74a3e622d30a6e134d07e7d1111e6e6e192f74f5b1615d84
+    source_frames: 1206
+  - media_id: 015f23ad-5049df48
+    path: /sdcard/Movies/AetheredgeCampaign/015f23ad-5049df48.mov
+    sha256: 44ddba0ee1b1f42b08139fcb091ea32f6692740e02cf779774383153d4b919ce
+    source_frames: 1210
+  - media_id: 01c5fd90-949d2d90
+    path: /sdcard/Movies/AetheredgeCampaign/01c5fd90-949d2d90.mov
+    sha256: af03d40c7e7c255773c82bc615c135eeae0ccf875740f3400bec88e4a56721d6
+    source_frames: 1211
+  - media_id: 028daae4-27c30b20
+    path: /sdcard/Movies/AetheredgeCampaign/028daae4-27c30b20.mov
+    sha256: ad3f1f6dde432fe90912629f22c283f59e9680d9b829d34eab2c407173627cb5
+    source_frames: 1210
+  - media_id: 021009a2-432c266f
+    path: /sdcard/Movies/AetheredgeCampaign/021009a2-432c266f.mov
+    sha256: e4715105dee07644253df24596d2a44121003db5b8a26409b179bbe1e65c33dc
+    source_frames: 1202
+  - media_id: 0062298d-e6abad2f
+    path: /sdcard/Movies/AetheredgeCampaign/0062298d-e6abad2f.mov
+    sha256: 6d14dfcbbf90a27c12ad1b62fb4a3b4a772c9f561e55f729ff6725a80102c3ee
+    source_frames: 1211
+  - media_id: 00a820ef-d655700e
+    path: /sdcard/Movies/AetheredgeCampaign/00a820ef-d655700e.mov
+    sha256: f62889580e48367250776c24ce4745175892c5751f55aa5a818ddda8e022b718
+    source_frames: 1210
+  - media_id: 002d290d-fa2a8964
+    path: /sdcard/Movies/AetheredgeCampaign/002d290d-fa2a8964.mov
+    sha256: 6fdaee7e04492cba47d8142c36ef080b0b51f5e68f59c549e74ed71fcb765ed0
+    source_frames: 1206
+  - media_id: 022bf1ed-b3675f44
+    path: /sdcard/Movies/AetheredgeCampaign/022bf1ed-b3675f44.mov
+    sha256: 950408edd4631f065da0b7ad4affe4612669de6520fd51437362dc6320cb2eb1
+    source_frames: 1209
+  - media_id: 02522f64-cf006cd5
+    path: /sdcard/Movies/AetheredgeCampaign/02522f64-cf006cd5.mov
+    sha256: 895f4bc76f6247a124929d552341e17383e70b42382a3323e11ff0cb7d552b74
+    source_frames: 1202
+  - media_id: 002685b6-856c17f7
+    path: /sdcard/Movies/AetheredgeCampaign/002685b6-856c17f7.mov
+    sha256: 84129a69e03b020a3cd65cdc0de8ac9aedfb10cddbde193ad1294b11bd77f929
+    source_frames: 1212
+  - media_id: 016a73c3-ee66beda
+    path: /sdcard/Movies/AetheredgeCampaign/016a73c3-ee66beda.mov
+    sha256: 9e5d85987806548548384cbe35e32183963f82cd64f29457870761b59b65e11a
+    source_frames: 1206
+  - media_id: 0096bcca-095d2c02
+    path: /sdcard/Movies/AetheredgeCampaign/0096bcca-095d2c02.mov
+    sha256: 9b4040835a9bedaf582c6245a2e4c312f07ebd862c9fa7f33129caf784eafb9b
+    source_frames: 1208
+  - media_id: 013742f1-3a043a4e
+    path: /sdcard/Movies/AetheredgeCampaign/013742f1-3a043a4e.mov
+    sha256: c1d96f738e5b8800f9270184ab6f20717552c2d0d084ab484a2a7dbae5a8fffa
+    source_frames: 1208
+  - media_id: 028b5d16-45f7e11a
+    path: /sdcard/Movies/AetheredgeCampaign/028b5d16-45f7e11a.mov
+    sha256: 71a5c7b1950a86d1166ad3f8c6c37fc78300e0b85f8cd29325bb18d513b2260c
+    source_frames: 1208
+  - media_id: 01dc1bbe-8919b3d8
+    path: /sdcard/Movies/AetheredgeCampaign/01dc1bbe-8919b3d8.mov
+    sha256: bb4a29a8ffca773af3320fd49db9efd5922eae2db2de9dfa452cd5159d19a1f7
+    source_frames: 1203
+  - media_id: 0128cdde-289cd9e9
+    path: /sdcard/Movies/AetheredgeCampaign/0128cdde-289cd9e9.mov
+    sha256: 20bafa07eecd3d7d73333f1fadae2970444cb5b9c8f1a118550eecf4d43814b5
+    source_frames: 1205
+  - media_id: 00f0dd0f-5e9c9557
+    path: /sdcard/Movies/AetheredgeCampaign/00f0dd0f-5e9c9557.mov
+    sha256: 46c988cb8608476d336254e1feefe449257115eb0768e047307bd9a4456a630d
+    source_frames: 1210
+  - media_id: 015ccf71-56e8d5b8
+    path: /sdcard/Movies/AetheredgeCampaign/015ccf71-56e8d5b8.mov
+    sha256: 60bb698179b59ec58128f535037fb22d0141699903e8ad07b9810b4adf1b5b58
+    source_frames: 1201
+  - media_id: 026d68d3-bb2704f1
+    path: /sdcard/Movies/AetheredgeCampaign/026d68d3-bb2704f1.mov
+    sha256: 8f48f6a7015353f318d15a604e39df4d7345f682b51331ffca1772b937479620
+    source_frames: 1207
+  - media_id: 016c5aac-f5e49c84
+    path: /sdcard/Movies/AetheredgeCampaign/016c5aac-f5e49c84.mov
+    sha256: 85eedd1cbea031ad926adbbb51f33292f9fe3825299c080e0663b673249875d6
+    source_frames: 1208
+  - media_id: 0256f56a-35c8e2fe
+    path: /sdcard/Movies/AetheredgeCampaign/0256f56a-35c8e2fe.mov
+    sha256: ec4dad0f4dd950e39aa6cdf687f61732addb8dbc09db8a7b4c7ec7a01a21234b
+    source_frames: 1212
+  - media_id: 00f89335-1825f637
+    path: /sdcard/Movies/AetheredgeCampaign/00f89335-1825f637.mov
+    sha256: a80991852200dbd83b24559050f4220c5c2d33d8bf5fd1eec83e33706c8c8807
+    source_frames: 1208
+  - media_id: 0051e391-d32a618e
+    path: /sdcard/Movies/AetheredgeCampaign/0051e391-d32a618e.mov
+    sha256: b9c05c98535290a322041f0c62d8315c9eaaf847f29c3fe1f31255a5d492ecee
+    source_frames: 1248
+  - media_id: 0096bcca-369281bd
+    path: /sdcard/Movies/AetheredgeCampaign/0096bcca-369281bd.mov
+    sha256: afb895ff3f72ee734b75bb1f02c3b1b58fe35dc6679f98e49f11b2a8e36253e9
+    source_frames: 1204
+  - media_id: 00a1176f-0652080e
+    path: /sdcard/Movies/AetheredgeCampaign/00a1176f-0652080e.mov
+    sha256: d0ba4f84d34a9ed2c88d8d2bf5aa8d8eb9973b91c39a06062fe7330e614252d2
+    source_frames: 1210
+  - media_id: 01041028-15488454
+    path: /sdcard/Movies/AetheredgeCampaign/01041028-15488454.mov
+    sha256: 8cacdb620ce5d8d1d4b0838b2ae894b053f03e37a079965123753ad14c5b2801
+    source_frames: 1207
+  - media_id: 01551335-542af6dd
+    path: /sdcard/Movies/AetheredgeCampaign/01551335-542af6dd.mov
+    sha256: d82a68fa09b9599af12829dee846dc88301db10efa2e4481cd354e3e2e1848a2
+    source_frames: 1211
+  - media_id: 01fa77d0-e86c6400
+    path: /sdcard/Movies/AetheredgeCampaign/01fa77d0-e86c6400.mov
+    sha256: b5b33af2833c791ea6260725f5a78a91da2c70aae0118e6187054e8fa97bdc08
+    source_frames: 1208
+  - media_id: 00a0f008-3c67908e
+    path: /sdcard/Movies/AetheredgeCampaign/00a0f008-3c67908e.mov
+    sha256: 024651a98f9f25bf9297b44d371fc0333307e52ba981afc90cf2b524d2474a5d
+    source_frames: 1210
+  - media_id: 027e72be-8b4f222c
+    path: /sdcard/Movies/AetheredgeCampaign/027e72be-8b4f222c.mov
+    sha256: 5e46f38fec0f7dc21d5544a3843f6cce52acc7af85f7844e73de29948afb6ace
+    source_frames: 1204
+  - media_id: 02a0f142-1b621396
+    path: /sdcard/Movies/AetheredgeCampaign/02a0f142-1b621396.mov
+    sha256: 8f67abb191446e066f015bea8a1a0ed0d58c2d6c0208b510f63cbf9f7f45ca51
+    source_frames: 1204
+  - media_id: 029abf56-094a6f08
+    path: /sdcard/Movies/AetheredgeCampaign/029abf56-094a6f08.mov
+    sha256: c844511f1aa0d1efd187f9a1611453584ad69574b5418c60dd5624bee647ef95
+    source_frames: 1211
+  - media_id: 01ee7c33-667e3aa0
+    path: /sdcard/Movies/AetheredgeCampaign/01ee7c33-667e3aa0.mov
+    sha256: 0ec051375731059a019a93144765702503ca34a41284727af0441ce7c521b5b2
+    source_frames: 1204
+  - media_id: 02a54ddc-ed40d4d2
+    path: /sdcard/Movies/AetheredgeCampaign/02a54ddc-ed40d4d2.mov
+    sha256: 77a55de707bf6e3a4a1d98d3254bbc4651cca944f234bc53ec2ecd602bd0b79a
+    source_frames: 1212
+  - media_id: 01ab0f6d-b74b888d
+    path: /sdcard/Movies/AetheredgeCampaign/01ab0f6d-b74b888d.mov
+    sha256: b529768da3afa2d77052847a78ad57c8e0986767a83fc15f70437571b9a926f9
+    source_frames: 1208
+  - media_id: 01dfa9c5-8e06d106
+    path: /sdcard/Movies/AetheredgeCampaign/01dfa9c5-8e06d106.mov
+    sha256: b4d162d64d7546e3bb637008f72839c3cc30b7227120dfbcd660248efdab6f9b
+    source_frames: 1208
+  - media_id: 026ebbcd-610bf3b0
+    path: /sdcard/Movies/AetheredgeCampaign/026ebbcd-610bf3b0.mov
+    sha256: 67798d34a4825867345a4e60ecbbff6c47df556994dae6ca4e7f6d0cbb693d85
+    source_frames: 1203
+  - media_id: 01f087ee-aa19ac33
+    path: /sdcard/Movies/AetheredgeCampaign/01f087ee-aa19ac33.mov
+    sha256: d210f6f442e7be38bd0bc2a999da7d236155573e8df4fc9560598f67bc154511
+    source_frames: 1206
+  - media_id: 00618cec-ef92ac05
+    path: /sdcard/Movies/AetheredgeCampaign/00618cec-ef92ac05.mov
+    sha256: 0e79ae0d6781ca76365fc4a912890ca397fc686430856f7cfdcc274408c1c7ad
+    source_frames: 1205
+  - media_id: 0081e27b-17bf4a9e
+    path: /sdcard/Movies/AetheredgeCampaign/0081e27b-17bf4a9e.mov
+    sha256: 1f6dfb7bbb2a02bcabc654e052adc864763b74ff5e20c46c3b67ead3ccc9bbbb
+    source_frames: 1215
+  - media_id: 0135988f-6e5c56c0
+    path: /sdcard/Movies/AetheredgeCampaign/0135988f-6e5c56c0.mov
+    sha256: 138fca9d51e67bb4a7e04a43ee2f29de6f1224597bdb72a62c727c1776a443d5
+    source_frames: 1209
+  - media_id: 0210494e-d9c8ceee
+    path: /sdcard/Movies/AetheredgeCampaign/0210494e-d9c8ceee.mov
+    sha256: 35974f1df923d756fccefcb8916eca3b911efe18b74425c5cc34f2dcc06c46a6
+    source_frames: 1208
+  - media_id: 0059f17f-f0882eef
+    path: /sdcard/Movies/AetheredgeCampaign/0059f17f-f0882eef.mov
+    sha256: ea8296b0249d9e4bc251bc07ed0dda8b3c96cf46c2bca564b9cd3d89fdf41080
+    source_frames: 1206
+  - media_id: 028a3713-d915c80e
+    path: /sdcard/Movies/AetheredgeCampaign/028a3713-d915c80e.mov
+    sha256: 5dc48cb1ae09257cfe4be4666c8d115d8ce777e81c150cc7da3fd294901da923
+    source_frames: 1207
+  - media_id: 010526ea-98dc9803
+    path: /sdcard/Movies/AetheredgeCampaign/010526ea-98dc9803.mov
+    sha256: a18168d9e7a684095c8c9a0ea3937612a3ebb7701246794d2d3e412ac3376600
+    source_frames: 1211
+  - media_id: 02740cb3-7fd9b733
+    path: /sdcard/Movies/AetheredgeCampaign/02740cb3-7fd9b733.mov
+    sha256: 059ac0e3505f775e4fe680682b2d53186a2c6969689bdf93912f7fc8f0b59b00
+    source_frames: 1208
+  - media_id: 0134102e-d43de666
+    path: /sdcard/Movies/AetheredgeCampaign/0134102e-d43de666.mov
+    sha256: 26c23c1d5c96e2d5d92e9df0e37add4c50e0688da2af694c54a59ca967f96e81
+    source_frames: 1209
+  - media_id: 02739c8c-301f2697
+    path: /sdcard/Movies/AetheredgeCampaign/02739c8c-301f2697.mov
+    sha256: 5cf52a7406f208e9441e14c07eeb2249556519ea4f0db12bf18b1b258833855a
+    source_frames: 1203
+  - media_id: 021329f5-28a4b3ef
+    path: /sdcard/Movies/AetheredgeCampaign/021329f5-28a4b3ef.mov
+    sha256: b7af007d99bed203966ddffaa16f4594b22d1b85c9056630572b0a0536c0816f
+    source_frames: 1203
+  - media_id: 00e42886-bd5ed543
+    path: /sdcard/Movies/AetheredgeCampaign/00e42886-bd5ed543.mov
+    sha256: d0e0a61e2d04fd5a549032d1305a3e465435c4bb095e409dfb12e50ea2e3eccb
+    source_frames: 1207
+  - media_id: 0124dfa6-30a430dc
+    path: /sdcard/Movies/AetheredgeCampaign/0124dfa6-30a430dc.mov
+    sha256: bcc7b85358a3cd39d032b3cf002dd19bd0cc806bb8e2c533b3aefec9fb3c68a9
+    source_frames: 1202
+  - media_id: 01a4075d-544ddc3c
+    path: /sdcard/Movies/AetheredgeCampaign/01a4075d-544ddc3c.mov
+    sha256: e0400b0b43be9edc0684ca39a28f79fdb46cc54ae6da2db2467374b8d2dca63f
+    source_frames: 1205
+  - media_id: 010a3063-d255402b
+    path: /sdcard/Movies/AetheredgeCampaign/010a3063-d255402b.mov
+    sha256: 85b7a94138a061220d8572a23be32fafcaa3b0904ba03045e90ee6aa24bafb8b
+    source_frames: 1205
+  - media_id: 006fdb67-526bb14e
+    path: /sdcard/Movies/AetheredgeCampaign/006fdb67-526bb14e.mov
+    sha256: 445cf039b56cf31dcd3adbe61570fc5388603d3d5bd1a135f84e8d469a893202
+    source_frames: 1206
+  - media_id: 027a8c42-c52d5d6b
+    path: /sdcard/Movies/AetheredgeCampaign/027a8c42-c52d5d6b.mov
+    sha256: bdd6da685371a3f6b1d93dd073ff67b3c3f4e014ca2a34f2fed5d9c3d10eaee2
+    source_frames: 1210
+  - media_id: 001c5339-08faca55
+    path: /sdcard/Movies/AetheredgeCampaign/001c5339-08faca55.mov
+    sha256: f2def80c0d13a914551c55552f50a00a09497d7ea76714d55871f949a92a89c6
+    source_frames: 1210
+  - media_id: 00cf8e3d-3d27efb0
+    path: /sdcard/Movies/AetheredgeCampaign/00cf8e3d-3d27efb0.mov
+    sha256: ac96e94cde48eb9fe7afc9b947dcca9d495e2c52ec97e9f76759c4106267541d
+    source_frames: 1211
+  - media_id: 01f54fd9-6fd0dab3
+    path: /sdcard/Movies/AetheredgeCampaign/01f54fd9-6fd0dab3.mov
+    sha256: a862f46a096eaef274a35d2c60c446f8df672d4fc37df9871efed0cc70eddeda
+    source_frames: 1212
+  - media_id: 0030f434-3eb4a3a9
+    path: /sdcard/Movies/AetheredgeCampaign/0030f434-3eb4a3a9.mov
+    sha256: 3fa57581049420dba705e850423b4691d56480a1780723a61dc30c06ec5067ec
+    source_frames: 1214
+  - media_id: 00e100a8-a5e1ece9
+    path: /sdcard/Movies/AetheredgeCampaign/00e100a8-a5e1ece9.mov
+    sha256: 603a8c78fa44d1e95205a741d6d9cd35a13af4b0e5ebd0cb87c495500b157156
+    source_frames: 1206
+  - media_id: 011aeca1-fe5af665
+    path: /sdcard/Movies/AetheredgeCampaign/011aeca1-fe5af665.mov
+    sha256: 3831fcd2981eec58c08c3ef1a455fceb9b94b2759a74f6eda328058855d41858
+    source_frames: 1208
+  - media_id: 009c662e-91aa5a86
+    path: /sdcard/Movies/AetheredgeCampaign/009c662e-91aa5a86.mov
+    sha256: 994c213d308b9ac6403d03b9f160547e88f832e2da618d7fe42df562b289a698
+    source_frames: 1213
+  - media_id: 01534bbe-6b88ae77
+    path: /sdcard/Movies/AetheredgeCampaign/01534bbe-6b88ae77.mov
+    sha256: b00bc0bfd51154fb5f2ad42d77fd9eb21039f701f3f66b07a645b9d28ddc0209
+    source_frames: 1212
+  - media_id: 00cea101-293a30b5
+    path: /sdcard/Movies/AetheredgeCampaign/00cea101-293a30b5.mov
+    sha256: c271dda4f9ee54532f37c9d83f6fd35a886ddb7ed63e6aabfa758d9d459ffba1
+    source_frames: 1208
+  - media_id: 01983d1d-10abe0ba
+    path: /sdcard/Movies/AetheredgeCampaign/01983d1d-10abe0ba.mov
+    sha256: 0923444252e7c7cdd4574e3eccc6f7c72d17571ff073fb001b3c2d2c42a65539
+    source_frames: 1206
+  - media_id: 011b09ca-9529e701
+    path: /sdcard/Movies/AetheredgeCampaign/011b09ca-9529e701.mov
+    sha256: 8ac698fc95cc7ffc440a42d98ff637d10a0ae1f99a5dc206abd0eedff2ff6084
+    source_frames: 1206
+  - media_id: 0168e22b-175c805f
+    path: /sdcard/Movies/AetheredgeCampaign/0168e22b-175c805f.mov
+    sha256: 7b9874f2a1d36c90b3f9f7f86ef665641840a1cdd65f2fa2a143f79d72099282
+    source_frames: 1205
+  - media_id: 00ffeef4-b105ce4d
+    path: /sdcard/Movies/AetheredgeCampaign/00ffeef4-b105ce4d.mov
+    sha256: d40214029384f0c41ff69d33a3dffe8a477d8582840bec8c0de207ba3cf539ed
+    source_frames: 1207
+  - media_id: 01f7bbd1-2f36d7a2
+    path: /sdcard/Movies/AetheredgeCampaign/01f7bbd1-2f36d7a2.mov
+    sha256: 8115baecda415ebf440ba62f7a80614bc582388a5aec3e87623afd28d86c852c
+    source_frames: 1207
+  - media_id: 02927def-14c4c3cb
+    path: /sdcard/Movies/AetheredgeCampaign/02927def-14c4c3cb.mov
+    sha256: 377167e594e5d1b9518eddf080a41ad5944b8033050762cdd437a234ea712c23
+    source_frames: 1219
+  - media_id: 006a7635-ec8fe02c
+    path: /sdcard/Movies/AetheredgeCampaign/006a7635-ec8fe02c.mov
+    sha256: 0375e387b068da83e13ad924742777931d41bc1450a9a7d6f6ece18352b8aff5
+    source_frames: 1208
+  - media_id: 015b88d3-888cc0b1
+    path: /sdcard/Movies/AetheredgeCampaign/015b88d3-888cc0b1.mov
+    sha256: d50278cd0e10a0ca485b2203f95dcf18ff69be4e9eed01656288c5732b6f07ff
+    source_frames: 1212
+  - media_id: 01d87368-a0c0bc84
+    path: /sdcard/Movies/AetheredgeCampaign/01d87368-a0c0bc84.mov
+    sha256: 105f7f408107ff5e5d65376e6854282bec3a4747137053651877fea735480ebd
+    source_frames: 1207
+  - media_id: 02a70c1f-6f18e57f
+    path: /sdcard/Movies/AetheredgeCampaign/02a70c1f-6f18e57f.mov
+    sha256: 04b452ad086be7c10ebee4ec4c5809ab0c4993b1cb88025f5e348f57b813c02b
+    source_frames: 1215
+  - media_id: 0081da60-5fa22cc6
+    path: /sdcard/Movies/AetheredgeCampaign/0081da60-5fa22cc6.mov
+    sha256: 624d89c865db1fb5e1f2d116815b7918ca9e2ff6ee95771ceda192719d1cd88e
+    source_frames: 1203
+  - media_id: 00067cfb-5adfaaa7
+    path: /sdcard/Movies/AetheredgeCampaign/00067cfb-5adfaaa7.mov
+    sha256: 0e4b58a307eabd235ea584457a71e04d528a9d62a6bed414abd5214e8db090ba
+    source_frames: 1214
+  - media_id: 012c8623-1782dc8b
+    path: /sdcard/Movies/AetheredgeCampaign/012c8623-1782dc8b.mov
+    sha256: 52d24b1c3c0e373ea3aebc7fc1def85ae851a45aa0cdb6d5c511a3ae562b625c
+    source_frames: 1211
+  - media_id: 004071a4-4e8a363a
+    path: /sdcard/Movies/AetheredgeCampaign/004071a4-4e8a363a.mov
+    sha256: a2f1b44d8b6c82836c082f2b7dec1593f575f950356ae24063ac607428bf3c99
+    source_frames: 1209
+  - media_id: 00d79c0a-23bea078
+    path: /sdcard/Movies/AetheredgeCampaign/00d79c0a-23bea078.mov
+    sha256: 8d3b3e428e6339d8460c3f546ac1d358cd08b163dc171b90e3cf5a1eca946326
+    source_frames: 1204
+  - media_id: 019c8305-3a3be0d6
+    path: /sdcard/Movies/AetheredgeCampaign/019c8305-3a3be0d6.mov
+    sha256: 411dee3f4b480337e0bec7a1f45b4be3b7f0afd838c1a3f67dfc3a1991245e7c
+    source_frames: 1206
+  - media_id: 00ad8a92-c4851839
+    path: /sdcard/Movies/AetheredgeCampaign/00ad8a92-c4851839.mov
+    sha256: 16cfcbbb072650b55e9d830b51003bd226db6aee42255d807b6713182274324e
+    source_frames: 1212
+  - media_id: 019588c0-aa3dbd00
+    path: /sdcard/Movies/AetheredgeCampaign/019588c0-aa3dbd00.mov
+    sha256: 73c1edaf09841e10d3f9d05f0a2e465b3775fa2f4bbef13a463ff56f799b0b03
+    source_frames: 1212
+  - media_id: 010b452c-2636b85e
+    path: /sdcard/Movies/AetheredgeCampaign/010b452c-2636b85e.mov
+    sha256: 7332684d10427b5f2964dacc9e2b80eae2806bfa0ba82f0949eeaebbff0ae723
+    source_frames: 1205
+  - media_id: 0081e3ea-4551210e
+    path: /sdcard/Movies/AetheredgeCampaign/0081e3ea-4551210e.mov
+    sha256: 262c36bf50dd1cdb86408aa89684faf38bc36cc02eb52392b40e8f65704e43cc
+    source_frames: 1208
+  - media_id: 020fb8c8-9a194dc3
+    path: /sdcard/Movies/AetheredgeCampaign/020fb8c8-9a194dc3.mov
+    sha256: 57d830bac8ad0d16a03201591333ab4994133082a3c685c64c589f13625cc550
+    source_frames: 1215
+  - media_id: 0245bba2-d34755ef
+    path: /sdcard/Movies/AetheredgeCampaign/0245bba2-d34755ef.mov
+    sha256: 0f9bfd0523774b752eee95305e751f60ebd7c1691f710493643ff514c1de9b44
+    source_frames: 1204
+  - media_id: 01cce42a-cd2acad5
+    path: /sdcard/Movies/AetheredgeCampaign/01cce42a-cd2acad5.mov
+    sha256: 1cb6fae71801a97697afa47bb65acf81059e101d2d93364841d6e95a60ccaf2e
+    source_frames: 1214
+  - media_id: 013162b0-ddbabae8
+    path: /sdcard/Movies/AetheredgeCampaign/013162b0-ddbabae8.mov
+    sha256: af3786f36ffbc259cda56369532decf1b247fa6eb406c720584ae8826ed88c6d
+    source_frames: 1207
+  - media_id: 0135c724-efe26d29
+    path: /sdcard/Movies/AetheredgeCampaign/0135c724-efe26d29.mov
+    sha256: 85552fb253ecf04a28ddd534cd6604343dc279feea18a942c8b959ee9d7b5077
+    source_frames: 1211
+  - media_id: 0171a405-03235e12
+    path: /sdcard/Movies/AetheredgeCampaign/0171a405-03235e12.mov
+    sha256: c49d2156971fc29cb747c57a2dc8bfad01de6a24b5dea4fb8f80f849e4cc9acd
+    source_frames: 1207
+  - media_id: 01c5cd64-192464e1
+    path: /sdcard/Movies/AetheredgeCampaign/01c5cd64-192464e1.mov
+    sha256: da869145fb098149379d0966162034841f3c32a30901b15786911468ec9a202e
+    source_frames: 1278
+  pixel3:
+  - media_id: 009215e2-ea063b28
+    path: /sdcard/Movies/AetheredgeCampaign/009215e2-ea063b28.mov
+    sha256: fa66608afe9084ab4b9c63f5dbf024d505dbe59fe901104389137c85d4e14bd6
+    source_frames: 1204
+  - media_id: 00322f82-286ab9b3
+    path: /sdcard/Movies/AetheredgeCampaign/00322f82-286ab9b3.mov
+    sha256: d7a6b6eec8e543805368dc6645d0b3e5be9173c7a63fa67c15710672f06b72d0
+    source_frames: 1203
+  - media_id: 006c0799-10697723
+    path: /sdcard/Movies/AetheredgeCampaign/006c0799-10697723.mov
+    sha256: 85d94d06d4e9f9be43f32382bb9fba8c5f1c572363eca56eb795aece67b964a5
+    source_frames: 1207
+  - media_id: 02621ea2-399eaeb2
+    path: /sdcard/Movies/AetheredgeCampaign/02621ea2-399eaeb2.mov
+    sha256: 4a5f7406ab9c672f123cb9204b81a306d65476df46da07b0df9f6b2847b49fa2
+    source_frames: 1203
+  - media_id: 02b7b9ee-4cd88e31
+    path: /sdcard/Movies/AetheredgeCampaign/02b7b9ee-4cd88e31.mov
+    sha256: 20a60511e941c79b096388ede91066c74d2fb3566b640e1b5a62e77ec3689fb9
+    source_frames: 1208
+  - media_id: 01dd2e02-88356eaa
+    path: /sdcard/Movies/AetheredgeCampaign/01dd2e02-88356eaa.mov
+    sha256: a5a726440623f2f28c0cb4d21735f6e7e3b252574b5f3f3ca3ad1208f2df6726
+    source_frames: 1210
+  - media_id: 0045e757-66a334b5
+    path: /sdcard/Movies/AetheredgeCampaign/0045e757-66a334b5.mov
+    sha256: ec2517303c4a0592742747623fc01fde205d360334af9ce4633fe21d30d67c98
+    source_frames: 1202
+  - media_id: 00f42f6b-b1ca1f6c
+    path: /sdcard/Movies/AetheredgeCampaign/00f42f6b-b1ca1f6c.mov
+    sha256: 4562e7cee0c125c7503c0d766991c25156e7fac8f8a7802c39a38043ff86d1e3
+    source_frames: 1202
+  - media_id: 0081e3ea-3f7b0282
+    path: /sdcard/Movies/AetheredgeCampaign/0081e3ea-3f7b0282.mov
+    sha256: 49db5cbdbdb03270f363bf0cd5bbb126095333cb443ee0acd1527f435ec0285d
+    source_frames: 1210
+  - media_id: 0217af10-63bbd387
+    path: /sdcard/Movies/AetheredgeCampaign/0217af10-63bbd387.mov
+    sha256: d0bd4bfece3cc0dd5f4c658b83ed278a58efb0f554d02c5c2216c3972c5ddc62
+    source_frames: 1205
+  - media_id: 00714cd3-48d6b290
+    path: /sdcard/Movies/AetheredgeCampaign/00714cd3-48d6b290.mov
+    sha256: 7b9b7430fb1c5832e128eefc9124dcee8182fc069f2e7ad7121069aa3d57620b
+    source_frames: 1212
+  - media_id: 0035afff-bd191d6a
+    path: /sdcard/Movies/AetheredgeCampaign/0035afff-bd191d6a.mov
+    sha256: 49ce47ba9d44d033e94e7025594e92379ba5aa1fb75d761cd3b1e9c5cecf6e69
+    source_frames: 1205
+  - media_id: 0234afb5-874e7f20
+    path: /sdcard/Movies/AetheredgeCampaign/0234afb5-874e7f20.mov
+    sha256: 5494a94fdada763e1df3d2d562f0ee6b59b7392cfe098cef72cfdf3580851b38
+    source_frames: 1204
+  - media_id: 024dd592-94359ff1
+    path: /sdcard/Movies/AetheredgeCampaign/024dd592-94359ff1.mov
+    sha256: f0a5ce9811bd607fb9975e2b3ca2585d96ee5dfd04d391677f0a82b2e460f676
+    source_frames: 1210
+  - media_id: 00eb41b2-6bbff2ca
+    path: /sdcard/Movies/AetheredgeCampaign/00eb41b2-6bbff2ca.mov
+    sha256: 5fafb960180325e5327c11043608fe352d2a1fe08cbecca21ff05e6e66a2671d
+    source_frames: 1207
+  - media_id: 0168e22b-dad440f5
+    path: /sdcard/Movies/AetheredgeCampaign/0168e22b-dad440f5.mov
+    sha256: c9a0127680fd969798c55c88e5f02e51adf69b53447c6893dcfb48a293f147f6
+    source_frames: 1207
+  - media_id: 01a54273-6df5e1d3
+    path: /sdcard/Movies/AetheredgeCampaign/01a54273-6df5e1d3.mov
+    sha256: fb337a16c0cc13a2c1d13151bf9c68b8587e9e2c87d6a6f87cd18f43498c62f6
+    source_frames: 1209
+  - media_id: 007c11bf-f6da335c
+    path: /sdcard/Movies/AetheredgeCampaign/007c11bf-f6da335c.mov
+    sha256: d77a803641479f1f82cc96f7237e43bdb2dfc9d7ab1082b454d3a85aaf785e37
+    source_frames: 1207
+  - media_id: 0094ffe5-596e38bd
+    path: /sdcard/Movies/AetheredgeCampaign/0094ffe5-596e38bd.mov
+    sha256: 9d99405c19bb41f1e980b0d418b61880702b63fe52852608a8920650635c0711
+    source_frames: 1212
+  - media_id: 006fdb67-a1455b77
+    path: /sdcard/Movies/AetheredgeCampaign/006fdb67-a1455b77.mov
+    sha256: 7082cd5af5e74679de72634fe3999c02e1348c8170149f1605c2112d49c33980
+    source_frames: 1202
+  - media_id: 01ce75e2-fc93bd7e
+    path: /sdcard/Movies/AetheredgeCampaign/01ce75e2-fc93bd7e.mov
+    sha256: 7a407244d4650f0710e3be66fa67fff7608bf7e3bb82d058ab97ced36a1e1ba1
+    source_frames: 1200
+  - media_id: 005ee183-0100ac18
+    path: /sdcard/Movies/AetheredgeCampaign/005ee183-0100ac18.mov
+    sha256: 9c74fbce53411d8b80d4e5c29bf26626850c0629d1612be21c78376c12e3227c
+    source_frames: 1213
+  - media_id: 0096bcca-bfb5ea6c
+    path: /sdcard/Movies/AetheredgeCampaign/0096bcca-bfb5ea6c.mov
+    sha256: ee885c3efcb6e1383452c3d036c1589ad8891d231b81194bf24f7f8a28372ebe
+    source_frames: 1213
+  - media_id: 02a79112-1c04010d
+    path: /sdcard/Movies/AetheredgeCampaign/02a79112-1c04010d.mov
+    sha256: c47642c6499158d07a720224527e4167af130a18a11dae91c68a6fb02473c663
+    source_frames: 1206
+  - media_id: 01d3a4d7-aaf41e75
+    path: /sdcard/Movies/AetheredgeCampaign/01d3a4d7-aaf41e75.mov
+    sha256: 53333c8e33b689055658849c5fcd0ae6679ab59cd5cadb83c8fdc90493973d43
+    source_frames: 1210
+  - media_id: 02097021-05dcbf23
+    path: /sdcard/Movies/AetheredgeCampaign/02097021-05dcbf23.mov
+    sha256: bdf636671fad9f979faaed5f895c505f791ea30a5561cf5f34a1b647c1eee11b
+    source_frames: 1211
+  - media_id: 002b485a-3f6603f2
+    path: /sdcard/Movies/AetheredgeCampaign/002b485a-3f6603f2.mov
+    sha256: 2a587d4efd344c3bf9a75a9560aae2290859fe66563f4978cc03ed4b64927ce8
+    source_frames: 1203
+  - media_id: 01d3a4d7-7940d3f0
+    path: /sdcard/Movies/AetheredgeCampaign/01d3a4d7-7940d3f0.mov
+    sha256: bc63dce8fae75bf5deec0e958b82e2dc356cc02958e2bf7d2e419fa6b8107aea
+    source_frames: 1212
+  - media_id: 00d15d58-9197cde5
+    path: /sdcard/Movies/AetheredgeCampaign/00d15d58-9197cde5.mov
+    sha256: 6665b4ca9a8c3182b63a3a5a8348e26388c7a13d00f189265fba91733976ffbd
+    source_frames: 1203
+  - media_id: 01a4deab-0f7d41cc
+    path: /sdcard/Movies/AetheredgeCampaign/01a4deab-0f7d41cc.mov
+    sha256: 9a22940fa456e8e0cff60460df1ea7c0151b7a425e24ff1a98beb6233ae650bf
+    source_frames: 1206
+  - media_id: 002d290d-90f2bab2
+    path: /sdcard/Movies/AetheredgeCampaign/002d290d-90f2bab2.mov
+    sha256: adea3374f6098607418006a6970b5e2bbb9dd84aecd94eaad7ffe6bb8a746912
+    source_frames: 1210
+  - media_id: 000f157f-30b30f5e
+    path: /sdcard/Movies/AetheredgeCampaign/000f157f-30b30f5e.mov
+    sha256: 8782671084d580d26ae2a88fcaf8d31126a0f8249ceaa79fccbb8b9f49cf8f8d
+    source_frames: 1216
+  - media_id: 01ccbe43-9852f803
+    path: /sdcard/Movies/AetheredgeCampaign/01ccbe43-9852f803.mov
+    sha256: 05866446222444676f84756e52a01abad1ea78a13df42950ba0b99e512702f44
+    source_frames: 1206
+  - media_id: 0229e497-f4eed706
+    path: /sdcard/Movies/AetheredgeCampaign/0229e497-f4eed706.mov
+    sha256: 4c8f74d5310bda2f411516d79df0567bd692231248087bf73083c11e00cee031
+    source_frames: 1210
+  - media_id: 01a4deab-9d5e5a17
+    path: /sdcard/Movies/AetheredgeCampaign/01a4deab-9d5e5a17.mov
+    sha256: e3a61fe70484c529566a3efdf42ce2eb91edd56e5ed277b09323a1810125099c
+    source_frames: 1215
+  - media_id: 0045e757-088840fc
+    path: /sdcard/Movies/AetheredgeCampaign/0045e757-088840fc.mov
+    sha256: fe50ad58b26c73bf2c74961c35d232d6264644b32fd41b5a42972c599813310b
+    source_frames: 1210
+  - media_id: 019cd27a-04f32671
+    path: /sdcard/Movies/AetheredgeCampaign/019cd27a-04f32671.mov
+    sha256: 684c7f23948e06527e47993b989d3055dca4f1ca3c03c2282e0ae6af3762844b
+    source_frames: 1207
+  - media_id: 0276479f-18918bff
+    path: /sdcard/Movies/AetheredgeCampaign/0276479f-18918bff.mov
+    sha256: 5c99877e24033de97c314370e229948a94c3479d4b5d89a7e7dc00e167670502
+    source_frames: 1205
+  - media_id: 0263b4e2-dcbc1fb8
+    path: /sdcard/Movies/AetheredgeCampaign/0263b4e2-dcbc1fb8.mov
+    sha256: a89a2636870a65d75ecb8ed31039e291c97705686b379d40d7e826636d4eb0a3
+    source_frames: 1202
+  - media_id: 02b3f1b2-eb3e84c6
+    path: /sdcard/Movies/AetheredgeCampaign/02b3f1b2-eb3e84c6.mov
+    sha256: cdcf374ef95c7cc4cc0f2e1d1d82c47429fa094cbf82bece6da4989ece95a4cf
+    source_frames: 1206
+  - media_id: 012c118a-b3092f3b
+    path: /sdcard/Movies/AetheredgeCampaign/012c118a-b3092f3b.mov
+    sha256: a06b87df375169e2f74ef7289e3e2c6314e26e68e5c4c98623333c2f400cc798
+    source_frames: 1207
+  - media_id: 00423717-eba4da41
+    path: /sdcard/Movies/AetheredgeCampaign/00423717-eba4da41.mov
+    sha256: f21c2928a72040c54437807169238107ad1131f110a3faaa3fbdaf887c64412c
+    source_frames: 1206
+  - media_id: 007ae77f-79995643
+    path: /sdcard/Movies/AetheredgeCampaign/007ae77f-79995643.mov
+    sha256: 28410b2a79bb0ee1dc84ab2e00b748f4987aeaec3a2baae31659b6bc3606c1ff
+    source_frames: 1208
+  - media_id: 008d2a0a-ac995caf
+    path: /sdcard/Movies/AetheredgeCampaign/008d2a0a-ac995caf.mov
+    sha256: 3be8ac660a87de55eadd7acc6b36ee8230d5a5daaafde21f208074718a098c03
+    source_frames: 1209
+  - media_id: 026e1e49-771df1d9
+    path: /sdcard/Movies/AetheredgeCampaign/026e1e49-771df1d9.mov
+    sha256: 3e828cbf13172c6611c492826be1c1f39932549a7551d15bf3c15a41f0d59273
+    source_frames: 1208
+  - media_id: 00d7268f-fd4487be
+    path: /sdcard/Movies/AetheredgeCampaign/00d7268f-fd4487be.mov
+    sha256: a36f5de6874da2f8c572703aa883f365065571a16e9f147ec5784945ca75814e
+    source_frames: 1216
+  - media_id: 024ac038-8a8b481c
+    path: /sdcard/Movies/AetheredgeCampaign/024ac038-8a8b481c.mov
+    sha256: 2028dafb06cebf685c0b1e17034a149c4d9ff72d5b1fb19e49a7c20559651275
+    source_frames: 1206
+  - media_id: 009b0eb2-bbef939f
+    path: /sdcard/Movies/AetheredgeCampaign/009b0eb2-bbef939f.mov
+    sha256: 5a5a5044f322bc175efc465ea8cb83edbf7c2fe85ba22d18c6831cb90e8e914c
+    source_frames: 1200
+  - media_id: 007aeb45-3e75ce0e
+    path: /sdcard/Movies/AetheredgeCampaign/007aeb45-3e75ce0e.mov
+    sha256: 2d89b4ba07a1225aa15c5d9369e6ab33cac5211f9b0c2b877f9d5534569caf9c
+    source_frames: 1213
+  - media_id: 004071a4-ef4bf541
+    path: /sdcard/Movies/AetheredgeCampaign/004071a4-ef4bf541.mov
+    sha256: ff01fe181a58bbe7a26b2d591d678fd230ca423fd196e4bb27d418160746f4f6
+    source_frames: 1212
+  - media_id: 0060b445-5acc00ed
+    path: /sdcard/Movies/AetheredgeCampaign/0060b445-5acc00ed.mov
+    sha256: 9a4d0d71f1779f922bac7d6291efadaec790699456d5fe1384aa04cb73c7b635
+    source_frames: 1210
+  - media_id: 006a4209-4f3bf6cf
+    path: /sdcard/Movies/AetheredgeCampaign/006a4209-4f3bf6cf.mov
+    sha256: 3d0919d09b7b12f885f99755ad4a44c48fcd5e31c02669b99b70e9a42bb14cf7
+    source_frames: 1209
+  - media_id: 0062298d-2d787502
+    path: /sdcard/Movies/AetheredgeCampaign/0062298d-2d787502.mov
+    sha256: ee0292f9e6ca46af1cbf6624cfac0e6e6dcefe99507207813c689b043638c2a9
+    source_frames: 1205
+  - media_id: 024b92c0-0a350fc3
+    path: /sdcard/Movies/AetheredgeCampaign/024b92c0-0a350fc3.mov
+    sha256: d1e25e0120dccf965eaa617dccd8da2327fb43ae1c85e476359f1681e6d3e67a
+    source_frames: 1213
+  - media_id: 00cf8e3d-4683d983
+    path: /sdcard/Movies/AetheredgeCampaign/00cf8e3d-4683d983.mov
+    sha256: 992903295590583c3283eabf54bd30114198e983d515e4cf8c8a0fabecd79752
+    source_frames: 1205
+  - media_id: 01a0fe55-298688cb
+    path: /sdcard/Movies/AetheredgeCampaign/01a0fe55-298688cb.mov
+    sha256: d3cab54b394e40bd080b6d31cdae35122fed9440081e64e17e289fdace33e1fa
+    source_frames: 1211
+  - media_id: 01aeb4e2-7d6000f2
+    path: /sdcard/Movies/AetheredgeCampaign/01aeb4e2-7d6000f2.mov
+    sha256: abd9deb11c834859140cdc37d2c8512e25a784e13a7903c4d8738b3c09b99e9f
+    source_frames: 1208
+  - media_id: 0088cf04-319858ad
+    path: /sdcard/Movies/AetheredgeCampaign/0088cf04-319858ad.mov
+    sha256: 9419866ffa5bb9fb08a274b3abe0fda368001f655adec7e4f83ed622b5382b60
+    source_frames: 1205
+  - media_id: 003baca5-70c87fc6
+    path: /sdcard/Movies/AetheredgeCampaign/003baca5-70c87fc6.mov
+    sha256: c64fa406abfd48ed16bf7d7d0c531e467239eddd17b476d09b21763bba00d26b
+    source_frames: 1203
+  - media_id: 011f8556-41affeb2
+    path: /sdcard/Movies/AetheredgeCampaign/011f8556-41affeb2.mov
+    sha256: a47497128f39b9299c66d4f181cd1b956f987dd4a93e3fe11da63c1a860f7cb3
+    source_frames: 1205
+  - media_id: 0141ab5f-fc9afdd2
+    path: /sdcard/Movies/AetheredgeCampaign/0141ab5f-fc9afdd2.mov
+    sha256: 3a3298dbf2fbcd0de361db2be9357b76c89a345cd4bc2d3285e20386146faaf1
+    source_frames: 1213
+  - media_id: 01dc8414-3e5938b1
+    path: /sdcard/Movies/AetheredgeCampaign/01dc8414-3e5938b1.mov
+    sha256: ca705b96cce4ee3168e5537218b766d3f224cc9526791e4ffd209459010953d8
+    source_frames: 1214
+  - media_id: 010526ea-7a0c620d
+    path: /sdcard/Movies/AetheredgeCampaign/010526ea-7a0c620d.mov
+    sha256: 61796daab24724af99422fa81a77a211b3e93ee607df6a8baff16c658408050f
+    source_frames: 1208
+  - media_id: 01c4035b-bcaeb067
+    path: /sdcard/Movies/AetheredgeCampaign/01c4035b-bcaeb067.mov
+    sha256: ae1ac95196cf26103a929f9cbae1145e07af796f98a7d87af5bae5ac2734e6b1
+    source_frames: 1209
+  - media_id: 00721168-56efa5c2
+    path: /sdcard/Movies/AetheredgeCampaign/00721168-56efa5c2.mov
+    sha256: 526347204f3d2ee42a56bbf87c7c832ab7ca01ca1a42cfe0c883c1bd298ca39d
+    source_frames: 1205
+  - media_id: 014324ec-d139c447
+    path: /sdcard/Movies/AetheredgeCampaign/014324ec-d139c447.mov
+    sha256: debc56f532740116e1578bb11b38fc27aa40f60cae270cefee2fcd05c14d1eb3
+    source_frames: 1205
+  - media_id: 0048f391-e9bfaf62
+    path: /sdcard/Movies/AetheredgeCampaign/0048f391-e9bfaf62.mov
+    sha256: 4ef08c7b8714c0cd2478d37841c51d529eafca75b6284a67d6dd9044ea8235dc
+    source_frames: 1213
+  - media_id: 02669bf6-e34063e6
+    path: /sdcard/Movies/AetheredgeCampaign/02669bf6-e34063e6.mov
+    sha256: ea774f6619936820785728cde41d3edb915521765581840639a625ea4bd04b53
+    source_frames: 1211
+  - media_id: 02191150-4615d36f
+    path: /sdcard/Movies/AetheredgeCampaign/02191150-4615d36f.mov
+    sha256: aa762fce1ced2af2a95dab74a8f3a61cda1163fdb0bb27796ef4976a83223189
+    source_frames: 1212
+  - media_id: 029aad77-628b9c45
+    path: /sdcard/Movies/AetheredgeCampaign/029aad77-628b9c45.mov
+    sha256: 251f24524f5eebe510363192b61b4fc42cbda5d954760366e4b785e0ca6f382b
+    source_frames: 1210
+  - media_id: 00202076-9eaa8e42
+    path: /sdcard/Movies/AetheredgeCampaign/00202076-9eaa8e42.mov
+    sha256: 84fd08d9cdedea2e8c3a5d42f7c8418a7b9761f392cc7f31b5cd651f14d7bb2f
+    source_frames: 1208
+  - media_id: 01ff2210-c4cd7f4f
+    path: /sdcard/Movies/AetheredgeCampaign/01ff2210-c4cd7f4f.mov
+    sha256: 5faf4992b9023cbba4fa6324a88a4051c136f2cfd74180d87b702cbc34d4cf7f
+    source_frames: 1209
+  - media_id: 0033b19f-65613f7e
+    path: /sdcard/Movies/AetheredgeCampaign/0033b19f-65613f7e.mov
+    sha256: ec88c7187ce748a3558d3cd6f2caf722d5ac0727c7d7adb9344a856c94f62256
+    source_frames: 1208
+  - media_id: 00b93c6e-6298aa25
+    path: /sdcard/Movies/AetheredgeCampaign/00b93c6e-6298aa25.mov
+    sha256: 629e6eb9c70bb69e6291028543af5b87b19949715a7810c1ce538f41cdc71e7a
+    source_frames: 1203
+  - media_id: 028258e3-9d6e3ffa
+    path: /sdcard/Movies/AetheredgeCampaign/028258e3-9d6e3ffa.mov
+    sha256: 214e8114ebf6089bce9f95644890984f5fe3c0cfd120bc73758b96b44481c666
+    source_frames: 1212
+  - media_id: 00313a01-b53a2998
+    path: /sdcard/Movies/AetheredgeCampaign/00313a01-b53a2998.mov
+    sha256: 8d741c1c832cae4c3503df847ea9afb715b1acc9f6175aaa23953f0735f4bd3e
+    source_frames: 1205
+  - media_id: 017e2d3b-765af5a6
+    path: /sdcard/Movies/AetheredgeCampaign/017e2d3b-765af5a6.mov
+    sha256: 14623ab515afbefaf227bea8a4a73623806c39d2e51123676d7e767885aff613
+    source_frames: 1200
+  - media_id: 021c0ade-877a81e9
+    path: /sdcard/Movies/AetheredgeCampaign/021c0ade-877a81e9.mov
+    sha256: b6797983ae6432dd5683befb3d5690371a9701f3b30b13acac4d7b337f5c5d6c
+    source_frames: 1204
+  - media_id: 00488b40-0a8cf1a0
+    path: /sdcard/Movies/AetheredgeCampaign/00488b40-0a8cf1a0.mov
+    sha256: 4dc855dee6e86545f0a49085ba4f4c9645dcbc0f327ba8333e5e1f1531ea7000
+    source_frames: 1216
+  - media_id: 023b022b-be4d30c6
+    path: /sdcard/Movies/AetheredgeCampaign/023b022b-be4d30c6.mov
+    sha256: 39fe940e4665a742e244d838e2093ab7d2c07a6e04b2273005f86c741a6ba40b
+    source_frames: 1212
+  - media_id: 00268999-9f6d5823
+    path: /sdcard/Movies/AetheredgeCampaign/00268999-9f6d5823.mov
+    sha256: ca52274b28c90c2a8bbd5b5deb5cbd402d9f3ee101814c5363467d15df001f0c
+    source_frames: 1207
+  - media_id: 0065fe83-c80cf6c3
+    path: /sdcard/Movies/AetheredgeCampaign/0065fe83-c80cf6c3.mov
+    sha256: 30208ff5a3602b8c085ff59da15415920bfc2ac47df1de886afbe86e9b426205
+    source_frames: 1203
+  - media_id: 00a820ef-2b98dcf5
+    path: /sdcard/Movies/AetheredgeCampaign/00a820ef-2b98dcf5.mov
+    sha256: 5f083bf031787d2b0f9209dd8af8c22ebab98f8e4c1ef00471c7c07b52b8aca1
+    source_frames: 1209
+  - media_id: 001c5339-9a6cdd3e
+    path: /sdcard/Movies/AetheredgeCampaign/001c5339-9a6cdd3e.mov
+    sha256: 29224dd437f35d6031753ed264186e925b2e5f49b3a6c0b2a0b58356e3cfb1c5
+    source_frames: 1205
+  - media_id: 015ccf71-4b65f4bf
+    path: /sdcard/Movies/AetheredgeCampaign/015ccf71-4b65f4bf.mov
+    sha256: 2c50b3f9024be06484abebdfaa471d6d8939442416a8a3d3152faf6ae23aad94
+    source_frames: 1206
+  - media_id: 024817df-f92d7680
+    path: /sdcard/Movies/AetheredgeCampaign/024817df-f92d7680.mov
+    sha256: 360e6174d3c9c5ed6b69565fe1f1d71b25b35939be75fd5902df2930b212e5c7
+    source_frames: 1209
+  - media_id: 019b6143-8c8d343e
+    path: /sdcard/Movies/AetheredgeCampaign/019b6143-8c8d343e.mov
+    sha256: 108917c5343a619f74a3e622d30a6e134d07e7d1111e6e6e192f74f5b1615d84
+    source_frames: 1206
+  - media_id: 015f23ad-5049df48
+    path: /sdcard/Movies/AetheredgeCampaign/015f23ad-5049df48.mov
+    sha256: 44ddba0ee1b1f42b08139fcb091ea32f6692740e02cf779774383153d4b919ce
+    source_frames: 1210
+  - media_id: 01c5fd90-949d2d90
+    path: /sdcard/Movies/AetheredgeCampaign/01c5fd90-949d2d90.mov
+    sha256: af03d40c7e7c255773c82bc615c135eeae0ccf875740f3400bec88e4a56721d6
+    source_frames: 1211
+  - media_id: 028daae4-27c30b20
+    path: /sdcard/Movies/AetheredgeCampaign/028daae4-27c30b20.mov
+    sha256: ad3f1f6dde432fe90912629f22c283f59e9680d9b829d34eab2c407173627cb5
+    source_frames: 1210
+  - media_id: 021009a2-432c266f
+    path: /sdcard/Movies/AetheredgeCampaign/021009a2-432c266f.mov
+    sha256: e4715105dee07644253df24596d2a44121003db5b8a26409b179bbe1e65c33dc
+    source_frames: 1202
+  - media_id: 0062298d-e6abad2f
+    path: /sdcard/Movies/AetheredgeCampaign/0062298d-e6abad2f.mov
+    sha256: 6d14dfcbbf90a27c12ad1b62fb4a3b4a772c9f561e55f729ff6725a80102c3ee
+    source_frames: 1211
+  - media_id: 00a820ef-d655700e
+    path: /sdcard/Movies/AetheredgeCampaign/00a820ef-d655700e.mov
+    sha256: f62889580e48367250776c24ce4745175892c5751f55aa5a818ddda8e022b718
+    source_frames: 1210
+  - media_id: 002d290d-fa2a8964
+    path: /sdcard/Movies/AetheredgeCampaign/002d290d-fa2a8964.mov
+    sha256: 6fdaee7e04492cba47d8142c36ef080b0b51f5e68f59c549e74ed71fcb765ed0
+    source_frames: 1206
+  - media_id: 022bf1ed-b3675f44
+    path: /sdcard/Movies/AetheredgeCampaign/022bf1ed-b3675f44.mov
+    sha256: 950408edd4631f065da0b7ad4affe4612669de6520fd51437362dc6320cb2eb1
+    source_frames: 1209
+  - media_id: 02522f64-cf006cd5
+    path: /sdcard/Movies/AetheredgeCampaign/02522f64-cf006cd5.mov
+    sha256: 895f4bc76f6247a124929d552341e17383e70b42382a3323e11ff0cb7d552b74
+    source_frames: 1202
+  - media_id: 002685b6-856c17f7
+    path: /sdcard/Movies/AetheredgeCampaign/002685b6-856c17f7.mov
+    sha256: 84129a69e03b020a3cd65cdc0de8ac9aedfb10cddbde193ad1294b11bd77f929
+    source_frames: 1212
+  - media_id: 016a73c3-ee66beda
+    path: /sdcard/Movies/AetheredgeCampaign/016a73c3-ee66beda.mov
+    sha256: 9e5d85987806548548384cbe35e32183963f82cd64f29457870761b59b65e11a
+    source_frames: 1206
+  - media_id: 0096bcca-095d2c02
+    path: /sdcard/Movies/AetheredgeCampaign/0096bcca-095d2c02.mov
+    sha256: 9b4040835a9bedaf582c6245a2e4c312f07ebd862c9fa7f33129caf784eafb9b
+    source_frames: 1208
+  - media_id: 013742f1-3a043a4e
+    path: /sdcard/Movies/AetheredgeCampaign/013742f1-3a043a4e.mov
+    sha256: c1d96f738e5b8800f9270184ab6f20717552c2d0d084ab484a2a7dbae5a8fffa
+    source_frames: 1208
+  - media_id: 028b5d16-45f7e11a
+    path: /sdcard/Movies/AetheredgeCampaign/028b5d16-45f7e11a.mov
+    sha256: 71a5c7b1950a86d1166ad3f8c6c37fc78300e0b85f8cd29325bb18d513b2260c
+    source_frames: 1208
+  - media_id: 01dc1bbe-8919b3d8
+    path: /sdcard/Movies/AetheredgeCampaign/01dc1bbe-8919b3d8.mov
+    sha256: bb4a29a8ffca773af3320fd49db9efd5922eae2db2de9dfa452cd5159d19a1f7
+    source_frames: 1203
+  - media_id: 0128cdde-289cd9e9
+    path: /sdcard/Movies/AetheredgeCampaign/0128cdde-289cd9e9.mov
+    sha256: 20bafa07eecd3d7d73333f1fadae2970444cb5b9c8f1a118550eecf4d43814b5
+    source_frames: 1205
+  - media_id: 00f0dd0f-5e9c9557
+    path: /sdcard/Movies/AetheredgeCampaign/00f0dd0f-5e9c9557.mov
+    sha256: 46c988cb8608476d336254e1feefe449257115eb0768e047307bd9a4456a630d
+    source_frames: 1210
+  - media_id: 015ccf71-56e8d5b8
+    path: /sdcard/Movies/AetheredgeCampaign/015ccf71-56e8d5b8.mov
+    sha256: 60bb698179b59ec58128f535037fb22d0141699903e8ad07b9810b4adf1b5b58
+    source_frames: 1201
+  - media_id: 026d68d3-bb2704f1
+    path: /sdcard/Movies/AetheredgeCampaign/026d68d3-bb2704f1.mov
+    sha256: 8f48f6a7015353f318d15a604e39df4d7345f682b51331ffca1772b937479620
+    source_frames: 1207
+  - media_id: 016c5aac-f5e49c84
+    path: /sdcard/Movies/AetheredgeCampaign/016c5aac-f5e49c84.mov
+    sha256: 85eedd1cbea031ad926adbbb51f33292f9fe3825299c080e0663b673249875d6
+    source_frames: 1208
+  - media_id: 0256f56a-35c8e2fe
+    path: /sdcard/Movies/AetheredgeCampaign/0256f56a-35c8e2fe.mov
+    sha256: ec4dad0f4dd950e39aa6cdf687f61732addb8dbc09db8a7b4c7ec7a01a21234b
+    source_frames: 1212
+  - media_id: 00f89335-1825f637
+    path: /sdcard/Movies/AetheredgeCampaign/00f89335-1825f637.mov
+    sha256: a80991852200dbd83b24559050f4220c5c2d33d8bf5fd1eec83e33706c8c8807
+    source_frames: 1208
+  - media_id: 0051e391-d32a618e
+    path: /sdcard/Movies/AetheredgeCampaign/0051e391-d32a618e.mov
+    sha256: b9c05c98535290a322041f0c62d8315c9eaaf847f29c3fe1f31255a5d492ecee
+    source_frames: 1248
+  - media_id: 0096bcca-369281bd
+    path: /sdcard/Movies/AetheredgeCampaign/0096bcca-369281bd.mov
+    sha256: afb895ff3f72ee734b75bb1f02c3b1b58fe35dc6679f98e49f11b2a8e36253e9
+    source_frames: 1204
+  - media_id: 00a1176f-0652080e
+    path: /sdcard/Movies/AetheredgeCampaign/00a1176f-0652080e.mov
+    sha256: d0ba4f84d34a9ed2c88d8d2bf5aa8d8eb9973b91c39a06062fe7330e614252d2
+    source_frames: 1210
+  - media_id: 01041028-15488454
+    path: /sdcard/Movies/AetheredgeCampaign/01041028-15488454.mov
+    sha256: 8cacdb620ce5d8d1d4b0838b2ae894b053f03e37a079965123753ad14c5b2801
+    source_frames: 1207
+  - media_id: 01551335-542af6dd
+    path: /sdcard/Movies/AetheredgeCampaign/01551335-542af6dd.mov
+    sha256: d82a68fa09b9599af12829dee846dc88301db10efa2e4481cd354e3e2e1848a2
+    source_frames: 1211
+  - media_id: 01fa77d0-e86c6400
+    path: /sdcard/Movies/AetheredgeCampaign/01fa77d0-e86c6400.mov
+    sha256: b5b33af2833c791ea6260725f5a78a91da2c70aae0118e6187054e8fa97bdc08
+    source_frames: 1208
+  - media_id: 00a0f008-3c67908e
+    path: /sdcard/Movies/AetheredgeCampaign/00a0f008-3c67908e.mov
+    sha256: 024651a98f9f25bf9297b44d371fc0333307e52ba981afc90cf2b524d2474a5d
+    source_frames: 1210
+  - media_id: 027e72be-8b4f222c
+    path: /sdcard/Movies/AetheredgeCampaign/027e72be-8b4f222c.mov
+    sha256: 5e46f38fec0f7dc21d5544a3843f6cce52acc7af85f7844e73de29948afb6ace
+    source_frames: 1204
+  - media_id: 02a0f142-1b621396
+    path: /sdcard/Movies/AetheredgeCampaign/02a0f142-1b621396.mov
+    sha256: 8f67abb191446e066f015bea8a1a0ed0d58c2d6c0208b510f63cbf9f7f45ca51
+    source_frames: 1204
+  - media_id: 029abf56-094a6f08
+    path: /sdcard/Movies/AetheredgeCampaign/029abf56-094a6f08.mov
+    sha256: c844511f1aa0d1efd187f9a1611453584ad69574b5418c60dd5624bee647ef95
+    source_frames: 1211
+  - media_id: 01ee7c33-667e3aa0
+    path: /sdcard/Movies/AetheredgeCampaign/01ee7c33-667e3aa0.mov
+    sha256: 0ec051375731059a019a93144765702503ca34a41284727af0441ce7c521b5b2
+    source_frames: 1204
+  - media_id: 02a54ddc-ed40d4d2
+    path: /sdcard/Movies/AetheredgeCampaign/02a54ddc-ed40d4d2.mov
+    sha256: 77a55de707bf6e3a4a1d98d3254bbc4651cca944f234bc53ec2ecd602bd0b79a
+    source_frames: 1212
+  - media_id: 01ab0f6d-b74b888d
+    path: /sdcard/Movies/AetheredgeCampaign/01ab0f6d-b74b888d.mov
+    sha256: b529768da3afa2d77052847a78ad57c8e0986767a83fc15f70437571b9a926f9
+    source_frames: 1208
+  - media_id: 01dfa9c5-8e06d106
+    path: /sdcard/Movies/AetheredgeCampaign/01dfa9c5-8e06d106.mov
+    sha256: b4d162d64d7546e3bb637008f72839c3cc30b7227120dfbcd660248efdab6f9b
+    source_frames: 1208
+  - media_id: 026ebbcd-610bf3b0
+    path: /sdcard/Movies/AetheredgeCampaign/026ebbcd-610bf3b0.mov
+    sha256: 67798d34a4825867345a4e60ecbbff6c47df556994dae6ca4e7f6d0cbb693d85
+    source_frames: 1203
+  - media_id: 01f087ee-aa19ac33
+    path: /sdcard/Movies/AetheredgeCampaign/01f087ee-aa19ac33.mov
+    sha256: d210f6f442e7be38bd0bc2a999da7d236155573e8df4fc9560598f67bc154511
+    source_frames: 1206
+  - media_id: 00618cec-ef92ac05
+    path: /sdcard/Movies/AetheredgeCampaign/00618cec-ef92ac05.mov
+    sha256: 0e79ae0d6781ca76365fc4a912890ca397fc686430856f7cfdcc274408c1c7ad
+    source_frames: 1205
+  - media_id: 0081e27b-17bf4a9e
+    path: /sdcard/Movies/AetheredgeCampaign/0081e27b-17bf4a9e.mov
+    sha256: 1f6dfb7bbb2a02bcabc654e052adc864763b74ff5e20c46c3b67ead3ccc9bbbb
+    source_frames: 1215
+  - media_id: 0135988f-6e5c56c0
+    path: /sdcard/Movies/AetheredgeCampaign/0135988f-6e5c56c0.mov
+    sha256: 138fca9d51e67bb4a7e04a43ee2f29de6f1224597bdb72a62c727c1776a443d5
+    source_frames: 1209
+  - media_id: 0210494e-d9c8ceee
+    path: /sdcard/Movies/AetheredgeCampaign/0210494e-d9c8ceee.mov
+    sha256: 35974f1df923d756fccefcb8916eca3b911efe18b74425c5cc34f2dcc06c46a6
+    source_frames: 1208
+  - media_id: 0059f17f-f0882eef
+    path: /sdcard/Movies/AetheredgeCampaign/0059f17f-f0882eef.mov
+    sha256: ea8296b0249d9e4bc251bc07ed0dda8b3c96cf46c2bca564b9cd3d89fdf41080
+    source_frames: 1206
+  - media_id: 028a3713-d915c80e
+    path: /sdcard/Movies/AetheredgeCampaign/028a3713-d915c80e.mov
+    sha256: 5dc48cb1ae09257cfe4be4666c8d115d8ce777e81c150cc7da3fd294901da923
+    source_frames: 1207
+  - media_id: 010526ea-98dc9803
+    path: /sdcard/Movies/AetheredgeCampaign/010526ea-98dc9803.mov
+    sha256: a18168d9e7a684095c8c9a0ea3937612a3ebb7701246794d2d3e412ac3376600
+    source_frames: 1211
+  - media_id: 02740cb3-7fd9b733
+    path: /sdcard/Movies/AetheredgeCampaign/02740cb3-7fd9b733.mov
+    sha256: 059ac0e3505f775e4fe680682b2d53186a2c6969689bdf93912f7fc8f0b59b00
+    source_frames: 1208
+  - media_id: 0134102e-d43de666
+    path: /sdcard/Movies/AetheredgeCampaign/0134102e-d43de666.mov
+    sha256: 26c23c1d5c96e2d5d92e9df0e37add4c50e0688da2af694c54a59ca967f96e81
+    source_frames: 1209
+  - media_id: 02739c8c-301f2697
+    path: /sdcard/Movies/AetheredgeCampaign/02739c8c-301f2697.mov
+    sha256: 5cf52a7406f208e9441e14c07eeb2249556519ea4f0db12bf18b1b258833855a
+    source_frames: 1203
+  - media_id: 021329f5-28a4b3ef
+    path: /sdcard/Movies/AetheredgeCampaign/021329f5-28a4b3ef.mov
+    sha256: b7af007d99bed203966ddffaa16f4594b22d1b85c9056630572b0a0536c0816f
+    source_frames: 1203
+  - media_id: 00e42886-bd5ed543
+    path: /sdcard/Movies/AetheredgeCampaign/00e42886-bd5ed543.mov
+    sha256: d0e0a61e2d04fd5a549032d1305a3e465435c4bb095e409dfb12e50ea2e3eccb
+    source_frames: 1207
+  - media_id: 0124dfa6-30a430dc
+    path: /sdcard/Movies/AetheredgeCampaign/0124dfa6-30a430dc.mov
+    sha256: bcc7b85358a3cd39d032b3cf002dd19bd0cc806bb8e2c533b3aefec9fb3c68a9
+    source_frames: 1202
+  - media_id: 01a4075d-544ddc3c
+    path: /sdcard/Movies/AetheredgeCampaign/01a4075d-544ddc3c.mov
+    sha256: e0400b0b43be9edc0684ca39a28f79fdb46cc54ae6da2db2467374b8d2dca63f
+    source_frames: 1205
+  - media_id: 010a3063-d255402b
+    path: /sdcard/Movies/AetheredgeCampaign/010a3063-d255402b.mov
+    sha256: 85b7a94138a061220d8572a23be32fafcaa3b0904ba03045e90ee6aa24bafb8b
+    source_frames: 1205
+  - media_id: 006fdb67-526bb14e
+    path: /sdcard/Movies/AetheredgeCampaign/006fdb67-526bb14e.mov
+    sha256: 445cf039b56cf31dcd3adbe61570fc5388603d3d5bd1a135f84e8d469a893202
+    source_frames: 1206
+  - media_id: 027a8c42-c52d5d6b
+    path: /sdcard/Movies/AetheredgeCampaign/027a8c42-c52d5d6b.mov
+    sha256: bdd6da685371a3f6b1d93dd073ff67b3c3f4e014ca2a34f2fed5d9c3d10eaee2
+    source_frames: 1210
+  - media_id: 001c5339-08faca55
+    path: /sdcard/Movies/AetheredgeCampaign/001c5339-08faca55.mov
+    sha256: f2def80c0d13a914551c55552f50a00a09497d7ea76714d55871f949a92a89c6
+    source_frames: 1210
+  - media_id: 00cf8e3d-3d27efb0
+    path: /sdcard/Movies/AetheredgeCampaign/00cf8e3d-3d27efb0.mov
+    sha256: ac96e94cde48eb9fe7afc9b947dcca9d495e2c52ec97e9f76759c4106267541d
+    source_frames: 1211
+  - media_id: 01f54fd9-6fd0dab3
+    path: /sdcard/Movies/AetheredgeCampaign/01f54fd9-6fd0dab3.mov
+    sha256: a862f46a096eaef274a35d2c60c446f8df672d4fc37df9871efed0cc70eddeda
+    source_frames: 1212
+  - media_id: 0030f434-3eb4a3a9
+    path: /sdcard/Movies/AetheredgeCampaign/0030f434-3eb4a3a9.mov
+    sha256: 3fa57581049420dba705e850423b4691d56480a1780723a61dc30c06ec5067ec
+    source_frames: 1214
+  - media_id: 00e100a8-a5e1ece9
+    path: /sdcard/Movies/AetheredgeCampaign/00e100a8-a5e1ece9.mov
+    sha256: 603a8c78fa44d1e95205a741d6d9cd35a13af4b0e5ebd0cb87c495500b157156
+    source_frames: 1206
+  - media_id: 011aeca1-fe5af665
+    path: /sdcard/Movies/AetheredgeCampaign/011aeca1-fe5af665.mov
+    sha256: 3831fcd2981eec58c08c3ef1a455fceb9b94b2759a74f6eda328058855d41858
+    source_frames: 1208
+  - media_id: 009c662e-91aa5a86
+    path: /sdcard/Movies/AetheredgeCampaign/009c662e-91aa5a86.mov
+    sha256: 994c213d308b9ac6403d03b9f160547e88f832e2da618d7fe42df562b289a698
+    source_frames: 1213
+  - media_id: 01534bbe-6b88ae77
+    path: /sdcard/Movies/AetheredgeCampaign/01534bbe-6b88ae77.mov
+    sha256: b00bc0bfd51154fb5f2ad42d77fd9eb21039f701f3f66b07a645b9d28ddc0209
+    source_frames: 1212
+  - media_id: 00cea101-293a30b5
+    path: /sdcard/Movies/AetheredgeCampaign/00cea101-293a30b5.mov
+    sha256: c271dda4f9ee54532f37c9d83f6fd35a886ddb7ed63e6aabfa758d9d459ffba1
+    source_frames: 1208
+  - media_id: 01983d1d-10abe0ba
+    path: /sdcard/Movies/AetheredgeCampaign/01983d1d-10abe0ba.mov
+    sha256: 0923444252e7c7cdd4574e3eccc6f7c72d17571ff073fb001b3c2d2c42a65539
+    source_frames: 1206
+  - media_id: 011b09ca-9529e701
+    path: /sdcard/Movies/AetheredgeCampaign/011b09ca-9529e701.mov
+    sha256: 8ac698fc95cc7ffc440a42d98ff637d10a0ae1f99a5dc206abd0eedff2ff6084
+    source_frames: 1206
+  - media_id: 0168e22b-175c805f
+    path: /sdcard/Movies/AetheredgeCampaign/0168e22b-175c805f.mov
+    sha256: 7b9874f2a1d36c90b3f9f7f86ef665641840a1cdd65f2fa2a143f79d72099282
+    source_frames: 1205
+  - media_id: 00ffeef4-b105ce4d
+    path: /sdcard/Movies/AetheredgeCampaign/00ffeef4-b105ce4d.mov
+    sha256: d40214029384f0c41ff69d33a3dffe8a477d8582840bec8c0de207ba3cf539ed
+    source_frames: 1207
+  - media_id: 01f7bbd1-2f36d7a2
+    path: /sdcard/Movies/AetheredgeCampaign/01f7bbd1-2f36d7a2.mov
+    sha256: 8115baecda415ebf440ba62f7a80614bc582388a5aec3e87623afd28d86c852c
+    source_frames: 1207
+  - media_id: 02927def-14c4c3cb
+    path: /sdcard/Movies/AetheredgeCampaign/02927def-14c4c3cb.mov
+    sha256: 377167e594e5d1b9518eddf080a41ad5944b8033050762cdd437a234ea712c23
+    source_frames: 1219
+  - media_id: 006a7635-ec8fe02c
+    path: /sdcard/Movies/AetheredgeCampaign/006a7635-ec8fe02c.mov
+    sha256: 0375e387b068da83e13ad924742777931d41bc1450a9a7d6f6ece18352b8aff5
+    source_frames: 1208
+  - media_id: 015b88d3-888cc0b1
+    path: /sdcard/Movies/AetheredgeCampaign/015b88d3-888cc0b1.mov
+    sha256: d50278cd0e10a0ca485b2203f95dcf18ff69be4e9eed01656288c5732b6f07ff
+    source_frames: 1212
+  - media_id: 01d87368-a0c0bc84
+    path: /sdcard/Movies/AetheredgeCampaign/01d87368-a0c0bc84.mov
+    sha256: 105f7f408107ff5e5d65376e6854282bec3a4747137053651877fea735480ebd
+    source_frames: 1207
+  - media_id: 02a70c1f-6f18e57f
+    path: /sdcard/Movies/AetheredgeCampaign/02a70c1f-6f18e57f.mov
+    sha256: 04b452ad086be7c10ebee4ec4c5809ab0c4993b1cb88025f5e348f57b813c02b
+    source_frames: 1215
+  - media_id: 0081da60-5fa22cc6
+    path: /sdcard/Movies/AetheredgeCampaign/0081da60-5fa22cc6.mov
+    sha256: 624d89c865db1fb5e1f2d116815b7918ca9e2ff6ee95771ceda192719d1cd88e
+    source_frames: 1203
+  - media_id: 00067cfb-5adfaaa7
+    path: /sdcard/Movies/AetheredgeCampaign/00067cfb-5adfaaa7.mov
+    sha256: 0e4b58a307eabd235ea584457a71e04d528a9d62a6bed414abd5214e8db090ba
+    source_frames: 1214
+  - media_id: 012c8623-1782dc8b
+    path: /sdcard/Movies/AetheredgeCampaign/012c8623-1782dc8b.mov
+    sha256: 52d24b1c3c0e373ea3aebc7fc1def85ae851a45aa0cdb6d5c511a3ae562b625c
+    source_frames: 1211
+  - media_id: 004071a4-4e8a363a
+    path: /sdcard/Movies/AetheredgeCampaign/004071a4-4e8a363a.mov
+    sha256: a2f1b44d8b6c82836c082f2b7dec1593f575f950356ae24063ac607428bf3c99
+    source_frames: 1209
+  - media_id: 00d79c0a-23bea078
+    path: /sdcard/Movies/AetheredgeCampaign/00d79c0a-23bea078.mov
+    sha256: 8d3b3e428e6339d8460c3f546ac1d358cd08b163dc171b90e3cf5a1eca946326
+    source_frames: 1204
+  - media_id: 019c8305-3a3be0d6
+    path: /sdcard/Movies/AetheredgeCampaign/019c8305-3a3be0d6.mov
+    sha256: 411dee3f4b480337e0bec7a1f45b4be3b7f0afd838c1a3f67dfc3a1991245e7c
+    source_frames: 1206
+  - media_id: 00ad8a92-c4851839
+    path: /sdcard/Movies/AetheredgeCampaign/00ad8a92-c4851839.mov
+    sha256: 16cfcbbb072650b55e9d830b51003bd226db6aee42255d807b6713182274324e
+    source_frames: 1212
+  - media_id: 019588c0-aa3dbd00
+    path: /sdcard/Movies/AetheredgeCampaign/019588c0-aa3dbd00.mov
+    sha256: 73c1edaf09841e10d3f9d05f0a2e465b3775fa2f4bbef13a463ff56f799b0b03
+    source_frames: 1212
+  - media_id: 010b452c-2636b85e
+    path: /sdcard/Movies/AetheredgeCampaign/010b452c-2636b85e.mov
+    sha256: 7332684d10427b5f2964dacc9e2b80eae2806bfa0ba82f0949eeaebbff0ae723
+    source_frames: 1205
+  - media_id: 0081e3ea-4551210e
+    path: /sdcard/Movies/AetheredgeCampaign/0081e3ea-4551210e.mov
+    sha256: 262c36bf50dd1cdb86408aa89684faf38bc36cc02eb52392b40e8f65704e43cc
+    source_frames: 1208
+  - media_id: 020fb8c8-9a194dc3
+    path: /sdcard/Movies/AetheredgeCampaign/020fb8c8-9a194dc3.mov
+    sha256: 57d830bac8ad0d16a03201591333ab4994133082a3c685c64c589f13625cc550
+    source_frames: 1215
+  - media_id: 0245bba2-d34755ef
+    path: /sdcard/Movies/AetheredgeCampaign/0245bba2-d34755ef.mov
+    sha256: 0f9bfd0523774b752eee95305e751f60ebd7c1691f710493643ff514c1de9b44
+    source_frames: 1204
+  - media_id: 01cce42a-cd2acad5
+    path: /sdcard/Movies/AetheredgeCampaign/01cce42a-cd2acad5.mov
+    sha256: 1cb6fae71801a97697afa47bb65acf81059e101d2d93364841d6e95a60ccaf2e
+    source_frames: 1214
+  - media_id: 013162b0-ddbabae8
+    path: /sdcard/Movies/AetheredgeCampaign/013162b0-ddbabae8.mov
+    sha256: af3786f36ffbc259cda56369532decf1b247fa6eb406c720584ae8826ed88c6d
+    source_frames: 1207
+  - media_id: 0135c724-efe26d29
+    path: /sdcard/Movies/AetheredgeCampaign/0135c724-efe26d29.mov
+    sha256: 85552fb253ecf04a28ddd534cd6604343dc279feea18a942c8b959ee9d7b5077
+    source_frames: 1211
+  - media_id: 0171a405-03235e12
+    path: /sdcard/Movies/AetheredgeCampaign/0171a405-03235e12.mov
+    sha256: c49d2156971fc29cb747c57a2dc8bfad01de6a24b5dea4fb8f80f849e4cc9acd
+    source_frames: 1207
+  - media_id: 01c5cd64-192464e1
+    path: /sdcard/Movies/AetheredgeCampaign/01c5cd64-192464e1.mov
+    sha256: da869145fb098149379d0966162034841f3c32a30901b15786911468ec9a202e
+    source_frames: 1278
+  linux1:
+  - media_id: 009215e2-ea063b28
+    path: /datasets/campaign-full/009215e2-ea063b28.mov
+    sha256: fa66608afe9084ab4b9c63f5dbf024d505dbe59fe901104389137c85d4e14bd6
+    source_frames: 1204
+  - media_id: 00322f82-286ab9b3
+    path: /datasets/campaign-full/00322f82-286ab9b3.mov
+    sha256: d7a6b6eec8e543805368dc6645d0b3e5be9173c7a63fa67c15710672f06b72d0
+    source_frames: 1203
+  - media_id: 006c0799-10697723
+    path: /datasets/campaign-full/006c0799-10697723.mov
+    sha256: 85d94d06d4e9f9be43f32382bb9fba8c5f1c572363eca56eb795aece67b964a5
+    source_frames: 1207
+  - media_id: 02621ea2-399eaeb2
+    path: /datasets/campaign-full/02621ea2-399eaeb2.mov
+    sha256: 4a5f7406ab9c672f123cb9204b81a306d65476df46da07b0df9f6b2847b49fa2
+    source_frames: 1203
+  - media_id: 02b7b9ee-4cd88e31
+    path: /datasets/campaign-full/02b7b9ee-4cd88e31.mov
+    sha256: 20a60511e941c79b096388ede91066c74d2fb3566b640e1b5a62e77ec3689fb9
+    source_frames: 1208
+  - media_id: 01dd2e02-88356eaa
+    path: /datasets/campaign-full/01dd2e02-88356eaa.mov
+    sha256: a5a726440623f2f28c0cb4d21735f6e7e3b252574b5f3f3ca3ad1208f2df6726
+    source_frames: 1210
+  - media_id: 0045e757-66a334b5
+    path: /datasets/campaign-full/0045e757-66a334b5.mov
+    sha256: ec2517303c4a0592742747623fc01fde205d360334af9ce4633fe21d30d67c98
+    source_frames: 1202
+  - media_id: 00f42f6b-b1ca1f6c
+    path: /datasets/campaign-full/00f42f6b-b1ca1f6c.mov
+    sha256: 4562e7cee0c125c7503c0d766991c25156e7fac8f8a7802c39a38043ff86d1e3
+    source_frames: 1202
+  - media_id: 0081e3ea-3f7b0282
+    path: /datasets/campaign-full/0081e3ea-3f7b0282.mov
+    sha256: 49db5cbdbdb03270f363bf0cd5bbb126095333cb443ee0acd1527f435ec0285d
+    source_frames: 1210
+  - media_id: 0217af10-63bbd387
+    path: /datasets/campaign-full/0217af10-63bbd387.mov
+    sha256: d0bd4bfece3cc0dd5f4c658b83ed278a58efb0f554d02c5c2216c3972c5ddc62
+    source_frames: 1205
+  - media_id: 00714cd3-48d6b290
+    path: /datasets/campaign-full/00714cd3-48d6b290.mov
+    sha256: 7b9b7430fb1c5832e128eefc9124dcee8182fc069f2e7ad7121069aa3d57620b
+    source_frames: 1212
+  - media_id: 0035afff-bd191d6a
+    path: /datasets/campaign-full/0035afff-bd191d6a.mov
+    sha256: 49ce47ba9d44d033e94e7025594e92379ba5aa1fb75d761cd3b1e9c5cecf6e69
+    source_frames: 1205
+  - media_id: 0234afb5-874e7f20
+    path: /datasets/campaign-full/0234afb5-874e7f20.mov
+    sha256: 5494a94fdada763e1df3d2d562f0ee6b59b7392cfe098cef72cfdf3580851b38
+    source_frames: 1204
+  - media_id: 024dd592-94359ff1
+    path: /datasets/campaign-full/024dd592-94359ff1.mov
+    sha256: f0a5ce9811bd607fb9975e2b3ca2585d96ee5dfd04d391677f0a82b2e460f676
+    source_frames: 1210
+  - media_id: 00eb41b2-6bbff2ca
+    path: /datasets/campaign-full/00eb41b2-6bbff2ca.mov
+    sha256: 5fafb960180325e5327c11043608fe352d2a1fe08cbecca21ff05e6e66a2671d
+    source_frames: 1207
+  - media_id: 0168e22b-dad440f5
+    path: /datasets/campaign-full/0168e22b-dad440f5.mov
+    sha256: c9a0127680fd969798c55c88e5f02e51adf69b53447c6893dcfb48a293f147f6
+    source_frames: 1207
+  - media_id: 01a54273-6df5e1d3
+    path: /datasets/campaign-full/01a54273-6df5e1d3.mov
+    sha256: fb337a16c0cc13a2c1d13151bf9c68b8587e9e2c87d6a6f87cd18f43498c62f6
+    source_frames: 1209
+  - media_id: 007c11bf-f6da335c
+    path: /datasets/campaign-full/007c11bf-f6da335c.mov
+    sha256: d77a803641479f1f82cc96f7237e43bdb2dfc9d7ab1082b454d3a85aaf785e37
+    source_frames: 1207
+  - media_id: 0094ffe5-596e38bd
+    path: /datasets/campaign-full/0094ffe5-596e38bd.mov
+    sha256: 9d99405c19bb41f1e980b0d418b61880702b63fe52852608a8920650635c0711
+    source_frames: 1212
+  - media_id: 006fdb67-a1455b77
+    path: /datasets/campaign-full/006fdb67-a1455b77.mov
+    sha256: 7082cd5af5e74679de72634fe3999c02e1348c8170149f1605c2112d49c33980
+    source_frames: 1202
+  - media_id: 01ce75e2-fc93bd7e
+    path: /datasets/campaign-full/01ce75e2-fc93bd7e.mov
+    sha256: 7a407244d4650f0710e3be66fa67fff7608bf7e3bb82d058ab97ced36a1e1ba1
+    source_frames: 1200
+  - media_id: 005ee183-0100ac18
+    path: /datasets/campaign-full/005ee183-0100ac18.mov
+    sha256: 9c74fbce53411d8b80d4e5c29bf26626850c0629d1612be21c78376c12e3227c
+    source_frames: 1213
+  - media_id: 0096bcca-bfb5ea6c
+    path: /datasets/campaign-full/0096bcca-bfb5ea6c.mov
+    sha256: ee885c3efcb6e1383452c3d036c1589ad8891d231b81194bf24f7f8a28372ebe
+    source_frames: 1213
+  - media_id: 02a79112-1c04010d
+    path: /datasets/campaign-full/02a79112-1c04010d.mov
+    sha256: c47642c6499158d07a720224527e4167af130a18a11dae91c68a6fb02473c663
+    source_frames: 1206
+  - media_id: 01d3a4d7-aaf41e75
+    path: /datasets/campaign-full/01d3a4d7-aaf41e75.mov
+    sha256: 53333c8e33b689055658849c5fcd0ae6679ab59cd5cadb83c8fdc90493973d43
+    source_frames: 1210
+  - media_id: 02097021-05dcbf23
+    path: /datasets/campaign-full/02097021-05dcbf23.mov
+    sha256: bdf636671fad9f979faaed5f895c505f791ea30a5561cf5f34a1b647c1eee11b
+    source_frames: 1211
+  - media_id: 002b485a-3f6603f2
+    path: /datasets/campaign-full/002b485a-3f6603f2.mov
+    sha256: 2a587d4efd344c3bf9a75a9560aae2290859fe66563f4978cc03ed4b64927ce8
+    source_frames: 1203
+  - media_id: 01d3a4d7-7940d3f0
+    path: /datasets/campaign-full/01d3a4d7-7940d3f0.mov
+    sha256: bc63dce8fae75bf5deec0e958b82e2dc356cc02958e2bf7d2e419fa6b8107aea
+    source_frames: 1212
+  - media_id: 00d15d58-9197cde5
+    path: /datasets/campaign-full/00d15d58-9197cde5.mov
+    sha256: 6665b4ca9a8c3182b63a3a5a8348e26388c7a13d00f189265fba91733976ffbd
+    source_frames: 1203
+  - media_id: 01a4deab-0f7d41cc
+    path: /datasets/campaign-full/01a4deab-0f7d41cc.mov
+    sha256: 9a22940fa456e8e0cff60460df1ea7c0151b7a425e24ff1a98beb6233ae650bf
+    source_frames: 1206
+  - media_id: 002d290d-90f2bab2
+    path: /datasets/campaign-full/002d290d-90f2bab2.mov
+    sha256: adea3374f6098607418006a6970b5e2bbb9dd84aecd94eaad7ffe6bb8a746912
+    source_frames: 1210
+  - media_id: 000f157f-30b30f5e
+    path: /datasets/campaign-full/000f157f-30b30f5e.mov
+    sha256: 8782671084d580d26ae2a88fcaf8d31126a0f8249ceaa79fccbb8b9f49cf8f8d
+    source_frames: 1216
+  - media_id: 01ccbe43-9852f803
+    path: /datasets/campaign-full/01ccbe43-9852f803.mov
+    sha256: 05866446222444676f84756e52a01abad1ea78a13df42950ba0b99e512702f44
+    source_frames: 1206
+  - media_id: 0229e497-f4eed706
+    path: /datasets/campaign-full/0229e497-f4eed706.mov
+    sha256: 4c8f74d5310bda2f411516d79df0567bd692231248087bf73083c11e00cee031
+    source_frames: 1210
+  - media_id: 01a4deab-9d5e5a17
+    path: /datasets/campaign-full/01a4deab-9d5e5a17.mov
+    sha256: e3a61fe70484c529566a3efdf42ce2eb91edd56e5ed277b09323a1810125099c
+    source_frames: 1215
+  - media_id: 0045e757-088840fc
+    path: /datasets/campaign-full/0045e757-088840fc.mov
+    sha256: fe50ad58b26c73bf2c74961c35d232d6264644b32fd41b5a42972c599813310b
+    source_frames: 1210
+  - media_id: 019cd27a-04f32671
+    path: /datasets/campaign-full/019cd27a-04f32671.mov
+    sha256: 684c7f23948e06527e47993b989d3055dca4f1ca3c03c2282e0ae6af3762844b
+    source_frames: 1207
+  - media_id: 0276479f-18918bff
+    path: /datasets/campaign-full/0276479f-18918bff.mov
+    sha256: 5c99877e24033de97c314370e229948a94c3479d4b5d89a7e7dc00e167670502
+    source_frames: 1205
+  - media_id: 0263b4e2-dcbc1fb8
+    path: /datasets/campaign-full/0263b4e2-dcbc1fb8.mov
+    sha256: a89a2636870a65d75ecb8ed31039e291c97705686b379d40d7e826636d4eb0a3
+    source_frames: 1202
+  - media_id: 02b3f1b2-eb3e84c6
+    path: /datasets/campaign-full/02b3f1b2-eb3e84c6.mov
+    sha256: cdcf374ef95c7cc4cc0f2e1d1d82c47429fa094cbf82bece6da4989ece95a4cf
+    source_frames: 1206
+  - media_id: 012c118a-b3092f3b
+    path: /datasets/campaign-full/012c118a-b3092f3b.mov
+    sha256: a06b87df375169e2f74ef7289e3e2c6314e26e68e5c4c98623333c2f400cc798
+    source_frames: 1207
+  - media_id: 00423717-eba4da41
+    path: /datasets/campaign-full/00423717-eba4da41.mov
+    sha256: f21c2928a72040c54437807169238107ad1131f110a3faaa3fbdaf887c64412c
+    source_frames: 1206
+  - media_id: 007ae77f-79995643
+    path: /datasets/campaign-full/007ae77f-79995643.mov
+    sha256: 28410b2a79bb0ee1dc84ab2e00b748f4987aeaec3a2baae31659b6bc3606c1ff
+    source_frames: 1208
+  - media_id: 008d2a0a-ac995caf
+    path: /datasets/campaign-full/008d2a0a-ac995caf.mov
+    sha256: 3be8ac660a87de55eadd7acc6b36ee8230d5a5daaafde21f208074718a098c03
+    source_frames: 1209
+  - media_id: 026e1e49-771df1d9
+    path: /datasets/campaign-full/026e1e49-771df1d9.mov
+    sha256: 3e828cbf13172c6611c492826be1c1f39932549a7551d15bf3c15a41f0d59273
+    source_frames: 1208
+  - media_id: 00d7268f-fd4487be
+    path: /datasets/campaign-full/00d7268f-fd4487be.mov
+    sha256: a36f5de6874da2f8c572703aa883f365065571a16e9f147ec5784945ca75814e
+    source_frames: 1216
+  - media_id: 024ac038-8a8b481c
+    path: /datasets/campaign-full/024ac038-8a8b481c.mov
+    sha256: 2028dafb06cebf685c0b1e17034a149c4d9ff72d5b1fb19e49a7c20559651275
+    source_frames: 1206
+  - media_id: 009b0eb2-bbef939f
+    path: /datasets/campaign-full/009b0eb2-bbef939f.mov
+    sha256: 5a5a5044f322bc175efc465ea8cb83edbf7c2fe85ba22d18c6831cb90e8e914c
+    source_frames: 1200
+  - media_id: 007aeb45-3e75ce0e
+    path: /datasets/campaign-full/007aeb45-3e75ce0e.mov
+    sha256: 2d89b4ba07a1225aa15c5d9369e6ab33cac5211f9b0c2b877f9d5534569caf9c
+    source_frames: 1213
+  - media_id: 004071a4-ef4bf541
+    path: /datasets/campaign-full/004071a4-ef4bf541.mov
+    sha256: ff01fe181a58bbe7a26b2d591d678fd230ca423fd196e4bb27d418160746f4f6
+    source_frames: 1212
+  - media_id: 0060b445-5acc00ed
+    path: /datasets/campaign-full/0060b445-5acc00ed.mov
+    sha256: 9a4d0d71f1779f922bac7d6291efadaec790699456d5fe1384aa04cb73c7b635
+    source_frames: 1210
+  - media_id: 006a4209-4f3bf6cf
+    path: /datasets/campaign-full/006a4209-4f3bf6cf.mov
+    sha256: 3d0919d09b7b12f885f99755ad4a44c48fcd5e31c02669b99b70e9a42bb14cf7
+    source_frames: 1209
+  - media_id: 0062298d-2d787502
+    path: /datasets/campaign-full/0062298d-2d787502.mov
+    sha256: ee0292f9e6ca46af1cbf6624cfac0e6e6dcefe99507207813c689b043638c2a9
+    source_frames: 1205
+  - media_id: 024b92c0-0a350fc3
+    path: /datasets/campaign-full/024b92c0-0a350fc3.mov
+    sha256: d1e25e0120dccf965eaa617dccd8da2327fb43ae1c85e476359f1681e6d3e67a
+    source_frames: 1213
+  - media_id: 00cf8e3d-4683d983
+    path: /datasets/campaign-full/00cf8e3d-4683d983.mov
+    sha256: 992903295590583c3283eabf54bd30114198e983d515e4cf8c8a0fabecd79752
+    source_frames: 1205
+  - media_id: 01a0fe55-298688cb
+    path: /datasets/campaign-full/01a0fe55-298688cb.mov
+    sha256: d3cab54b394e40bd080b6d31cdae35122fed9440081e64e17e289fdace33e1fa
+    source_frames: 1211
+  - media_id: 01aeb4e2-7d6000f2
+    path: /datasets/campaign-full/01aeb4e2-7d6000f2.mov
+    sha256: abd9deb11c834859140cdc37d2c8512e25a784e13a7903c4d8738b3c09b99e9f
+    source_frames: 1208
+  - media_id: 0088cf04-319858ad
+    path: /datasets/campaign-full/0088cf04-319858ad.mov
+    sha256: 9419866ffa5bb9fb08a274b3abe0fda368001f655adec7e4f83ed622b5382b60
+    source_frames: 1205
+  - media_id: 003baca5-70c87fc6
+    path: /datasets/campaign-full/003baca5-70c87fc6.mov
+    sha256: c64fa406abfd48ed16bf7d7d0c531e467239eddd17b476d09b21763bba00d26b
+    source_frames: 1203
+  - media_id: 011f8556-41affeb2
+    path: /datasets/campaign-full/011f8556-41affeb2.mov
+    sha256: a47497128f39b9299c66d4f181cd1b956f987dd4a93e3fe11da63c1a860f7cb3
+    source_frames: 1205
+  - media_id: 0141ab5f-fc9afdd2
+    path: /datasets/campaign-full/0141ab5f-fc9afdd2.mov
+    sha256: 3a3298dbf2fbcd0de361db2be9357b76c89a345cd4bc2d3285e20386146faaf1
+    source_frames: 1213
+  - media_id: 01dc8414-3e5938b1
+    path: /datasets/campaign-full/01dc8414-3e5938b1.mov
+    sha256: ca705b96cce4ee3168e5537218b766d3f224cc9526791e4ffd209459010953d8
+    source_frames: 1214
+  - media_id: 010526ea-7a0c620d
+    path: /datasets/campaign-full/010526ea-7a0c620d.mov
+    sha256: 61796daab24724af99422fa81a77a211b3e93ee607df6a8baff16c658408050f
+    source_frames: 1208
+  - media_id: 01c4035b-bcaeb067
+    path: /datasets/campaign-full/01c4035b-bcaeb067.mov
+    sha256: ae1ac95196cf26103a929f9cbae1145e07af796f98a7d87af5bae5ac2734e6b1
+    source_frames: 1209
+  - media_id: 00721168-56efa5c2
+    path: /datasets/campaign-full/00721168-56efa5c2.mov
+    sha256: 526347204f3d2ee42a56bbf87c7c832ab7ca01ca1a42cfe0c883c1bd298ca39d
+    source_frames: 1205
+  - media_id: 014324ec-d139c447
+    path: /datasets/campaign-full/014324ec-d139c447.mov
+    sha256: debc56f532740116e1578bb11b38fc27aa40f60cae270cefee2fcd05c14d1eb3
+    source_frames: 1205
+  - media_id: 0048f391-e9bfaf62
+    path: /datasets/campaign-full/0048f391-e9bfaf62.mov
+    sha256: 4ef08c7b8714c0cd2478d37841c51d529eafca75b6284a67d6dd9044ea8235dc
+    source_frames: 1213
+  - media_id: 02669bf6-e34063e6
+    path: /datasets/campaign-full/02669bf6-e34063e6.mov
+    sha256: ea774f6619936820785728cde41d3edb915521765581840639a625ea4bd04b53
+    source_frames: 1211
+  - media_id: 02191150-4615d36f
+    path: /datasets/campaign-full/02191150-4615d36f.mov
+    sha256: aa762fce1ced2af2a95dab74a8f3a61cda1163fdb0bb27796ef4976a83223189
+    source_frames: 1212
+  - media_id: 029aad77-628b9c45
+    path: /datasets/campaign-full/029aad77-628b9c45.mov
+    sha256: 251f24524f5eebe510363192b61b4fc42cbda5d954760366e4b785e0ca6f382b
+    source_frames: 1210
+  - media_id: 00202076-9eaa8e42
+    path: /datasets/campaign-full/00202076-9eaa8e42.mov
+    sha256: 84fd08d9cdedea2e8c3a5d42f7c8418a7b9761f392cc7f31b5cd651f14d7bb2f
+    source_frames: 1208
+  - media_id: 01ff2210-c4cd7f4f
+    path: /datasets/campaign-full/01ff2210-c4cd7f4f.mov
+    sha256: 5faf4992b9023cbba4fa6324a88a4051c136f2cfd74180d87b702cbc34d4cf7f
+    source_frames: 1209
+  - media_id: 0033b19f-65613f7e
+    path: /datasets/campaign-full/0033b19f-65613f7e.mov
+    sha256: ec88c7187ce748a3558d3cd6f2caf722d5ac0727c7d7adb9344a856c94f62256
+    source_frames: 1208
+  - media_id: 00b93c6e-6298aa25
+    path: /datasets/campaign-full/00b93c6e-6298aa25.mov
+    sha256: 629e6eb9c70bb69e6291028543af5b87b19949715a7810c1ce538f41cdc71e7a
+    source_frames: 1203
+  - media_id: 028258e3-9d6e3ffa
+    path: /datasets/campaign-full/028258e3-9d6e3ffa.mov
+    sha256: 214e8114ebf6089bce9f95644890984f5fe3c0cfd120bc73758b96b44481c666
+    source_frames: 1212
+  - media_id: 00313a01-b53a2998
+    path: /datasets/campaign-full/00313a01-b53a2998.mov
+    sha256: 8d741c1c832cae4c3503df847ea9afb715b1acc9f6175aaa23953f0735f4bd3e
+    source_frames: 1205
+  - media_id: 017e2d3b-765af5a6
+    path: /datasets/campaign-full/017e2d3b-765af5a6.mov
+    sha256: 14623ab515afbefaf227bea8a4a73623806c39d2e51123676d7e767885aff613
+    source_frames: 1200
+  - media_id: 021c0ade-877a81e9
+    path: /datasets/campaign-full/021c0ade-877a81e9.mov
+    sha256: b6797983ae6432dd5683befb3d5690371a9701f3b30b13acac4d7b337f5c5d6c
+    source_frames: 1204
+  - media_id: 00488b40-0a8cf1a0
+    path: /datasets/campaign-full/00488b40-0a8cf1a0.mov
+    sha256: 4dc855dee6e86545f0a49085ba4f4c9645dcbc0f327ba8333e5e1f1531ea7000
+    source_frames: 1216
+  - media_id: 023b022b-be4d30c6
+    path: /datasets/campaign-full/023b022b-be4d30c6.mov
+    sha256: 39fe940e4665a742e244d838e2093ab7d2c07a6e04b2273005f86c741a6ba40b
+    source_frames: 1212
+  - media_id: 00268999-9f6d5823
+    path: /datasets/campaign-full/00268999-9f6d5823.mov
+    sha256: ca52274b28c90c2a8bbd5b5deb5cbd402d9f3ee101814c5363467d15df001f0c
+    source_frames: 1207
+  - media_id: 0065fe83-c80cf6c3
+    path: /datasets/campaign-full/0065fe83-c80cf6c3.mov
+    sha256: 30208ff5a3602b8c085ff59da15415920bfc2ac47df1de886afbe86e9b426205
+    source_frames: 1203
+  - media_id: 00a820ef-2b98dcf5
+    path: /datasets/campaign-full/00a820ef-2b98dcf5.mov
+    sha256: 5f083bf031787d2b0f9209dd8af8c22ebab98f8e4c1ef00471c7c07b52b8aca1
+    source_frames: 1209
+  - media_id: 001c5339-9a6cdd3e
+    path: /datasets/campaign-full/001c5339-9a6cdd3e.mov
+    sha256: 29224dd437f35d6031753ed264186e925b2e5f49b3a6c0b2a0b58356e3cfb1c5
+    source_frames: 1205
+  - media_id: 015ccf71-4b65f4bf
+    path: /datasets/campaign-full/015ccf71-4b65f4bf.mov
+    sha256: 2c50b3f9024be06484abebdfaa471d6d8939442416a8a3d3152faf6ae23aad94
+    source_frames: 1206
+  - media_id: 024817df-f92d7680
+    path: /datasets/campaign-full/024817df-f92d7680.mov
+    sha256: 360e6174d3c9c5ed6b69565fe1f1d71b25b35939be75fd5902df2930b212e5c7
+    source_frames: 1209
+  - media_id: 019b6143-8c8d343e
+    path: /datasets/campaign-full/019b6143-8c8d343e.mov
+    sha256: 108917c5343a619f74a3e622d30a6e134d07e7d1111e6e6e192f74f5b1615d84
+    source_frames: 1206
+  - media_id: 015f23ad-5049df48
+    path: /datasets/campaign-full/015f23ad-5049df48.mov
+    sha256: 44ddba0ee1b1f42b08139fcb091ea32f6692740e02cf779774383153d4b919ce
+    source_frames: 1210
+  - media_id: 01c5fd90-949d2d90
+    path: /datasets/campaign-full/01c5fd90-949d2d90.mov
+    sha256: af03d40c7e7c255773c82bc615c135eeae0ccf875740f3400bec88e4a56721d6
+    source_frames: 1211
+  - media_id: 028daae4-27c30b20
+    path: /datasets/campaign-full/028daae4-27c30b20.mov
+    sha256: ad3f1f6dde432fe90912629f22c283f59e9680d9b829d34eab2c407173627cb5
+    source_frames: 1210
+  - media_id: 021009a2-432c266f
+    path: /datasets/campaign-full/021009a2-432c266f.mov
+    sha256: e4715105dee07644253df24596d2a44121003db5b8a26409b179bbe1e65c33dc
+    source_frames: 1202
+  - media_id: 0062298d-e6abad2f
+    path: /datasets/campaign-full/0062298d-e6abad2f.mov
+    sha256: 6d14dfcbbf90a27c12ad1b62fb4a3b4a772c9f561e55f729ff6725a80102c3ee
+    source_frames: 1211
+  - media_id: 00a820ef-d655700e
+    path: /datasets/campaign-full/00a820ef-d655700e.mov
+    sha256: f62889580e48367250776c24ce4745175892c5751f55aa5a818ddda8e022b718
+    source_frames: 1210
+  - media_id: 002d290d-fa2a8964
+    path: /datasets/campaign-full/002d290d-fa2a8964.mov
+    sha256: 6fdaee7e04492cba47d8142c36ef080b0b51f5e68f59c549e74ed71fcb765ed0
+    source_frames: 1206
+  - media_id: 022bf1ed-b3675f44
+    path: /datasets/campaign-full/022bf1ed-b3675f44.mov
+    sha256: 950408edd4631f065da0b7ad4affe4612669de6520fd51437362dc6320cb2eb1
+    source_frames: 1209
+  - media_id: 02522f64-cf006cd5
+    path: /datasets/campaign-full/02522f64-cf006cd5.mov
+    sha256: 895f4bc76f6247a124929d552341e17383e70b42382a3323e11ff0cb7d552b74
+    source_frames: 1202
+  - media_id: 002685b6-856c17f7
+    path: /datasets/campaign-full/002685b6-856c17f7.mov
+    sha256: 84129a69e03b020a3cd65cdc0de8ac9aedfb10cddbde193ad1294b11bd77f929
+    source_frames: 1212
+  - media_id: 016a73c3-ee66beda
+    path: /datasets/campaign-full/016a73c3-ee66beda.mov
+    sha256: 9e5d85987806548548384cbe35e32183963f82cd64f29457870761b59b65e11a
+    source_frames: 1206
+  - media_id: 0096bcca-095d2c02
+    path: /datasets/campaign-full/0096bcca-095d2c02.mov
+    sha256: 9b4040835a9bedaf582c6245a2e4c312f07ebd862c9fa7f33129caf784eafb9b
+    source_frames: 1208
+  - media_id: 013742f1-3a043a4e
+    path: /datasets/campaign-full/013742f1-3a043a4e.mov
+    sha256: c1d96f738e5b8800f9270184ab6f20717552c2d0d084ab484a2a7dbae5a8fffa
+    source_frames: 1208
+  - media_id: 028b5d16-45f7e11a
+    path: /datasets/campaign-full/028b5d16-45f7e11a.mov
+    sha256: 71a5c7b1950a86d1166ad3f8c6c37fc78300e0b85f8cd29325bb18d513b2260c
+    source_frames: 1208
+  - media_id: 01dc1bbe-8919b3d8
+    path: /datasets/campaign-full/01dc1bbe-8919b3d8.mov
+    sha256: bb4a29a8ffca773af3320fd49db9efd5922eae2db2de9dfa452cd5159d19a1f7
+    source_frames: 1203
+  - media_id: 0128cdde-289cd9e9
+    path: /datasets/campaign-full/0128cdde-289cd9e9.mov
+    sha256: 20bafa07eecd3d7d73333f1fadae2970444cb5b9c8f1a118550eecf4d43814b5
+    source_frames: 1205
+  - media_id: 00f0dd0f-5e9c9557
+    path: /datasets/campaign-full/00f0dd0f-5e9c9557.mov
+    sha256: 46c988cb8608476d336254e1feefe449257115eb0768e047307bd9a4456a630d
+    source_frames: 1210
+  - media_id: 015ccf71-56e8d5b8
+    path: /datasets/campaign-full/015ccf71-56e8d5b8.mov
+    sha256: 60bb698179b59ec58128f535037fb22d0141699903e8ad07b9810b4adf1b5b58
+    source_frames: 1201
+  - media_id: 026d68d3-bb2704f1
+    path: /datasets/campaign-full/026d68d3-bb2704f1.mov
+    sha256: 8f48f6a7015353f318d15a604e39df4d7345f682b51331ffca1772b937479620
+    source_frames: 1207
+  - media_id: 016c5aac-f5e49c84
+    path: /datasets/campaign-full/016c5aac-f5e49c84.mov
+    sha256: 85eedd1cbea031ad926adbbb51f33292f9fe3825299c080e0663b673249875d6
+    source_frames: 1208
+  - media_id: 0256f56a-35c8e2fe
+    path: /datasets/campaign-full/0256f56a-35c8e2fe.mov
+    sha256: ec4dad0f4dd950e39aa6cdf687f61732addb8dbc09db8a7b4c7ec7a01a21234b
+    source_frames: 1212
+  - media_id: 00f89335-1825f637
+    path: /datasets/campaign-full/00f89335-1825f637.mov
+    sha256: a80991852200dbd83b24559050f4220c5c2d33d8bf5fd1eec83e33706c8c8807
+    source_frames: 1208
+  - media_id: 0051e391-d32a618e
+    path: /datasets/campaign-full/0051e391-d32a618e.mov
+    sha256: b9c05c98535290a322041f0c62d8315c9eaaf847f29c3fe1f31255a5d492ecee
+    source_frames: 1248
+  - media_id: 0096bcca-369281bd
+    path: /datasets/campaign-full/0096bcca-369281bd.mov
+    sha256: afb895ff3f72ee734b75bb1f02c3b1b58fe35dc6679f98e49f11b2a8e36253e9
+    source_frames: 1204
+  - media_id: 00a1176f-0652080e
+    path: /datasets/campaign-full/00a1176f-0652080e.mov
+    sha256: d0ba4f84d34a9ed2c88d8d2bf5aa8d8eb9973b91c39a06062fe7330e614252d2
+    source_frames: 1210
+  - media_id: 01041028-15488454
+    path: /datasets/campaign-full/01041028-15488454.mov
+    sha256: 8cacdb620ce5d8d1d4b0838b2ae894b053f03e37a079965123753ad14c5b2801
+    source_frames: 1207
+  - media_id: 01551335-542af6dd
+    path: /datasets/campaign-full/01551335-542af6dd.mov
+    sha256: d82a68fa09b9599af12829dee846dc88301db10efa2e4481cd354e3e2e1848a2
+    source_frames: 1211
+  - media_id: 01fa77d0-e86c6400
+    path: /datasets/campaign-full/01fa77d0-e86c6400.mov
+    sha256: b5b33af2833c791ea6260725f5a78a91da2c70aae0118e6187054e8fa97bdc08
+    source_frames: 1208
+  - media_id: 00a0f008-3c67908e
+    path: /datasets/campaign-full/00a0f008-3c67908e.mov
+    sha256: 024651a98f9f25bf9297b44d371fc0333307e52ba981afc90cf2b524d2474a5d
+    source_frames: 1210
+  - media_id: 027e72be-8b4f222c
+    path: /datasets/campaign-full/027e72be-8b4f222c.mov
+    sha256: 5e46f38fec0f7dc21d5544a3843f6cce52acc7af85f7844e73de29948afb6ace
+    source_frames: 1204
+  - media_id: 02a0f142-1b621396
+    path: /datasets/campaign-full/02a0f142-1b621396.mov
+    sha256: 8f67abb191446e066f015bea8a1a0ed0d58c2d6c0208b510f63cbf9f7f45ca51
+    source_frames: 1204
+  - media_id: 029abf56-094a6f08
+    path: /datasets/campaign-full/029abf56-094a6f08.mov
+    sha256: c844511f1aa0d1efd187f9a1611453584ad69574b5418c60dd5624bee647ef95
+    source_frames: 1211
+  - media_id: 01ee7c33-667e3aa0
+    path: /datasets/campaign-full/01ee7c33-667e3aa0.mov
+    sha256: 0ec051375731059a019a93144765702503ca34a41284727af0441ce7c521b5b2
+    source_frames: 1204
+  - media_id: 02a54ddc-ed40d4d2
+    path: /datasets/campaign-full/02a54ddc-ed40d4d2.mov
+    sha256: 77a55de707bf6e3a4a1d98d3254bbc4651cca944f234bc53ec2ecd602bd0b79a
+    source_frames: 1212
+  - media_id: 01ab0f6d-b74b888d
+    path: /datasets/campaign-full/01ab0f6d-b74b888d.mov
+    sha256: b529768da3afa2d77052847a78ad57c8e0986767a83fc15f70437571b9a926f9
+    source_frames: 1208
+  - media_id: 01dfa9c5-8e06d106
+    path: /datasets/campaign-full/01dfa9c5-8e06d106.mov
+    sha256: b4d162d64d7546e3bb637008f72839c3cc30b7227120dfbcd660248efdab6f9b
+    source_frames: 1208
+  - media_id: 026ebbcd-610bf3b0
+    path: /datasets/campaign-full/026ebbcd-610bf3b0.mov
+    sha256: 67798d34a4825867345a4e60ecbbff6c47df556994dae6ca4e7f6d0cbb693d85
+    source_frames: 1203
+  - media_id: 01f087ee-aa19ac33
+    path: /datasets/campaign-full/01f087ee-aa19ac33.mov
+    sha256: d210f6f442e7be38bd0bc2a999da7d236155573e8df4fc9560598f67bc154511
+    source_frames: 1206
+  - media_id: 00618cec-ef92ac05
+    path: /datasets/campaign-full/00618cec-ef92ac05.mov
+    sha256: 0e79ae0d6781ca76365fc4a912890ca397fc686430856f7cfdcc274408c1c7ad
+    source_frames: 1205
+  - media_id: 0081e27b-17bf4a9e
+    path: /datasets/campaign-full/0081e27b-17bf4a9e.mov
+    sha256: 1f6dfb7bbb2a02bcabc654e052adc864763b74ff5e20c46c3b67ead3ccc9bbbb
+    source_frames: 1215
+  - media_id: 0135988f-6e5c56c0
+    path: /datasets/campaign-full/0135988f-6e5c56c0.mov
+    sha256: 138fca9d51e67bb4a7e04a43ee2f29de6f1224597bdb72a62c727c1776a443d5
+    source_frames: 1209
+  - media_id: 0210494e-d9c8ceee
+    path: /datasets/campaign-full/0210494e-d9c8ceee.mov
+    sha256: 35974f1df923d756fccefcb8916eca3b911efe18b74425c5cc34f2dcc06c46a6
+    source_frames: 1208
+  - media_id: 0059f17f-f0882eef
+    path: /datasets/campaign-full/0059f17f-f0882eef.mov
+    sha256: ea8296b0249d9e4bc251bc07ed0dda8b3c96cf46c2bca564b9cd3d89fdf41080
+    source_frames: 1206
+  - media_id: 028a3713-d915c80e
+    path: /datasets/campaign-full/028a3713-d915c80e.mov
+    sha256: 5dc48cb1ae09257cfe4be4666c8d115d8ce777e81c150cc7da3fd294901da923
+    source_frames: 1207
+  - media_id: 010526ea-98dc9803
+    path: /datasets/campaign-full/010526ea-98dc9803.mov
+    sha256: a18168d9e7a684095c8c9a0ea3937612a3ebb7701246794d2d3e412ac3376600
+    source_frames: 1211
+  - media_id: 02740cb3-7fd9b733
+    path: /datasets/campaign-full/02740cb3-7fd9b733.mov
+    sha256: 059ac0e3505f775e4fe680682b2d53186a2c6969689bdf93912f7fc8f0b59b00
+    source_frames: 1208
+  - media_id: 0134102e-d43de666
+    path: /datasets/campaign-full/0134102e-d43de666.mov
+    sha256: 26c23c1d5c96e2d5d92e9df0e37add4c50e0688da2af694c54a59ca967f96e81
+    source_frames: 1209
+  - media_id: 02739c8c-301f2697
+    path: /datasets/campaign-full/02739c8c-301f2697.mov
+    sha256: 5cf52a7406f208e9441e14c07eeb2249556519ea4f0db12bf18b1b258833855a
+    source_frames: 1203
+  - media_id: 021329f5-28a4b3ef
+    path: /datasets/campaign-full/021329f5-28a4b3ef.mov
+    sha256: b7af007d99bed203966ddffaa16f4594b22d1b85c9056630572b0a0536c0816f
+    source_frames: 1203
+  - media_id: 00e42886-bd5ed543
+    path: /datasets/campaign-full/00e42886-bd5ed543.mov
+    sha256: d0e0a61e2d04fd5a549032d1305a3e465435c4bb095e409dfb12e50ea2e3eccb
+    source_frames: 1207
+  - media_id: 0124dfa6-30a430dc
+    path: /datasets/campaign-full/0124dfa6-30a430dc.mov
+    sha256: bcc7b85358a3cd39d032b3cf002dd19bd0cc806bb8e2c533b3aefec9fb3c68a9
+    source_frames: 1202
+  - media_id: 01a4075d-544ddc3c
+    path: /datasets/campaign-full/01a4075d-544ddc3c.mov
+    sha256: e0400b0b43be9edc0684ca39a28f79fdb46cc54ae6da2db2467374b8d2dca63f
+    source_frames: 1205
+  - media_id: 010a3063-d255402b
+    path: /datasets/campaign-full/010a3063-d255402b.mov
+    sha256: 85b7a94138a061220d8572a23be32fafcaa3b0904ba03045e90ee6aa24bafb8b
+    source_frames: 1205
+  - media_id: 006fdb67-526bb14e
+    path: /datasets/campaign-full/006fdb67-526bb14e.mov
+    sha256: 445cf039b56cf31dcd3adbe61570fc5388603d3d5bd1a135f84e8d469a893202
+    source_frames: 1206
+  - media_id: 027a8c42-c52d5d6b
+    path: /datasets/campaign-full/027a8c42-c52d5d6b.mov
+    sha256: bdd6da685371a3f6b1d93dd073ff67b3c3f4e014ca2a34f2fed5d9c3d10eaee2
+    source_frames: 1210
+  - media_id: 001c5339-08faca55
+    path: /datasets/campaign-full/001c5339-08faca55.mov
+    sha256: f2def80c0d13a914551c55552f50a00a09497d7ea76714d55871f949a92a89c6
+    source_frames: 1210
+  - media_id: 00cf8e3d-3d27efb0
+    path: /datasets/campaign-full/00cf8e3d-3d27efb0.mov
+    sha256: ac96e94cde48eb9fe7afc9b947dcca9d495e2c52ec97e9f76759c4106267541d
+    source_frames: 1211
+  - media_id: 01f54fd9-6fd0dab3
+    path: /datasets/campaign-full/01f54fd9-6fd0dab3.mov
+    sha256: a862f46a096eaef274a35d2c60c446f8df672d4fc37df9871efed0cc70eddeda
+    source_frames: 1212
+  - media_id: 0030f434-3eb4a3a9
+    path: /datasets/campaign-full/0030f434-3eb4a3a9.mov
+    sha256: 3fa57581049420dba705e850423b4691d56480a1780723a61dc30c06ec5067ec
+    source_frames: 1214
+  - media_id: 00e100a8-a5e1ece9
+    path: /datasets/campaign-full/00e100a8-a5e1ece9.mov
+    sha256: 603a8c78fa44d1e95205a741d6d9cd35a13af4b0e5ebd0cb87c495500b157156
+    source_frames: 1206
+  - media_id: 011aeca1-fe5af665
+    path: /datasets/campaign-full/011aeca1-fe5af665.mov
+    sha256: 3831fcd2981eec58c08c3ef1a455fceb9b94b2759a74f6eda328058855d41858
+    source_frames: 1208
+  - media_id: 009c662e-91aa5a86
+    path: /datasets/campaign-full/009c662e-91aa5a86.mov
+    sha256: 994c213d308b9ac6403d03b9f160547e88f832e2da618d7fe42df562b289a698
+    source_frames: 1213
+  - media_id: 01534bbe-6b88ae77
+    path: /datasets/campaign-full/01534bbe-6b88ae77.mov
+    sha256: b00bc0bfd51154fb5f2ad42d77fd9eb21039f701f3f66b07a645b9d28ddc0209
+    source_frames: 1212
+  - media_id: 00cea101-293a30b5
+    path: /datasets/campaign-full/00cea101-293a30b5.mov
+    sha256: c271dda4f9ee54532f37c9d83f6fd35a886ddb7ed63e6aabfa758d9d459ffba1
+    source_frames: 1208
+  - media_id: 01983d1d-10abe0ba
+    path: /datasets/campaign-full/01983d1d-10abe0ba.mov
+    sha256: 0923444252e7c7cdd4574e3eccc6f7c72d17571ff073fb001b3c2d2c42a65539
+    source_frames: 1206
+  - media_id: 011b09ca-9529e701
+    path: /datasets/campaign-full/011b09ca-9529e701.mov
+    sha256: 8ac698fc95cc7ffc440a42d98ff637d10a0ae1f99a5dc206abd0eedff2ff6084
+    source_frames: 1206
+  - media_id: 0168e22b-175c805f
+    path: /datasets/campaign-full/0168e22b-175c805f.mov
+    sha256: 7b9874f2a1d36c90b3f9f7f86ef665641840a1cdd65f2fa2a143f79d72099282
+    source_frames: 1205
+  - media_id: 00ffeef4-b105ce4d
+    path: /datasets/campaign-full/00ffeef4-b105ce4d.mov
+    sha256: d40214029384f0c41ff69d33a3dffe8a477d8582840bec8c0de207ba3cf539ed
+    source_frames: 1207
+  - media_id: 01f7bbd1-2f36d7a2
+    path: /datasets/campaign-full/01f7bbd1-2f36d7a2.mov
+    sha256: 8115baecda415ebf440ba62f7a80614bc582388a5aec3e87623afd28d86c852c
+    source_frames: 1207
+  - media_id: 02927def-14c4c3cb
+    path: /datasets/campaign-full/02927def-14c4c3cb.mov
+    sha256: 377167e594e5d1b9518eddf080a41ad5944b8033050762cdd437a234ea712c23
+    source_frames: 1219
+  - media_id: 006a7635-ec8fe02c
+    path: /datasets/campaign-full/006a7635-ec8fe02c.mov
+    sha256: 0375e387b068da83e13ad924742777931d41bc1450a9a7d6f6ece18352b8aff5
+    source_frames: 1208
+  - media_id: 015b88d3-888cc0b1
+    path: /datasets/campaign-full/015b88d3-888cc0b1.mov
+    sha256: d50278cd0e10a0ca485b2203f95dcf18ff69be4e9eed01656288c5732b6f07ff
+    source_frames: 1212
+  - media_id: 01d87368-a0c0bc84
+    path: /datasets/campaign-full/01d87368-a0c0bc84.mov
+    sha256: 105f7f408107ff5e5d65376e6854282bec3a4747137053651877fea735480ebd
+    source_frames: 1207
+  - media_id: 02a70c1f-6f18e57f
+    path: /datasets/campaign-full/02a70c1f-6f18e57f.mov
+    sha256: 04b452ad086be7c10ebee4ec4c5809ab0c4993b1cb88025f5e348f57b813c02b
+    source_frames: 1215
+  - media_id: 0081da60-5fa22cc6
+    path: /datasets/campaign-full/0081da60-5fa22cc6.mov
+    sha256: 624d89c865db1fb5e1f2d116815b7918ca9e2ff6ee95771ceda192719d1cd88e
+    source_frames: 1203
+  - media_id: 00067cfb-5adfaaa7
+    path: /datasets/campaign-full/00067cfb-5adfaaa7.mov
+    sha256: 0e4b58a307eabd235ea584457a71e04d528a9d62a6bed414abd5214e8db090ba
+    source_frames: 1214
+  - media_id: 012c8623-1782dc8b
+    path: /datasets/campaign-full/012c8623-1782dc8b.mov
+    sha256: 52d24b1c3c0e373ea3aebc7fc1def85ae851a45aa0cdb6d5c511a3ae562b625c
+    source_frames: 1211
+  - media_id: 004071a4-4e8a363a
+    path: /datasets/campaign-full/004071a4-4e8a363a.mov
+    sha256: a2f1b44d8b6c82836c082f2b7dec1593f575f950356ae24063ac607428bf3c99
+    source_frames: 1209
+  - media_id: 00d79c0a-23bea078
+    path: /datasets/campaign-full/00d79c0a-23bea078.mov
+    sha256: 8d3b3e428e6339d8460c3f546ac1d358cd08b163dc171b90e3cf5a1eca946326
+    source_frames: 1204
+  - media_id: 019c8305-3a3be0d6
+    path: /datasets/campaign-full/019c8305-3a3be0d6.mov
+    sha256: 411dee3f4b480337e0bec7a1f45b4be3b7f0afd838c1a3f67dfc3a1991245e7c
+    source_frames: 1206
+  - media_id: 00ad8a92-c4851839
+    path: /datasets/campaign-full/00ad8a92-c4851839.mov
+    sha256: 16cfcbbb072650b55e9d830b51003bd226db6aee42255d807b6713182274324e
+    source_frames: 1212
+  - media_id: 019588c0-aa3dbd00
+    path: /datasets/campaign-full/019588c0-aa3dbd00.mov
+    sha256: 73c1edaf09841e10d3f9d05f0a2e465b3775fa2f4bbef13a463ff56f799b0b03
+    source_frames: 1212
+  - media_id: 010b452c-2636b85e
+    path: /datasets/campaign-full/010b452c-2636b85e.mov
+    sha256: 7332684d10427b5f2964dacc9e2b80eae2806bfa0ba82f0949eeaebbff0ae723
+    source_frames: 1205
+  - media_id: 0081e3ea-4551210e
+    path: /datasets/campaign-full/0081e3ea-4551210e.mov
+    sha256: 262c36bf50dd1cdb86408aa89684faf38bc36cc02eb52392b40e8f65704e43cc
+    source_frames: 1208
+  - media_id: 020fb8c8-9a194dc3
+    path: /datasets/campaign-full/020fb8c8-9a194dc3.mov
+    sha256: 57d830bac8ad0d16a03201591333ab4994133082a3c685c64c589f13625cc550
+    source_frames: 1215
+  - media_id: 0245bba2-d34755ef
+    path: /datasets/campaign-full/0245bba2-d34755ef.mov
+    sha256: 0f9bfd0523774b752eee95305e751f60ebd7c1691f710493643ff514c1de9b44
+    source_frames: 1204
+  - media_id: 01cce42a-cd2acad5
+    path: /datasets/campaign-full/01cce42a-cd2acad5.mov
+    sha256: 1cb6fae71801a97697afa47bb65acf81059e101d2d93364841d6e95a60ccaf2e
+    source_frames: 1214
+  - media_id: 013162b0-ddbabae8
+    path: /datasets/campaign-full/013162b0-ddbabae8.mov
+    sha256: af3786f36ffbc259cda56369532decf1b247fa6eb406c720584ae8826ed88c6d
+    source_frames: 1207
+  - media_id: 0135c724-efe26d29
+    path: /datasets/campaign-full/0135c724-efe26d29.mov
+    sha256: 85552fb253ecf04a28ddd534cd6604343dc279feea18a942c8b959ee9d7b5077
+    source_frames: 1211
+  - media_id: 0171a405-03235e12
+    path: /datasets/campaign-full/0171a405-03235e12.mov
+    sha256: c49d2156971fc29cb747c57a2dc8bfad01de6a24b5dea4fb8f80f849e4cc9acd
+    source_frames: 1207
+  - media_id: 01c5cd64-192464e1
+    path: /datasets/campaign-full/01c5cd64-192464e1.mov
+    sha256: da869145fb098149379d0966162034841f3c32a30901b15786911468ec9a202e
+    source_frames: 1278
+  linux2:
+  - media_id: 009215e2-ea063b28
+    path: /datasets/campaign-full/009215e2-ea063b28.mov
+    sha256: fa66608afe9084ab4b9c63f5dbf024d505dbe59fe901104389137c85d4e14bd6
+    source_frames: 1204
+  - media_id: 00322f82-286ab9b3
+    path: /datasets/campaign-full/00322f82-286ab9b3.mov
+    sha256: d7a6b6eec8e543805368dc6645d0b3e5be9173c7a63fa67c15710672f06b72d0
+    source_frames: 1203
+  - media_id: 006c0799-10697723
+    path: /datasets/campaign-full/006c0799-10697723.mov
+    sha256: 85d94d06d4e9f9be43f32382bb9fba8c5f1c572363eca56eb795aece67b964a5
+    source_frames: 1207
+  - media_id: 02621ea2-399eaeb2
+    path: /datasets/campaign-full/02621ea2-399eaeb2.mov
+    sha256: 4a5f7406ab9c672f123cb9204b81a306d65476df46da07b0df9f6b2847b49fa2
+    source_frames: 1203
+  - media_id: 02b7b9ee-4cd88e31
+    path: /datasets/campaign-full/02b7b9ee-4cd88e31.mov
+    sha256: 20a60511e941c79b096388ede91066c74d2fb3566b640e1b5a62e77ec3689fb9
+    source_frames: 1208
+  - media_id: 01dd2e02-88356eaa
+    path: /datasets/campaign-full/01dd2e02-88356eaa.mov
+    sha256: a5a726440623f2f28c0cb4d21735f6e7e3b252574b5f3f3ca3ad1208f2df6726
+    source_frames: 1210
+  - media_id: 0045e757-66a334b5
+    path: /datasets/campaign-full/0045e757-66a334b5.mov
+    sha256: ec2517303c4a0592742747623fc01fde205d360334af9ce4633fe21d30d67c98
+    source_frames: 1202
+  - media_id: 00f42f6b-b1ca1f6c
+    path: /datasets/campaign-full/00f42f6b-b1ca1f6c.mov
+    sha256: 4562e7cee0c125c7503c0d766991c25156e7fac8f8a7802c39a38043ff86d1e3
+    source_frames: 1202
+  - media_id: 0081e3ea-3f7b0282
+    path: /datasets/campaign-full/0081e3ea-3f7b0282.mov
+    sha256: 49db5cbdbdb03270f363bf0cd5bbb126095333cb443ee0acd1527f435ec0285d
+    source_frames: 1210
+  - media_id: 0217af10-63bbd387
+    path: /datasets/campaign-full/0217af10-63bbd387.mov
+    sha256: d0bd4bfece3cc0dd5f4c658b83ed278a58efb0f554d02c5c2216c3972c5ddc62
+    source_frames: 1205
+  - media_id: 00714cd3-48d6b290
+    path: /datasets/campaign-full/00714cd3-48d6b290.mov
+    sha256: 7b9b7430fb1c5832e128eefc9124dcee8182fc069f2e7ad7121069aa3d57620b
+    source_frames: 1212
+  - media_id: 0035afff-bd191d6a
+    path: /datasets/campaign-full/0035afff-bd191d6a.mov
+    sha256: 49ce47ba9d44d033e94e7025594e92379ba5aa1fb75d761cd3b1e9c5cecf6e69
+    source_frames: 1205
+  - media_id: 0234afb5-874e7f20
+    path: /datasets/campaign-full/0234afb5-874e7f20.mov
+    sha256: 5494a94fdada763e1df3d2d562f0ee6b59b7392cfe098cef72cfdf3580851b38
+    source_frames: 1204
+  - media_id: 024dd592-94359ff1
+    path: /datasets/campaign-full/024dd592-94359ff1.mov
+    sha256: f0a5ce9811bd607fb9975e2b3ca2585d96ee5dfd04d391677f0a82b2e460f676
+    source_frames: 1210
+  - media_id: 00eb41b2-6bbff2ca
+    path: /datasets/campaign-full/00eb41b2-6bbff2ca.mov
+    sha256: 5fafb960180325e5327c11043608fe352d2a1fe08cbecca21ff05e6e66a2671d
+    source_frames: 1207
+  - media_id: 0168e22b-dad440f5
+    path: /datasets/campaign-full/0168e22b-dad440f5.mov
+    sha256: c9a0127680fd969798c55c88e5f02e51adf69b53447c6893dcfb48a293f147f6
+    source_frames: 1207
+  - media_id: 01a54273-6df5e1d3
+    path: /datasets/campaign-full/01a54273-6df5e1d3.mov
+    sha256: fb337a16c0cc13a2c1d13151bf9c68b8587e9e2c87d6a6f87cd18f43498c62f6
+    source_frames: 1209
+  - media_id: 007c11bf-f6da335c
+    path: /datasets/campaign-full/007c11bf-f6da335c.mov
+    sha256: d77a803641479f1f82cc96f7237e43bdb2dfc9d7ab1082b454d3a85aaf785e37
+    source_frames: 1207
+  - media_id: 0094ffe5-596e38bd
+    path: /datasets/campaign-full/0094ffe5-596e38bd.mov
+    sha256: 9d99405c19bb41f1e980b0d418b61880702b63fe52852608a8920650635c0711
+    source_frames: 1212
+  - media_id: 006fdb67-a1455b77
+    path: /datasets/campaign-full/006fdb67-a1455b77.mov
+    sha256: 7082cd5af5e74679de72634fe3999c02e1348c8170149f1605c2112d49c33980
+    source_frames: 1202
+  - media_id: 01ce75e2-fc93bd7e
+    path: /datasets/campaign-full/01ce75e2-fc93bd7e.mov
+    sha256: 7a407244d4650f0710e3be66fa67fff7608bf7e3bb82d058ab97ced36a1e1ba1
+    source_frames: 1200
+  - media_id: 005ee183-0100ac18
+    path: /datasets/campaign-full/005ee183-0100ac18.mov
+    sha256: 9c74fbce53411d8b80d4e5c29bf26626850c0629d1612be21c78376c12e3227c
+    source_frames: 1213
+  - media_id: 0096bcca-bfb5ea6c
+    path: /datasets/campaign-full/0096bcca-bfb5ea6c.mov
+    sha256: ee885c3efcb6e1383452c3d036c1589ad8891d231b81194bf24f7f8a28372ebe
+    source_frames: 1213
+  - media_id: 02a79112-1c04010d
+    path: /datasets/campaign-full/02a79112-1c04010d.mov
+    sha256: c47642c6499158d07a720224527e4167af130a18a11dae91c68a6fb02473c663
+    source_frames: 1206
+  - media_id: 01d3a4d7-aaf41e75
+    path: /datasets/campaign-full/01d3a4d7-aaf41e75.mov
+    sha256: 53333c8e33b689055658849c5fcd0ae6679ab59cd5cadb83c8fdc90493973d43
+    source_frames: 1210
+  - media_id: 02097021-05dcbf23
+    path: /datasets/campaign-full/02097021-05dcbf23.mov
+    sha256: bdf636671fad9f979faaed5f895c505f791ea30a5561cf5f34a1b647c1eee11b
+    source_frames: 1211
+  - media_id: 002b485a-3f6603f2
+    path: /datasets/campaign-full/002b485a-3f6603f2.mov
+    sha256: 2a587d4efd344c3bf9a75a9560aae2290859fe66563f4978cc03ed4b64927ce8
+    source_frames: 1203
+  - media_id: 01d3a4d7-7940d3f0
+    path: /datasets/campaign-full/01d3a4d7-7940d3f0.mov
+    sha256: bc63dce8fae75bf5deec0e958b82e2dc356cc02958e2bf7d2e419fa6b8107aea
+    source_frames: 1212
+  - media_id: 00d15d58-9197cde5
+    path: /datasets/campaign-full/00d15d58-9197cde5.mov
+    sha256: 6665b4ca9a8c3182b63a3a5a8348e26388c7a13d00f189265fba91733976ffbd
+    source_frames: 1203
+  - media_id: 01a4deab-0f7d41cc
+    path: /datasets/campaign-full/01a4deab-0f7d41cc.mov
+    sha256: 9a22940fa456e8e0cff60460df1ea7c0151b7a425e24ff1a98beb6233ae650bf
+    source_frames: 1206
+  - media_id: 002d290d-90f2bab2
+    path: /datasets/campaign-full/002d290d-90f2bab2.mov
+    sha256: adea3374f6098607418006a6970b5e2bbb9dd84aecd94eaad7ffe6bb8a746912
+    source_frames: 1210
+  - media_id: 000f157f-30b30f5e
+    path: /datasets/campaign-full/000f157f-30b30f5e.mov
+    sha256: 8782671084d580d26ae2a88fcaf8d31126a0f8249ceaa79fccbb8b9f49cf8f8d
+    source_frames: 1216
+  - media_id: 01ccbe43-9852f803
+    path: /datasets/campaign-full/01ccbe43-9852f803.mov
+    sha256: 05866446222444676f84756e52a01abad1ea78a13df42950ba0b99e512702f44
+    source_frames: 1206
+  - media_id: 0229e497-f4eed706
+    path: /datasets/campaign-full/0229e497-f4eed706.mov
+    sha256: 4c8f74d5310bda2f411516d79df0567bd692231248087bf73083c11e00cee031
+    source_frames: 1210
+  - media_id: 01a4deab-9d5e5a17
+    path: /datasets/campaign-full/01a4deab-9d5e5a17.mov
+    sha256: e3a61fe70484c529566a3efdf42ce2eb91edd56e5ed277b09323a1810125099c
+    source_frames: 1215
+  - media_id: 0045e757-088840fc
+    path: /datasets/campaign-full/0045e757-088840fc.mov
+    sha256: fe50ad58b26c73bf2c74961c35d232d6264644b32fd41b5a42972c599813310b
+    source_frames: 1210
+  - media_id: 019cd27a-04f32671
+    path: /datasets/campaign-full/019cd27a-04f32671.mov
+    sha256: 684c7f23948e06527e47993b989d3055dca4f1ca3c03c2282e0ae6af3762844b
+    source_frames: 1207
+  - media_id: 0276479f-18918bff
+    path: /datasets/campaign-full/0276479f-18918bff.mov
+    sha256: 5c99877e24033de97c314370e229948a94c3479d4b5d89a7e7dc00e167670502
+    source_frames: 1205
+  - media_id: 0263b4e2-dcbc1fb8
+    path: /datasets/campaign-full/0263b4e2-dcbc1fb8.mov
+    sha256: a89a2636870a65d75ecb8ed31039e291c97705686b379d40d7e826636d4eb0a3
+    source_frames: 1202
+  - media_id: 02b3f1b2-eb3e84c6
+    path: /datasets/campaign-full/02b3f1b2-eb3e84c6.mov
+    sha256: cdcf374ef95c7cc4cc0f2e1d1d82c47429fa094cbf82bece6da4989ece95a4cf
+    source_frames: 1206
+  - media_id: 012c118a-b3092f3b
+    path: /datasets/campaign-full/012c118a-b3092f3b.mov
+    sha256: a06b87df375169e2f74ef7289e3e2c6314e26e68e5c4c98623333c2f400cc798
+    source_frames: 1207
+  - media_id: 00423717-eba4da41
+    path: /datasets/campaign-full/00423717-eba4da41.mov
+    sha256: f21c2928a72040c54437807169238107ad1131f110a3faaa3fbdaf887c64412c
+    source_frames: 1206
+  - media_id: 007ae77f-79995643
+    path: /datasets/campaign-full/007ae77f-79995643.mov
+    sha256: 28410b2a79bb0ee1dc84ab2e00b748f4987aeaec3a2baae31659b6bc3606c1ff
+    source_frames: 1208
+  - media_id: 008d2a0a-ac995caf
+    path: /datasets/campaign-full/008d2a0a-ac995caf.mov
+    sha256: 3be8ac660a87de55eadd7acc6b36ee8230d5a5daaafde21f208074718a098c03
+    source_frames: 1209
+  - media_id: 026e1e49-771df1d9
+    path: /datasets/campaign-full/026e1e49-771df1d9.mov
+    sha256: 3e828cbf13172c6611c492826be1c1f39932549a7551d15bf3c15a41f0d59273
+    source_frames: 1208
+  - media_id: 00d7268f-fd4487be
+    path: /datasets/campaign-full/00d7268f-fd4487be.mov
+    sha256: a36f5de6874da2f8c572703aa883f365065571a16e9f147ec5784945ca75814e
+    source_frames: 1216
+  - media_id: 024ac038-8a8b481c
+    path: /datasets/campaign-full/024ac038-8a8b481c.mov
+    sha256: 2028dafb06cebf685c0b1e17034a149c4d9ff72d5b1fb19e49a7c20559651275
+    source_frames: 1206
+  - media_id: 009b0eb2-bbef939f
+    path: /datasets/campaign-full/009b0eb2-bbef939f.mov
+    sha256: 5a5a5044f322bc175efc465ea8cb83edbf7c2fe85ba22d18c6831cb90e8e914c
+    source_frames: 1200
+  - media_id: 007aeb45-3e75ce0e
+    path: /datasets/campaign-full/007aeb45-3e75ce0e.mov
+    sha256: 2d89b4ba07a1225aa15c5d9369e6ab33cac5211f9b0c2b877f9d5534569caf9c
+    source_frames: 1213
+  - media_id: 004071a4-ef4bf541
+    path: /datasets/campaign-full/004071a4-ef4bf541.mov
+    sha256: ff01fe181a58bbe7a26b2d591d678fd230ca423fd196e4bb27d418160746f4f6
+    source_frames: 1212
+  - media_id: 0060b445-5acc00ed
+    path: /datasets/campaign-full/0060b445-5acc00ed.mov
+    sha256: 9a4d0d71f1779f922bac7d6291efadaec790699456d5fe1384aa04cb73c7b635
+    source_frames: 1210
+  - media_id: 006a4209-4f3bf6cf
+    path: /datasets/campaign-full/006a4209-4f3bf6cf.mov
+    sha256: 3d0919d09b7b12f885f99755ad4a44c48fcd5e31c02669b99b70e9a42bb14cf7
+    source_frames: 1209
+  - media_id: 0062298d-2d787502
+    path: /datasets/campaign-full/0062298d-2d787502.mov
+    sha256: ee0292f9e6ca46af1cbf6624cfac0e6e6dcefe99507207813c689b043638c2a9
+    source_frames: 1205
+  - media_id: 024b92c0-0a350fc3
+    path: /datasets/campaign-full/024b92c0-0a350fc3.mov
+    sha256: d1e25e0120dccf965eaa617dccd8da2327fb43ae1c85e476359f1681e6d3e67a
+    source_frames: 1213
+  - media_id: 00cf8e3d-4683d983
+    path: /datasets/campaign-full/00cf8e3d-4683d983.mov
+    sha256: 992903295590583c3283eabf54bd30114198e983d515e4cf8c8a0fabecd79752
+    source_frames: 1205
+  - media_id: 01a0fe55-298688cb
+    path: /datasets/campaign-full/01a0fe55-298688cb.mov
+    sha256: d3cab54b394e40bd080b6d31cdae35122fed9440081e64e17e289fdace33e1fa
+    source_frames: 1211
+  - media_id: 01aeb4e2-7d6000f2
+    path: /datasets/campaign-full/01aeb4e2-7d6000f2.mov
+    sha256: abd9deb11c834859140cdc37d2c8512e25a784e13a7903c4d8738b3c09b99e9f
+    source_frames: 1208
+  - media_id: 0088cf04-319858ad
+    path: /datasets/campaign-full/0088cf04-319858ad.mov
+    sha256: 9419866ffa5bb9fb08a274b3abe0fda368001f655adec7e4f83ed622b5382b60
+    source_frames: 1205
+  - media_id: 003baca5-70c87fc6
+    path: /datasets/campaign-full/003baca5-70c87fc6.mov
+    sha256: c64fa406abfd48ed16bf7d7d0c531e467239eddd17b476d09b21763bba00d26b
+    source_frames: 1203
+  - media_id: 011f8556-41affeb2
+    path: /datasets/campaign-full/011f8556-41affeb2.mov
+    sha256: a47497128f39b9299c66d4f181cd1b956f987dd4a93e3fe11da63c1a860f7cb3
+    source_frames: 1205
+  - media_id: 0141ab5f-fc9afdd2
+    path: /datasets/campaign-full/0141ab5f-fc9afdd2.mov
+    sha256: 3a3298dbf2fbcd0de361db2be9357b76c89a345cd4bc2d3285e20386146faaf1
+    source_frames: 1213
+  - media_id: 01dc8414-3e5938b1
+    path: /datasets/campaign-full/01dc8414-3e5938b1.mov
+    sha256: ca705b96cce4ee3168e5537218b766d3f224cc9526791e4ffd209459010953d8
+    source_frames: 1214
+  - media_id: 010526ea-7a0c620d
+    path: /datasets/campaign-full/010526ea-7a0c620d.mov
+    sha256: 61796daab24724af99422fa81a77a211b3e93ee607df6a8baff16c658408050f
+    source_frames: 1208
+  - media_id: 01c4035b-bcaeb067
+    path: /datasets/campaign-full/01c4035b-bcaeb067.mov
+    sha256: ae1ac95196cf26103a929f9cbae1145e07af796f98a7d87af5bae5ac2734e6b1
+    source_frames: 1209
+  - media_id: 00721168-56efa5c2
+    path: /datasets/campaign-full/00721168-56efa5c2.mov
+    sha256: 526347204f3d2ee42a56bbf87c7c832ab7ca01ca1a42cfe0c883c1bd298ca39d
+    source_frames: 1205
+  - media_id: 014324ec-d139c447
+    path: /datasets/campaign-full/014324ec-d139c447.mov
+    sha256: debc56f532740116e1578bb11b38fc27aa40f60cae270cefee2fcd05c14d1eb3
+    source_frames: 1205
+  - media_id: 0048f391-e9bfaf62
+    path: /datasets/campaign-full/0048f391-e9bfaf62.mov
+    sha256: 4ef08c7b8714c0cd2478d37841c51d529eafca75b6284a67d6dd9044ea8235dc
+    source_frames: 1213
+  - media_id: 02669bf6-e34063e6
+    path: /datasets/campaign-full/02669bf6-e34063e6.mov
+    sha256: ea774f6619936820785728cde41d3edb915521765581840639a625ea4bd04b53
+    source_frames: 1211
+  - media_id: 02191150-4615d36f
+    path: /datasets/campaign-full/02191150-4615d36f.mov
+    sha256: aa762fce1ced2af2a95dab74a8f3a61cda1163fdb0bb27796ef4976a83223189
+    source_frames: 1212
+  - media_id: 029aad77-628b9c45
+    path: /datasets/campaign-full/029aad77-628b9c45.mov
+    sha256: 251f24524f5eebe510363192b61b4fc42cbda5d954760366e4b785e0ca6f382b
+    source_frames: 1210
+  - media_id: 00202076-9eaa8e42
+    path: /datasets/campaign-full/00202076-9eaa8e42.mov
+    sha256: 84fd08d9cdedea2e8c3a5d42f7c8418a7b9761f392cc7f31b5cd651f14d7bb2f
+    source_frames: 1208
+  - media_id: 01ff2210-c4cd7f4f
+    path: /datasets/campaign-full/01ff2210-c4cd7f4f.mov
+    sha256: 5faf4992b9023cbba4fa6324a88a4051c136f2cfd74180d87b702cbc34d4cf7f
+    source_frames: 1209
+  - media_id: 0033b19f-65613f7e
+    path: /datasets/campaign-full/0033b19f-65613f7e.mov
+    sha256: ec88c7187ce748a3558d3cd6f2caf722d5ac0727c7d7adb9344a856c94f62256
+    source_frames: 1208
+  - media_id: 00b93c6e-6298aa25
+    path: /datasets/campaign-full/00b93c6e-6298aa25.mov
+    sha256: 629e6eb9c70bb69e6291028543af5b87b19949715a7810c1ce538f41cdc71e7a
+    source_frames: 1203
+  - media_id: 028258e3-9d6e3ffa
+    path: /datasets/campaign-full/028258e3-9d6e3ffa.mov
+    sha256: 214e8114ebf6089bce9f95644890984f5fe3c0cfd120bc73758b96b44481c666
+    source_frames: 1212
+  - media_id: 00313a01-b53a2998
+    path: /datasets/campaign-full/00313a01-b53a2998.mov
+    sha256: 8d741c1c832cae4c3503df847ea9afb715b1acc9f6175aaa23953f0735f4bd3e
+    source_frames: 1205
+  - media_id: 017e2d3b-765af5a6
+    path: /datasets/campaign-full/017e2d3b-765af5a6.mov
+    sha256: 14623ab515afbefaf227bea8a4a73623806c39d2e51123676d7e767885aff613
+    source_frames: 1200
+  - media_id: 021c0ade-877a81e9
+    path: /datasets/campaign-full/021c0ade-877a81e9.mov
+    sha256: b6797983ae6432dd5683befb3d5690371a9701f3b30b13acac4d7b337f5c5d6c
+    source_frames: 1204
+  - media_id: 00488b40-0a8cf1a0
+    path: /datasets/campaign-full/00488b40-0a8cf1a0.mov
+    sha256: 4dc855dee6e86545f0a49085ba4f4c9645dcbc0f327ba8333e5e1f1531ea7000
+    source_frames: 1216
+  - media_id: 023b022b-be4d30c6
+    path: /datasets/campaign-full/023b022b-be4d30c6.mov
+    sha256: 39fe940e4665a742e244d838e2093ab7d2c07a6e04b2273005f86c741a6ba40b
+    source_frames: 1212
+  - media_id: 00268999-9f6d5823
+    path: /datasets/campaign-full/00268999-9f6d5823.mov
+    sha256: ca52274b28c90c2a8bbd5b5deb5cbd402d9f3ee101814c5363467d15df001f0c
+    source_frames: 1207
+  - media_id: 0065fe83-c80cf6c3
+    path: /datasets/campaign-full/0065fe83-c80cf6c3.mov
+    sha256: 30208ff5a3602b8c085ff59da15415920bfc2ac47df1de886afbe86e9b426205
+    source_frames: 1203
+  - media_id: 00a820ef-2b98dcf5
+    path: /datasets/campaign-full/00a820ef-2b98dcf5.mov
+    sha256: 5f083bf031787d2b0f9209dd8af8c22ebab98f8e4c1ef00471c7c07b52b8aca1
+    source_frames: 1209
+  - media_id: 001c5339-9a6cdd3e
+    path: /datasets/campaign-full/001c5339-9a6cdd3e.mov
+    sha256: 29224dd437f35d6031753ed264186e925b2e5f49b3a6c0b2a0b58356e3cfb1c5
+    source_frames: 1205
+  - media_id: 015ccf71-4b65f4bf
+    path: /datasets/campaign-full/015ccf71-4b65f4bf.mov
+    sha256: 2c50b3f9024be06484abebdfaa471d6d8939442416a8a3d3152faf6ae23aad94
+    source_frames: 1206
+  - media_id: 024817df-f92d7680
+    path: /datasets/campaign-full/024817df-f92d7680.mov
+    sha256: 360e6174d3c9c5ed6b69565fe1f1d71b25b35939be75fd5902df2930b212e5c7
+    source_frames: 1209
+  - media_id: 019b6143-8c8d343e
+    path: /datasets/campaign-full/019b6143-8c8d343e.mov
+    sha256: 108917c5343a619f74a3e622d30a6e134d07e7d1111e6e6e192f74f5b1615d84
+    source_frames: 1206
+  - media_id: 015f23ad-5049df48
+    path: /datasets/campaign-full/015f23ad-5049df48.mov
+    sha256: 44ddba0ee1b1f42b08139fcb091ea32f6692740e02cf779774383153d4b919ce
+    source_frames: 1210
+  - media_id: 01c5fd90-949d2d90
+    path: /datasets/campaign-full/01c5fd90-949d2d90.mov
+    sha256: af03d40c7e7c255773c82bc615c135eeae0ccf875740f3400bec88e4a56721d6
+    source_frames: 1211
+  - media_id: 028daae4-27c30b20
+    path: /datasets/campaign-full/028daae4-27c30b20.mov
+    sha256: ad3f1f6dde432fe90912629f22c283f59e9680d9b829d34eab2c407173627cb5
+    source_frames: 1210
+  - media_id: 021009a2-432c266f
+    path: /datasets/campaign-full/021009a2-432c266f.mov
+    sha256: e4715105dee07644253df24596d2a44121003db5b8a26409b179bbe1e65c33dc
+    source_frames: 1202
+  - media_id: 0062298d-e6abad2f
+    path: /datasets/campaign-full/0062298d-e6abad2f.mov
+    sha256: 6d14dfcbbf90a27c12ad1b62fb4a3b4a772c9f561e55f729ff6725a80102c3ee
+    source_frames: 1211
+  - media_id: 00a820ef-d655700e
+    path: /datasets/campaign-full/00a820ef-d655700e.mov
+    sha256: f62889580e48367250776c24ce4745175892c5751f55aa5a818ddda8e022b718
+    source_frames: 1210
+  - media_id: 002d290d-fa2a8964
+    path: /datasets/campaign-full/002d290d-fa2a8964.mov
+    sha256: 6fdaee7e04492cba47d8142c36ef080b0b51f5e68f59c549e74ed71fcb765ed0
+    source_frames: 1206
+  - media_id: 022bf1ed-b3675f44
+    path: /datasets/campaign-full/022bf1ed-b3675f44.mov
+    sha256: 950408edd4631f065da0b7ad4affe4612669de6520fd51437362dc6320cb2eb1
+    source_frames: 1209
+  - media_id: 02522f64-cf006cd5
+    path: /datasets/campaign-full/02522f64-cf006cd5.mov
+    sha256: 895f4bc76f6247a124929d552341e17383e70b42382a3323e11ff0cb7d552b74
+    source_frames: 1202
+  - media_id: 002685b6-856c17f7
+    path: /datasets/campaign-full/002685b6-856c17f7.mov
+    sha256: 84129a69e03b020a3cd65cdc0de8ac9aedfb10cddbde193ad1294b11bd77f929
+    source_frames: 1212
+  - media_id: 016a73c3-ee66beda
+    path: /datasets/campaign-full/016a73c3-ee66beda.mov
+    sha256: 9e5d85987806548548384cbe35e32183963f82cd64f29457870761b59b65e11a
+    source_frames: 1206
+  - media_id: 0096bcca-095d2c02
+    path: /datasets/campaign-full/0096bcca-095d2c02.mov
+    sha256: 9b4040835a9bedaf582c6245a2e4c312f07ebd862c9fa7f33129caf784eafb9b
+    source_frames: 1208
+  - media_id: 013742f1-3a043a4e
+    path: /datasets/campaign-full/013742f1-3a043a4e.mov
+    sha256: c1d96f738e5b8800f9270184ab6f20717552c2d0d084ab484a2a7dbae5a8fffa
+    source_frames: 1208
+  - media_id: 028b5d16-45f7e11a
+    path: /datasets/campaign-full/028b5d16-45f7e11a.mov
+    sha256: 71a5c7b1950a86d1166ad3f8c6c37fc78300e0b85f8cd29325bb18d513b2260c
+    source_frames: 1208
+  - media_id: 01dc1bbe-8919b3d8
+    path: /datasets/campaign-full/01dc1bbe-8919b3d8.mov
+    sha256: bb4a29a8ffca773af3320fd49db9efd5922eae2db2de9dfa452cd5159d19a1f7
+    source_frames: 1203
+  - media_id: 0128cdde-289cd9e9
+    path: /datasets/campaign-full/0128cdde-289cd9e9.mov
+    sha256: 20bafa07eecd3d7d73333f1fadae2970444cb5b9c8f1a118550eecf4d43814b5
+    source_frames: 1205
+  - media_id: 00f0dd0f-5e9c9557
+    path: /datasets/campaign-full/00f0dd0f-5e9c9557.mov
+    sha256: 46c988cb8608476d336254e1feefe449257115eb0768e047307bd9a4456a630d
+    source_frames: 1210
+  - media_id: 015ccf71-56e8d5b8
+    path: /datasets/campaign-full/015ccf71-56e8d5b8.mov
+    sha256: 60bb698179b59ec58128f535037fb22d0141699903e8ad07b9810b4adf1b5b58
+    source_frames: 1201
+  - media_id: 026d68d3-bb2704f1
+    path: /datasets/campaign-full/026d68d3-bb2704f1.mov
+    sha256: 8f48f6a7015353f318d15a604e39df4d7345f682b51331ffca1772b937479620
+    source_frames: 1207
+  - media_id: 016c5aac-f5e49c84
+    path: /datasets/campaign-full/016c5aac-f5e49c84.mov
+    sha256: 85eedd1cbea031ad926adbbb51f33292f9fe3825299c080e0663b673249875d6
+    source_frames: 1208
+  - media_id: 0256f56a-35c8e2fe
+    path: /datasets/campaign-full/0256f56a-35c8e2fe.mov
+    sha256: ec4dad0f4dd950e39aa6cdf687f61732addb8dbc09db8a7b4c7ec7a01a21234b
+    source_frames: 1212
+  - media_id: 00f89335-1825f637
+    path: /datasets/campaign-full/00f89335-1825f637.mov
+    sha256: a80991852200dbd83b24559050f4220c5c2d33d8bf5fd1eec83e33706c8c8807
+    source_frames: 1208
+  - media_id: 0051e391-d32a618e
+    path: /datasets/campaign-full/0051e391-d32a618e.mov
+    sha256: b9c05c98535290a322041f0c62d8315c9eaaf847f29c3fe1f31255a5d492ecee
+    source_frames: 1248
+  - media_id: 0096bcca-369281bd
+    path: /datasets/campaign-full/0096bcca-369281bd.mov
+    sha256: afb895ff3f72ee734b75bb1f02c3b1b58fe35dc6679f98e49f11b2a8e36253e9
+    source_frames: 1204
+  - media_id: 00a1176f-0652080e
+    path: /datasets/campaign-full/00a1176f-0652080e.mov
+    sha256: d0ba4f84d34a9ed2c88d8d2bf5aa8d8eb9973b91c39a06062fe7330e614252d2
+    source_frames: 1210
+  - media_id: 01041028-15488454
+    path: /datasets/campaign-full/01041028-15488454.mov
+    sha256: 8cacdb620ce5d8d1d4b0838b2ae894b053f03e37a079965123753ad14c5b2801
+    source_frames: 1207
+  - media_id: 01551335-542af6dd
+    path: /datasets/campaign-full/01551335-542af6dd.mov
+    sha256: d82a68fa09b9599af12829dee846dc88301db10efa2e4481cd354e3e2e1848a2
+    source_frames: 1211
+  - media_id: 01fa77d0-e86c6400
+    path: /datasets/campaign-full/01fa77d0-e86c6400.mov
+    sha256: b5b33af2833c791ea6260725f5a78a91da2c70aae0118e6187054e8fa97bdc08
+    source_frames: 1208
+  - media_id: 00a0f008-3c67908e
+    path: /datasets/campaign-full/00a0f008-3c67908e.mov
+    sha256: 024651a98f9f25bf9297b44d371fc0333307e52ba981afc90cf2b524d2474a5d
+    source_frames: 1210
+  - media_id: 027e72be-8b4f222c
+    path: /datasets/campaign-full/027e72be-8b4f222c.mov
+    sha256: 5e46f38fec0f7dc21d5544a3843f6cce52acc7af85f7844e73de29948afb6ace
+    source_frames: 1204
+  - media_id: 02a0f142-1b621396
+    path: /datasets/campaign-full/02a0f142-1b621396.mov
+    sha256: 8f67abb191446e066f015bea8a1a0ed0d58c2d6c0208b510f63cbf9f7f45ca51
+    source_frames: 1204
+  - media_id: 029abf56-094a6f08
+    path: /datasets/campaign-full/029abf56-094a6f08.mov
+    sha256: c844511f1aa0d1efd187f9a1611453584ad69574b5418c60dd5624bee647ef95
+    source_frames: 1211
+  - media_id: 01ee7c33-667e3aa0
+    path: /datasets/campaign-full/01ee7c33-667e3aa0.mov
+    sha256: 0ec051375731059a019a93144765702503ca34a41284727af0441ce7c521b5b2
+    source_frames: 1204
+  - media_id: 02a54ddc-ed40d4d2
+    path: /datasets/campaign-full/02a54ddc-ed40d4d2.mov
+    sha256: 77a55de707bf6e3a4a1d98d3254bbc4651cca944f234bc53ec2ecd602bd0b79a
+    source_frames: 1212
+  - media_id: 01ab0f6d-b74b888d
+    path: /datasets/campaign-full/01ab0f6d-b74b888d.mov
+    sha256: b529768da3afa2d77052847a78ad57c8e0986767a83fc15f70437571b9a926f9
+    source_frames: 1208
+  - media_id: 01dfa9c5-8e06d106
+    path: /datasets/campaign-full/01dfa9c5-8e06d106.mov
+    sha256: b4d162d64d7546e3bb637008f72839c3cc30b7227120dfbcd660248efdab6f9b
+    source_frames: 1208
+  - media_id: 026ebbcd-610bf3b0
+    path: /datasets/campaign-full/026ebbcd-610bf3b0.mov
+    sha256: 67798d34a4825867345a4e60ecbbff6c47df556994dae6ca4e7f6d0cbb693d85
+    source_frames: 1203
+  - media_id: 01f087ee-aa19ac33
+    path: /datasets/campaign-full/01f087ee-aa19ac33.mov
+    sha256: d210f6f442e7be38bd0bc2a999da7d236155573e8df4fc9560598f67bc154511
+    source_frames: 1206
+  - media_id: 00618cec-ef92ac05
+    path: /datasets/campaign-full/00618cec-ef92ac05.mov
+    sha256: 0e79ae0d6781ca76365fc4a912890ca397fc686430856f7cfdcc274408c1c7ad
+    source_frames: 1205
+  - media_id: 0081e27b-17bf4a9e
+    path: /datasets/campaign-full/0081e27b-17bf4a9e.mov
+    sha256: 1f6dfb7bbb2a02bcabc654e052adc864763b74ff5e20c46c3b67ead3ccc9bbbb
+    source_frames: 1215
+  - media_id: 0135988f-6e5c56c0
+    path: /datasets/campaign-full/0135988f-6e5c56c0.mov
+    sha256: 138fca9d51e67bb4a7e04a43ee2f29de6f1224597bdb72a62c727c1776a443d5
+    source_frames: 1209
+  - media_id: 0210494e-d9c8ceee
+    path: /datasets/campaign-full/0210494e-d9c8ceee.mov
+    sha256: 35974f1df923d756fccefcb8916eca3b911efe18b74425c5cc34f2dcc06c46a6
+    source_frames: 1208
+  - media_id: 0059f17f-f0882eef
+    path: /datasets/campaign-full/0059f17f-f0882eef.mov
+    sha256: ea8296b0249d9e4bc251bc07ed0dda8b3c96cf46c2bca564b9cd3d89fdf41080
+    source_frames: 1206
+  - media_id: 028a3713-d915c80e
+    path: /datasets/campaign-full/028a3713-d915c80e.mov
+    sha256: 5dc48cb1ae09257cfe4be4666c8d115d8ce777e81c150cc7da3fd294901da923
+    source_frames: 1207
+  - media_id: 010526ea-98dc9803
+    path: /datasets/campaign-full/010526ea-98dc9803.mov
+    sha256: a18168d9e7a684095c8c9a0ea3937612a3ebb7701246794d2d3e412ac3376600
+    source_frames: 1211
+  - media_id: 02740cb3-7fd9b733
+    path: /datasets/campaign-full/02740cb3-7fd9b733.mov
+    sha256: 059ac0e3505f775e4fe680682b2d53186a2c6969689bdf93912f7fc8f0b59b00
+    source_frames: 1208
+  - media_id: 0134102e-d43de666
+    path: /datasets/campaign-full/0134102e-d43de666.mov
+    sha256: 26c23c1d5c96e2d5d92e9df0e37add4c50e0688da2af694c54a59ca967f96e81
+    source_frames: 1209
+  - media_id: 02739c8c-301f2697
+    path: /datasets/campaign-full/02739c8c-301f2697.mov
+    sha256: 5cf52a7406f208e9441e14c07eeb2249556519ea4f0db12bf18b1b258833855a
+    source_frames: 1203
+  - media_id: 021329f5-28a4b3ef
+    path: /datasets/campaign-full/021329f5-28a4b3ef.mov
+    sha256: b7af007d99bed203966ddffaa16f4594b22d1b85c9056630572b0a0536c0816f
+    source_frames: 1203
+  - media_id: 00e42886-bd5ed543
+    path: /datasets/campaign-full/00e42886-bd5ed543.mov
+    sha256: d0e0a61e2d04fd5a549032d1305a3e465435c4bb095e409dfb12e50ea2e3eccb
+    source_frames: 1207
+  - media_id: 0124dfa6-30a430dc
+    path: /datasets/campaign-full/0124dfa6-30a430dc.mov
+    sha256: bcc7b85358a3cd39d032b3cf002dd19bd0cc806bb8e2c533b3aefec9fb3c68a9
+    source_frames: 1202
+  - media_id: 01a4075d-544ddc3c
+    path: /datasets/campaign-full/01a4075d-544ddc3c.mov
+    sha256: e0400b0b43be9edc0684ca39a28f79fdb46cc54ae6da2db2467374b8d2dca63f
+    source_frames: 1205
+  - media_id: 010a3063-d255402b
+    path: /datasets/campaign-full/010a3063-d255402b.mov
+    sha256: 85b7a94138a061220d8572a23be32fafcaa3b0904ba03045e90ee6aa24bafb8b
+    source_frames: 1205
+  - media_id: 006fdb67-526bb14e
+    path: /datasets/campaign-full/006fdb67-526bb14e.mov
+    sha256: 445cf039b56cf31dcd3adbe61570fc5388603d3d5bd1a135f84e8d469a893202
+    source_frames: 1206
+  - media_id: 027a8c42-c52d5d6b
+    path: /datasets/campaign-full/027a8c42-c52d5d6b.mov
+    sha256: bdd6da685371a3f6b1d93dd073ff67b3c3f4e014ca2a34f2fed5d9c3d10eaee2
+    source_frames: 1210
+  - media_id: 001c5339-08faca55
+    path: /datasets/campaign-full/001c5339-08faca55.mov
+    sha256: f2def80c0d13a914551c55552f50a00a09497d7ea76714d55871f949a92a89c6
+    source_frames: 1210
+  - media_id: 00cf8e3d-3d27efb0
+    path: /datasets/campaign-full/00cf8e3d-3d27efb0.mov
+    sha256: ac96e94cde48eb9fe7afc9b947dcca9d495e2c52ec97e9f76759c4106267541d
+    source_frames: 1211
+  - media_id: 01f54fd9-6fd0dab3
+    path: /datasets/campaign-full/01f54fd9-6fd0dab3.mov
+    sha256: a862f46a096eaef274a35d2c60c446f8df672d4fc37df9871efed0cc70eddeda
+    source_frames: 1212
+  - media_id: 0030f434-3eb4a3a9
+    path: /datasets/campaign-full/0030f434-3eb4a3a9.mov
+    sha256: 3fa57581049420dba705e850423b4691d56480a1780723a61dc30c06ec5067ec
+    source_frames: 1214
+  - media_id: 00e100a8-a5e1ece9
+    path: /datasets/campaign-full/00e100a8-a5e1ece9.mov
+    sha256: 603a8c78fa44d1e95205a741d6d9cd35a13af4b0e5ebd0cb87c495500b157156
+    source_frames: 1206
+  - media_id: 011aeca1-fe5af665
+    path: /datasets/campaign-full/011aeca1-fe5af665.mov
+    sha256: 3831fcd2981eec58c08c3ef1a455fceb9b94b2759a74f6eda328058855d41858
+    source_frames: 1208
+  - media_id: 009c662e-91aa5a86
+    path: /datasets/campaign-full/009c662e-91aa5a86.mov
+    sha256: 994c213d308b9ac6403d03b9f160547e88f832e2da618d7fe42df562b289a698
+    source_frames: 1213
+  - media_id: 01534bbe-6b88ae77
+    path: /datasets/campaign-full/01534bbe-6b88ae77.mov
+    sha256: b00bc0bfd51154fb5f2ad42d77fd9eb21039f701f3f66b07a645b9d28ddc0209
+    source_frames: 1212
+  - media_id: 00cea101-293a30b5
+    path: /datasets/campaign-full/00cea101-293a30b5.mov
+    sha256: c271dda4f9ee54532f37c9d83f6fd35a886ddb7ed63e6aabfa758d9d459ffba1
+    source_frames: 1208
+  - media_id: 01983d1d-10abe0ba
+    path: /datasets/campaign-full/01983d1d-10abe0ba.mov
+    sha256: 0923444252e7c7cdd4574e3eccc6f7c72d17571ff073fb001b3c2d2c42a65539
+    source_frames: 1206
+  - media_id: 011b09ca-9529e701
+    path: /datasets/campaign-full/011b09ca-9529e701.mov
+    sha256: 8ac698fc95cc7ffc440a42d98ff637d10a0ae1f99a5dc206abd0eedff2ff6084
+    source_frames: 1206
+  - media_id: 0168e22b-175c805f
+    path: /datasets/campaign-full/0168e22b-175c805f.mov
+    sha256: 7b9874f2a1d36c90b3f9f7f86ef665641840a1cdd65f2fa2a143f79d72099282
+    source_frames: 1205
+  - media_id: 00ffeef4-b105ce4d
+    path: /datasets/campaign-full/00ffeef4-b105ce4d.mov
+    sha256: d40214029384f0c41ff69d33a3dffe8a477d8582840bec8c0de207ba3cf539ed
+    source_frames: 1207
+  - media_id: 01f7bbd1-2f36d7a2
+    path: /datasets/campaign-full/01f7bbd1-2f36d7a2.mov
+    sha256: 8115baecda415ebf440ba62f7a80614bc582388a5aec3e87623afd28d86c852c
+    source_frames: 1207
+  - media_id: 02927def-14c4c3cb
+    path: /datasets/campaign-full/02927def-14c4c3cb.mov
+    sha256: 377167e594e5d1b9518eddf080a41ad5944b8033050762cdd437a234ea712c23
+    source_frames: 1219
+  - media_id: 006a7635-ec8fe02c
+    path: /datasets/campaign-full/006a7635-ec8fe02c.mov
+    sha256: 0375e387b068da83e13ad924742777931d41bc1450a9a7d6f6ece18352b8aff5
+    source_frames: 1208
+  - media_id: 015b88d3-888cc0b1
+    path: /datasets/campaign-full/015b88d3-888cc0b1.mov
+    sha256: d50278cd0e10a0ca485b2203f95dcf18ff69be4e9eed01656288c5732b6f07ff
+    source_frames: 1212
+  - media_id: 01d87368-a0c0bc84
+    path: /datasets/campaign-full/01d87368-a0c0bc84.mov
+    sha256: 105f7f408107ff5e5d65376e6854282bec3a4747137053651877fea735480ebd
+    source_frames: 1207
+  - media_id: 02a70c1f-6f18e57f
+    path: /datasets/campaign-full/02a70c1f-6f18e57f.mov
+    sha256: 04b452ad086be7c10ebee4ec4c5809ab0c4993b1cb88025f5e348f57b813c02b
+    source_frames: 1215
+  - media_id: 0081da60-5fa22cc6
+    path: /datasets/campaign-full/0081da60-5fa22cc6.mov
+    sha256: 624d89c865db1fb5e1f2d116815b7918ca9e2ff6ee95771ceda192719d1cd88e
+    source_frames: 1203
+  - media_id: 00067cfb-5adfaaa7
+    path: /datasets/campaign-full/00067cfb-5adfaaa7.mov
+    sha256: 0e4b58a307eabd235ea584457a71e04d528a9d62a6bed414abd5214e8db090ba
+    source_frames: 1214
+  - media_id: 012c8623-1782dc8b
+    path: /datasets/campaign-full/012c8623-1782dc8b.mov
+    sha256: 52d24b1c3c0e373ea3aebc7fc1def85ae851a45aa0cdb6d5c511a3ae562b625c
+    source_frames: 1211
+  - media_id: 004071a4-4e8a363a
+    path: /datasets/campaign-full/004071a4-4e8a363a.mov
+    sha256: a2f1b44d8b6c82836c082f2b7dec1593f575f950356ae24063ac607428bf3c99
+    source_frames: 1209
+  - media_id: 00d79c0a-23bea078
+    path: /datasets/campaign-full/00d79c0a-23bea078.mov
+    sha256: 8d3b3e428e6339d8460c3f546ac1d358cd08b163dc171b90e3cf5a1eca946326
+    source_frames: 1204
+  - media_id: 019c8305-3a3be0d6
+    path: /datasets/campaign-full/019c8305-3a3be0d6.mov
+    sha256: 411dee3f4b480337e0bec7a1f45b4be3b7f0afd838c1a3f67dfc3a1991245e7c
+    source_frames: 1206
+  - media_id: 00ad8a92-c4851839
+    path: /datasets/campaign-full/00ad8a92-c4851839.mov
+    sha256: 16cfcbbb072650b55e9d830b51003bd226db6aee42255d807b6713182274324e
+    source_frames: 1212
+  - media_id: 019588c0-aa3dbd00
+    path: /datasets/campaign-full/019588c0-aa3dbd00.mov
+    sha256: 73c1edaf09841e10d3f9d05f0a2e465b3775fa2f4bbef13a463ff56f799b0b03
+    source_frames: 1212
+  - media_id: 010b452c-2636b85e
+    path: /datasets/campaign-full/010b452c-2636b85e.mov
+    sha256: 7332684d10427b5f2964dacc9e2b80eae2806bfa0ba82f0949eeaebbff0ae723
+    source_frames: 1205
+  - media_id: 0081e3ea-4551210e
+    path: /datasets/campaign-full/0081e3ea-4551210e.mov
+    sha256: 262c36bf50dd1cdb86408aa89684faf38bc36cc02eb52392b40e8f65704e43cc
+    source_frames: 1208
+  - media_id: 020fb8c8-9a194dc3
+    path: /datasets/campaign-full/020fb8c8-9a194dc3.mov
+    sha256: 57d830bac8ad0d16a03201591333ab4994133082a3c685c64c589f13625cc550
+    source_frames: 1215
+  - media_id: 0245bba2-d34755ef
+    path: /datasets/campaign-full/0245bba2-d34755ef.mov
+    sha256: 0f9bfd0523774b752eee95305e751f60ebd7c1691f710493643ff514c1de9b44
+    source_frames: 1204
+  - media_id: 01cce42a-cd2acad5
+    path: /datasets/campaign-full/01cce42a-cd2acad5.mov
+    sha256: 1cb6fae71801a97697afa47bb65acf81059e101d2d93364841d6e95a60ccaf2e
+    source_frames: 1214
+  - media_id: 013162b0-ddbabae8
+    path: /datasets/campaign-full/013162b0-ddbabae8.mov
+    sha256: af3786f36ffbc259cda56369532decf1b247fa6eb406c720584ae8826ed88c6d
+    source_frames: 1207
+  - media_id: 0135c724-efe26d29
+    path: /datasets/campaign-full/0135c724-efe26d29.mov
+    sha256: 85552fb253ecf04a28ddd534cd6604343dc279feea18a942c8b959ee9d7b5077
+    source_frames: 1211
+  - media_id: 0171a405-03235e12
+    path: /datasets/campaign-full/0171a405-03235e12.mov
+    sha256: c49d2156971fc29cb747c57a2dc8bfad01de6a24b5dea4fb8f80f849e4cc9acd
+    source_frames: 1207
+  - media_id: 01c5cd64-192464e1
+    path: /datasets/campaign-full/01c5cd64-192464e1.mov
+    sha256: da869145fb098149379d0966162034841f3c32a30901b15786911468ec9a202e
+    source_frames: 1278
