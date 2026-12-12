@@ -495,6 +495,13 @@ campaign_path = Path('config/campaigns') / f'{name}.yaml'
 catalog_path = Path('config/tasks.yaml')
 manifest_path = root / 'scenarios.jsonl'
 lock = json.loads((root / 'manifest.lock.json').read_text())
+print('Checking campaign:', name)
+print('Campaign directory:', root.resolve())
+print('Media inventory:', Path(inventory_path).resolve())
+if lock['campaign_id'] != name:
+    raise SystemExit(
+        f"FAIL: CAMPAIGN={name}, but CAMPAIGN_DIR contains {lock['campaign_id']}; "
+        'reset CAMPAIGN_DIR for the current campaign')
 for field, path in (
     ('campaign_sha256', campaign_path),
     ('catalog_sha256', catalog_path),
@@ -503,7 +510,9 @@ for field, path in (
 ):
     actual = hashlib.sha256(path.read_bytes()).hexdigest()
     if actual != lock[field]:
-        raise SystemExit(f'FAIL: {path} differs from the locked input/output')
+        raise SystemExit(
+            f'FAIL: {path} differs from {root / "manifest.lock.json"}: '
+            f'current={actual}, locked={lock[field]}')
 
 # Rebuild in memory only; do not invoke the generator's file-writing main().
 generator = runpy.run_path('tools/generate_campaign_manifest.py')
@@ -541,7 +550,24 @@ for row in rows:
               'start_frame=', ue['source_start_frame'])
         media[(ue['ue_alias'], factors['application_rotation'])].add(
             (ue['media_sha256'], ue['source_start_frame']))
-if config.get('tier_assignment', 'shared') == 'shared' and len(
+if config['media'].get('selection') == 'independent_segments_per_ue':
+    per_ue = defaultdict(list)
+    for row in rows:
+        keys = []
+        for ue in row['ues']:
+            key = (ue['media_sha256'], ue['source_start_frame'])
+            per_ue[ue['ue_alias']].append(key)
+            keys.append(key)
+        if len(keys) != 2 or len(set(keys)) != 2:
+            raise SystemExit('FAIL: expected two different segments per scenario')
+    if any(len(keys) != len(rows) or len(set(keys)) != len(rows)
+           for keys in per_ue.values()):
+        raise SystemExit('FAIL: missing assignments or repeated segments within a UE')
+    subsets = [set(keys) for keys in per_ue.values()]
+    if len(subsets) != 2 or subsets[0] != subsets[1]:
+        raise SystemExit('FAIL: UEs do not use the same segment subset')
+    print('\nPASS: same segment subset, unique per UE, no same-scenario collisions')
+elif config.get('tier_assignment', 'shared') == 'shared' and len(
     {row['channel']['condition_id'] for row in rows}
 ) == 1:
     if any(len(segments) != 1 for segments in media.values()):

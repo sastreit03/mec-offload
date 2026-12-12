@@ -37,6 +37,25 @@ def first_media_deadline(video, timeout_s):
     return max(video.admitted, video.expected_start or video.admitted) + timeout_s
 
 
+def uplink_budget_ns(network_s, bitrate_bps):
+    """Reserve result-delivery time in the remaining SLO budget sent to EdgeRIC."""
+    if network_s <= 0:
+        return round(network_s * 1e9)
+    # Full-campaign p95 UL/DL proportions, rounded to five percentage points.
+    # Interpolate unmeasured bitrates (e.g. 1.5 Mbps); clamp outside this range.
+    shares = (
+        (500_000, 0.60), (1_000_000, 0.65), (2_000_000, 0.70), (4_000_000, 0.75)
+    )
+    share = shares[0][1] if bitrate_bps <= shares[0][0] else shares[-1][1]
+    for (low, low_share), (high, high_share) in zip(shares, shares[1:]):
+        if low < bitrate_bps <= high:
+            share = low_share + (high_share - low_share) * (
+                (bitrate_bps - low) / (high - low)
+            )
+            break
+    return round(network_s * share * 1e9)
+
+
 class Ranges:
     def __init__(self):
         self.ranges = []
@@ -1883,7 +1902,7 @@ class Engine:
             activation_cycle=cfg["activation_cycle"],
             first_tx_unix_ns=cfg.get("first_tx_unix_ns", cfg["boundary_unix_ns"]),
             first_frame_id=cfg.get("first_frame_id", 0),
-            network_budget_ns=round((v.slo - res) * 1e9),
+            network_budget_ns=uplink_budget_ns(v.slo - res, c["bitrate_bps"]),
             size_profile={"I": c["frame_bytes_I"], "P": c["frame_bytes_P"]},
         )
 
@@ -2119,7 +2138,7 @@ class Engine:
         u = self.ues[v.uid]
         res = self.residence_for(v, c["id"]).value
         deadline = (
-            d.tx_unix_ns + round((v.slo - res) * 1e9)
+            d.tx_unix_ns + uplink_budget_ns(v.slo - res, c["bitrate_bps"])
             if d.flags & 8
             and u.clock_uncertainty_ns is not None
             and u.clock_uncertainty_ns <= self.cfg.max_clock_uncertainty_ns
