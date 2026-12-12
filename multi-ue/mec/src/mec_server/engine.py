@@ -174,6 +174,7 @@ class Frame:
     times: dict = field(default_factory=dict)
     payload: dict | None = None
     detection_ready_ns: int | None = None
+    downlink_reserve_s: float = 0.0
 
 
 # The asyncio loop owns registries; receiver threads and workers report events.
@@ -2137,8 +2138,13 @@ class Engine:
         applied_plan = self._observe_plan(v, d, plan)
         u = self.ues[v.uid]
         res = self.residence_for(v, c["id"]).value
+        network_budget_s = v.slo - res
+        uplink_ns = uplink_budget_ns(network_budget_s, c["bitrate_bps"])
+        # Freeze this frame's reserve from the same split advertised to EdgeRIC.
+        # Exhausted budgets are preserved by uplink_budget_ns, leaving zero reserve.
+        f.downlink_reserve_s = (round(network_budget_s * 1e9) - uplink_ns) / 1e9
         deadline = (
-            d.tx_unix_ns + uplink_budget_ns(v.slo - res, c["bitrate_bps"])
+            d.tx_unix_ns + uplink_ns
             if d.flags & 8
             and u.clock_uncertainty_ns is not None
             and u.clock_uncertainty_ns <= self.cfg.max_clock_uncertainty_ns
@@ -2251,7 +2257,9 @@ class Engine:
                     f.network_s = f.config["bitrate_bps"] / 1e6 * u.network.mu
                 else:
                     f.network_s = 0.0
-                f.deadline_ns = f.complete_ns + round((v.slo - f.network_s) * 1e9)
+                f.deadline_ns = f.complete_ns + round(
+                    (v.slo - f.network_s - f.downlink_reserve_s) * 1e9
+                )
             self.flush_progress((v.vid, d.frame_id))
             del v.radio_frames[d.frame_id]
 
@@ -2316,7 +2324,8 @@ class Engine:
             if self.collection_mode
             else self.priority.propose(
                 v.slo,
-                f.network_s,
+                # Use the same total network allowance as the MEC deadline.
+                f.network_s + f.downlink_reserve_s,
                 waiting,
                 self.queue_history.value,
                 self.processing(f.config["id"]),
@@ -2346,6 +2355,7 @@ class Engine:
             decision_end_monotonic_ns=decision_end,
             decision_latency_ns=decision_end - decision_start,
             network_s=f.network_s,
+            downlink_reserve_s=f.downlink_reserve_s,
             waiting_s=waiting,
         )
         if f.priority is None:
