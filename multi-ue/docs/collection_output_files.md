@@ -69,6 +69,7 @@ The exporter recognizes these MEC event types:
 | Event type | Export destination and purpose |
 | --- | --- |
 | `descriptor` | `descriptors`; supplies received frame metadata, encoded size/type, and available transmission/arrival timing for joins. |
+| `send_attempt` for `frame_result` | `result_sends`; retains the earliest successful send-event timestamp and that same event's `stage_times.websocket_send_end_ns`. Supplies frame selection and the residence endpoint. |
 | `mec_resources` | `mec_resources`; supplies worker, stream, and CPU and GPU resource measurements. |
 | `packet_loss` | `media_events`; receiver diagnostic for a missing RTP packet. |
 | `media_error` | `media_events`; receiver or decoding diagnostic. |
@@ -184,7 +185,7 @@ of its tables or views, not independently calculated results. All are written by
 | `dataset.sqlite3` | Combined tables and views listed in the next section. Contains selected frame measurements, supporting evidence, and scenario/video metadata. | Campaign `scenarios.jsonl` and `state.sqlite3`; MEC `jobs.jsonl` and `events.jsonl`; EdgeRIC `events.jsonl`; optional UE `events.jsonl`. |
 | `scenarios.csv` | One row per scenario in the manifest, including configuration, checkpoint status, attempt information, and serialized manifest/runner evidence. Can include pending or failed scenario metadata; this does not admit their measurements. | Campaign `scenarios.jsonl` plus `state.sqlite3`. |
 | `videos.csv` | One video/session row from accepted-attempt runner evidence. Includes UE alias, application/candidate, source assignment, terminal state, full-attempt outcome counts, sent/received counts, and count-validation flag. | Campaign `state.sqlite3` evidence, populated from MEC status; assignment fields from campaign `scenarios.jsonl`. |
-| `frames.csv` | One retained frame row, containing identity, outcome/reason, configuration, processing timestamps/durations, earliest successful MEC send timestamp, optional UE transmission/receipt measurements, and radio join information. | MEC `jobs.jsonl`, descriptor events and `send_attempt` events; optional UE `transmitted`/`result_receipt` events; EdgeRIC radio reports for radio joins; campaign manifest/checkpoint for assignment and attempt context. |
+| `frames.csv` | One retained frame row, containing identity, outcome/reason, configuration, original timing fields, nine residence spans and their measured/reconstructed boundaries, successful MEC send timestamps, optional UE measurements, and radio join information. | MEC `jobs.jsonl`, descriptor events and `send_attempt` events; optional UE `transmitted`/`result_receipt` events; EdgeRIC radio reports for radio joins; campaign manifest/checkpoint for assignment and attempt context. |
 | `frame_ran_features.csv` | One row per retained frame and associated radio measurement interval. Repeats frame/scenario fields and adds radio measurements and overlap duration. One frame can have several rows, or none if no interval matches. | `frames` plus `scenarios`, `frame_ran_windows`, and `ran_windows` in the generated database. Original measurements come from MEC/UE frame evidence and EdgeRIC `radio_report` events. |
 | `frame_mec_features.csv` | One row per retained frame and associated MEC resource interval. Repeats frame/scenario fields and adds resource measurements and overlap duration. One frame can have several rows, or none if no interval matches. | `frames` plus `scenarios`, `frame_mec_windows`, and `mec_resources`. Resource measurements come from MEC `mec_resources` events. |
 | `ran_windows.csv` | One UE's radio measurements for one report interval, retained if linked to a selected frame. Includes association validity, scheduler/radio measurements, traffic counters, and nested evidence. | EdgeRIC `events.jsonl`, specifically each UE entry in a `radio_report`. Selection depends on frame-to-window links. |
@@ -207,6 +208,90 @@ failures remain failures after filtering; `--strict` exits unsuccessfully if
 validation fails. Excluding an untimestamped frame is reported separately and
 does not by itself fail validation.
 
+## Nine-span MEC residence accounting
+
+`frames.csv`, the SQLite `frames` table, and both frame-feature views/CSVs include
+the following nine duration columns. Durations use seconds; timestamps use MEC
+monotonic nanoseconds. The implementation is in
+[frame_residence.py](../tools/frame_residence.py).
+
+Define these measured boundaries, all available as ordinary frame columns:
+
+| Symbol | Column | Source |
+| --- | --- | --- |
+| A | `first_packet_monotonic_ns` | MEC job stage times; first accepted RTP packet. |
+| B | `complete_reception_monotonic_ns` | MEC job stage times; full encoded frame received. |
+| D | `decoded_monotonic_ns` | MEC job stage times; decoded RGB available in shared memory. |
+| O | `gpu_completion_observed_ns` | MEC job stage times; CPU observer detects final CUDA completion. |
+| H | `engine_result_polled_ns` | MEC job stage times; engine retrieves the worker result. |
+| R | `result_ready_monotonic_ns` | MEC job stage times; frame outcome resolved before serialization. |
+| S | `websocket_send_end_ns` | `stage_times` of the earliest successful matching result-send event; WebSocket send returns. |
+
+The original measured durations `cuda_pipeline_s`, `preprocess_s`, `inference_s`,
+and `tracker_s` are also ordinary frame columns. The last is only required for
+tracking. Estimated boundaries are exported under explicit `est` names:
+
+```text
+preprocess_start_est_monotonic_ns = O - round(cuda_pipeline_s * 1e9)       # P*
+inference_start_est_monotonic_ns  = P* + round(preprocess_s * 1e9)         # I*
+inference_end_est_monotonic_ns    = I* + round(inference_s * 1e9)          # E*
+tracker_start_est_monotonic_ns   = R - round(tracker_s * 1e9)             # T*
+```
+
+Offsets are rounded to the nearest integer nanosecond **before** addition to or
+subtraction from host timestamps. Absolute timestamps remain integers, avoiding
+floating-point precision loss at long host uptimes. Original duration values
+remain unchanged in their source columns and `stage_times_json`; span durations
+can differ from those values by sub-nanosecond rounding.
+
+| Number | Duration column | Boundaries |
+| --- | --- | --- |
+| 1 | `mec_span_1_reception_s` | A → B |
+| 2 | `mec_span_2_decode_s` | B → D |
+| 3 | `mec_span_3_queue_handoff_est_s` | D → P* |
+| 4 | `mec_span_4_preprocess_s` | P* → I* |
+| 5 | `mec_span_5_inference_s` | I* → E* |
+| 6 | `mec_span_6_postprocess_handoff_est_s` | E* → R for detection/segmentation; E* → H for tracking |
+| 7 | `mec_span_7_reorder_overhead_est_s` | H → T*, tracking only |
+| 8 | `mec_span_8_tracking_s` | T* → R, tracking only |
+| 9 | `mec_span_9_result_preparation_send_s` | R → S |
+
+`mec_postprocess_end_monotonic_ns` explicitly records span 6's endpoint (R or H).
+For detection and segmentation, spans 7 and 8 are zero because they do not apply;
+`tracker_start_est_monotonic_ns` is NULL. Missing measurements for required stages
+produce NULL durations, exported as empty CSV cells, rather than fabricated zeros.
+Failed frames retain whatever measurements are available, including reception,
+result preparation and total residence when their endpoints exist.
+
+These are disjoint **accounting** spans, not directly observed GPU execution
+boundaries. Anchoring the CUDA timeline to its CPU completion observation assigns
+completion-observation delay to span 3. Span 6 includes output/readback work,
+completion-thread waiting, CPU formatting and worker result handoff. The tracking
+residual in span 7 includes engine overhead; it deliberately does not reuse
+`reorder_wait_s`, whose earlier engine-loop anchor can overlap worker processing.
+`tracker_s` includes thread dispatch/resumption. Span 9 includes serialization,
+outgoing-message queueing and sending. It is broader than `result_prepare_s`.
+Original `postprocess_s`, `processing_s`, `result_prepare_s` and all job JSON fields
+retain their original meanings.
+
+`mec_residence_s` is `(S - A) / 1e9`. `mec_span_balance_ns` is the sum of the nine
+integer-nanosecond spans minus `(S - A)`; it is zero for a complete partition and
+NULL when any required span is unavailable. Negative spans are preserved and
+flagged, never clamped. A zero balance alone does not establish valid ordering.
+`mec_timing_status` distinguishes `complete`, `partial` (missing evidence), and
+`invalid` (bad measurements/order); `mec_timing_issues_json` lists the causes.
+Timing status describes accounting completeness, independently of frame outcome,
+and does not change frame inclusion or full-attempt validation.
+
+`validation.json` records `mec_residence_rule` as
+`mec-nine-spans-observed-gpu-end-v1` and `mec_timing_status_counts` for retained
+frames. The existing selection cutoff still uses `mec_send_monotonic_ns`, the
+send-event logging time. Residence uses the earlier WebSocket-return timestamp
+from that same event; it never substitutes the log timestamp or borrows a later
+replay's endpoint if the earliest event lacks it. Neither timestamp proves UE
+receipt. Resource-window joins retain their first-packet-to-result-ready bounds;
+adding the residence columns does not extend those telemetry joins to S.
+
 ## Tables and views inside `dataset.sqlite3`
 
 | Table/view | What one row represents | Origin |
@@ -215,7 +300,7 @@ does not by itself fail validation.
 | `videos` | One accepted-attempt video/session with full-attempt counts. | Runner evidence plus manifest assignment; also exported as CSV. |
 | `frames` | One selected terminal frame result with joined measurements. | MEC jobs plus supporting inputs; also exported as CSV. |
 | `descriptors` | Received metadata for one selected frame. | MEC `descriptor` event. SQLite-only. |
-| `result_sends` | Earliest successful MEC send timestamp for one selected result in its campaign/scenario/attempt. | MEC `send_attempt` events for `frame_result`, matched by `result_id`. SQLite-only; its timestamp is also included in `frames`. |
+| `result_sends` | Earliest successful MEC send-event timestamp and its WebSocket-return timestamp for one selected result in its campaign/scenario/attempt. | MEC `send_attempt` events for `frame_result`, matched by `result_id`. SQLite-only; both timestamps are also included in `frames`. |
 | `ue_transmissions` | UE transmission evidence for one selected frame. | UE `transmitted` event. SQLite-only. |
 | `ue_receipts` | UE receipt evidence for one selected frame result. | UE `result_receipt` event. SQLite-only. |
 | `ran_windows` | One UE's radio measurements for an interval. | EdgeRIC `radio_report`; also exported as CSV. |

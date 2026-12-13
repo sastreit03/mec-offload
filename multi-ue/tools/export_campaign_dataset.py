@@ -20,6 +20,7 @@ from campaign_selection import (
     ARRIVAL_START_NS, ARRIVAL_END_NS, SEND_CUTOFF_NS, SELECTION_RULE,
     selection_reason, send_evidence,
 )
+from frame_residence import RESIDENCE_COLUMNS, RESIDENCE_RULE, residence_fields
 
 CONTEXT = ("campaign_id", "scenario_id", "attempt_id")
 
@@ -88,7 +89,7 @@ def create_database(path):
             candidate.unlink()
     db = sqlite3.connect(path)
     db.executescript(
-        """
+        f"""
         PRAGMA journal_mode=WAL;
         PRAGMA synchronous=NORMAL;
         CREATE TABLE scenarios (
@@ -118,7 +119,7 @@ def create_database(path):
           PRIMARY KEY (campaign_id,scenario_id,attempt_id,video_id,frame_id));
         CREATE TABLE result_sends (
           campaign_id TEXT, scenario_id TEXT, attempt_id TEXT, result_id TEXT,
-          mec_send_monotonic_ns INTEGER,
+          mec_send_monotonic_ns INTEGER, websocket_send_end_ns INTEGER,
           PRIMARY KEY (campaign_id,scenario_id,attempt_id,result_id));
         CREATE TABLE ue_transmissions (
           campaign_id TEXT, scenario_id TEXT, attempt_id TEXT, ue_alias TEXT,
@@ -171,6 +172,7 @@ def create_database(path):
           last_packet_reception_monotonic_ns INTEGER, last_packet_reception_unix_ns INTEGER,
           stage_times_json TEXT, job_json TEXT,
           result_id TEXT, mec_send_monotonic_ns INTEGER,
+          {', '.join(f'{name} {kind}' for name, kind in RESIDENCE_COLUMNS.items())},
           PRIMARY KEY (campaign_id,scenario_id,attempt_id,video_id,frame_id));
         CREATE INDEX frame_send_lookup ON frames(campaign_id,scenario_id,attempt_id,result_id);
         CREATE TABLE frame_ran_windows (
@@ -184,6 +186,8 @@ def create_database(path):
           PRIMARY KEY (campaign_id,scenario_id,attempt_id,video_id,frame_id,mec_resource_id));
         CREATE INDEX ran_lookup ON ran_windows(
           campaign_id,scenario_id,attempt_id,ue_id,window_start_unix_ns,window_end_unix_ns);
+        CREATE INDEX mec_resource_lookup ON mec_resources(
+          campaign_id,scenario_id,attempt_id,snapshot_monotonic_ns);
         CREATE INDEX frame_scenario ON frames(scenario_id,attempt_id,ue_alias,frame_id);
         CREATE VIEW frame_ran_features AS
           SELECT f.*, s.ue_set AS scenario_ue_set,
@@ -327,10 +331,13 @@ def ingest_mec_events(db, paths, selected=None):
         if send is not None:
             rid, timestamp = send
             db.execute(
-                "INSERT INTO result_sends VALUES (?,?,?,?,?) "
+                "INSERT INTO result_sends VALUES (?,?,?,?,?,?) "
                 "ON CONFLICT(campaign_id,scenario_id,attempt_id,result_id) DO UPDATE SET "
-                "mec_send_monotonic_ns=min(mec_send_monotonic_ns,excluded.mec_send_monotonic_ns)",
-                (c, sid, aid, rid, timestamp),
+                "mec_send_monotonic_ns=excluded.mec_send_monotonic_ns, "
+                "websocket_send_end_ns=excluded.websocket_send_end_ns "
+                "WHERE excluded.mec_send_monotonic_ns<result_sends.mec_send_monotonic_ns",
+                (c, sid, aid, rid, timestamp,
+                 (event.get("stage_times") or {}).get("websocket_send_end_ns")),
             )
             sends += 1
         elif kind == "descriptor" and event.get("frame_id") is not None:
@@ -559,10 +566,12 @@ def ingest_jobs(db, paths, scenarios, states, video_map, assignments):
             arrival = None
         scenario = scenarios[sid]
         send = db.execute(
-            "SELECT mec_send_monotonic_ns FROM result_sends WHERE campaign_id=? "
+            "SELECT mec_send_monotonic_ns,websocket_send_end_ns FROM result_sends WHERE campaign_id=? "
             "AND scenario_id=? AND attempt_id=? AND result_id=?",
             (c, sid, aid, job.get("result_id")),
         ).fetchone()
+        residence = residence_fields(job.get("application"), stage,
+                                     send[1] if send else None, send[0] if send else None)
         row = (
             c, sid, aid, scenario["execution_index"], alias, uid,
             ue_kind(alias), vid, fid, job.get("application"),
@@ -584,6 +593,7 @@ def ingest_jobs(db, paths, scenarios, states, video_map, assignments):
             stage.get("last_packet_reception_unix_ns"),
             flat_json(stage), flat_json(job),
             job.get("result_id"), send[0] if send else None,
+            *(residence[name] for name in RESIDENCE_COLUMNS),
         )
         try:
             db.execute(
@@ -747,6 +757,10 @@ def frame_summary(db):
         "mec_joined_frames": mec_joined,
         "mec_join_fraction": mec_joined / frame_count if frame_count else None,
         "ran_join_basis": join_basis,
+        "mec_residence_rule": RESIDENCE_RULE,
+        "mec_timing_status_counts": dict(db.execute(
+            "SELECT coalesce(mec_timing_status,'unavailable'),count(*) FROM frames GROUP BY 1"
+        ).fetchall()),
     }
 
 
