@@ -196,8 +196,9 @@ Exporter validation uses terminal outcome totals from accepted attempt evidence,
 not the manifest's historical fixed frame count; sent/received counts appear in
 `videos.csv`. Source files must contain enough frames after the assigned start
 position for eight seconds plus stop-command delay. Existing 150-frame segment
-validation alone does not establish that. Export selects the middle five seconds
-of each accepted attempt using MEC first-packet arrival time, as described below.
+validation alone does not establish that. Export selects frames arriving in the
+middle five seconds of each accepted attempt whose results the MEC sends by
+seven seconds, as described below.
 
 The arm payload also carries the complete per-UE assignment. Each UE registers
 a stable alias (`pixel1` through `pixel3`, or `linux1`), resolves the exact
@@ -301,9 +302,12 @@ utilization does not measure individual CUDA-stream or kernel residency.
 
 Frame rows are selected from `[2 s, 7 s)` relative to the accepted attempt's
 `release.start_monotonic_ns`, using `first_packet_monotonic_ns` from the same MEC
-clock. Exactly 2 seconds is included and exactly 7 seconds is excluded. Selected
-frames retain their outcomes and complete processing measurements, even when
-processing finishes later. Timestamped failed frames remain eligible. Frames
+clock. Exactly 2 seconds is included and exactly 7 seconds is excluded. The
+earliest successful MEC result send must also occur at or before 7 seconds,
+matched by `result_id` within the same campaign/scenario/attempt. Missing sends
+are counted as `missing_send_evidence`; later sends as `sent_after_cutoff`.
+Selected frames retain their outcomes and later UE receipts. Failed results
+remain eligible when both timing conditions are met. Frames
 without a usable arrival timestamp are excluded and counted as `unknown_window`
 in `validation.json`; loss rates calculated only from the exported frames can
 therefore understate total loss. Exclusions are reported per attempt and overall.
@@ -314,7 +318,7 @@ Full-attempt terminal counts are validated before filtering. Scenario/video
 metadata and sent/received counts still describe the full eight-second attempt;
 `full_attempt_frame_rows` and ingestion `counts` also describe the unfiltered
 evidence. `frame_rows`, join statistics, and `collection_window` describe the
-filtered dataset. Unrelated descriptors, UE transmissions/receipts, and telemetry
+filtered dataset. Unrelated descriptors, sends, UE transmissions/receipts, and telemetry
 are removed. Measurement intervals linked to retained frames keep their original
 bounds even if they cross the selection boundary. Media events are restricted to
 the same elapsed-time window. Raw source logs are never modified.

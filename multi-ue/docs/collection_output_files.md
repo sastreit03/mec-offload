@@ -150,16 +150,28 @@ The exporter writes to `--output`. Selection follows these rules:
    less than seven seconds after that start: **[2 s, 7 s)**.
 5. Exclude frames without usable arrival timestamps and count them as
    `unknown_window`. They cannot be reliably placed in the five-second interval.
-6. Keep selected frames' outcomes and later processing/receipt measurements even
-   when those measurements occur after seven seconds. Failed frames with eligible
-   arrival timestamps remain included.
-7. Remove unrelated descriptors, UE evidence, and measurement-interval links.
+6. Match the job's `result_id` to successful MEC `send_attempt` events with
+   `message_type=frame_result` in the same campaign/scenario/attempt. Use the
+   earliest `monotonic_ns`, including when replay events occur out of order.
+   Require that send to be **at or before seven seconds** after release. Exclude
+   missing sends as `missing_send_evidence` and later sends as `sent_after_cutoff`.
+   `result_ready_monotonic_ns` is not evidence of a successful send.
+7. Preserve selected outcomes and UE receipt measurements, including receipts
+   after seven seconds. Failed outcomes remain eligible; selection does not
+   require successful processing or UE delivery. Selected frames missing UE
+   receipts count as SLO failures in evaluation.
+8. Remove unrelated descriptors, sends, UE evidence, and measurement-interval links.
    Retain measurement intervals needed by selected frames without changing their
    original bounds. Filter `media_events` by each event's own MEC monotonic time.
 
 Missing-frame exclusions can make loss rates calculated only from exported frame
 rows understate total loss. Full-attempt totals remain available in metadata.
 An accepted attempt without a usable MEC start timestamp cannot be exported.
+The shared rule is `mec-arrival-[2,7)-send-by-7-v1`, also used by
+`campaign_analyze.py` and campaign evaluations in `evaluate_ue.py`. The export's
+`validation.json` records this rule, the inclusive send cutoff, and exclusion
+counts under `collection_window`. `frames` and its CSV/feature views include
+`result_id` and `mec_send_monotonic_ns` so the send selection can be audited.
 
 ## Final output files and their sources
 
@@ -172,7 +184,7 @@ of its tables or views, not independently calculated results. All are written by
 | `dataset.sqlite3` | Combined tables and views listed in the next section. Contains selected frame measurements, supporting evidence, and scenario/video metadata. | Campaign `scenarios.jsonl` and `state.sqlite3`; MEC `jobs.jsonl` and `events.jsonl`; EdgeRIC `events.jsonl`; optional UE `events.jsonl`. |
 | `scenarios.csv` | One row per scenario in the manifest, including configuration, checkpoint status, attempt information, and serialized manifest/runner evidence. Can include pending or failed scenario metadata; this does not admit their measurements. | Campaign `scenarios.jsonl` plus `state.sqlite3`. |
 | `videos.csv` | One video/session row from accepted-attempt runner evidence. Includes UE alias, application/candidate, source assignment, terminal state, full-attempt outcome counts, sent/received counts, and count-validation flag. | Campaign `state.sqlite3` evidence, populated from MEC status; assignment fields from campaign `scenarios.jsonl`. |
-| `frames.csv` | One retained frame row, containing identity, outcome/reason, configuration, processing timestamps/durations, optional UE transmission/receipt measurements, and radio join information. | MEC `jobs.jsonl` and descriptor events; optional UE `transmitted`/`result_receipt` events; EdgeRIC radio reports for radio joins; campaign manifest/checkpoint for assignment and attempt context. |
+| `frames.csv` | One retained frame row, containing identity, outcome/reason, configuration, processing timestamps/durations, earliest successful MEC send timestamp, optional UE transmission/receipt measurements, and radio join information. | MEC `jobs.jsonl`, descriptor events and `send_attempt` events; optional UE `transmitted`/`result_receipt` events; EdgeRIC radio reports for radio joins; campaign manifest/checkpoint for assignment and attempt context. |
 | `frame_ran_features.csv` | One row per retained frame and associated radio measurement interval. Repeats frame/scenario fields and adds radio measurements and overlap duration. One frame can have several rows, or none if no interval matches. | `frames` plus `scenarios`, `frame_ran_windows`, and `ran_windows` in the generated database. Original measurements come from MEC/UE frame evidence and EdgeRIC `radio_report` events. |
 | `frame_mec_features.csv` | One row per retained frame and associated MEC resource interval. Repeats frame/scenario fields and adds resource measurements and overlap duration. One frame can have several rows, or none if no interval matches. | `frames` plus `scenarios`, `frame_mec_windows`, and `mec_resources`. Resource measurements come from MEC `mec_resources` events. |
 | `ran_windows.csv` | One UE's radio measurements for one report interval, retained if linked to a selected frame. Includes association validity, scheduler/radio measurements, traffic counters, and nested evidence. | EdgeRIC `events.jsonl`, specifically each UE entry in a `radio_report`. Selection depends on frame-to-window links. |
@@ -203,6 +215,7 @@ does not by itself fail validation.
 | `videos` | One accepted-attempt video/session with full-attempt counts. | Runner evidence plus manifest assignment; also exported as CSV. |
 | `frames` | One selected terminal frame result with joined measurements. | MEC jobs plus supporting inputs; also exported as CSV. |
 | `descriptors` | Received metadata for one selected frame. | MEC `descriptor` event. SQLite-only. |
+| `result_sends` | Earliest successful MEC send timestamp for one selected result in its campaign/scenario/attempt. | MEC `send_attempt` events for `frame_result`, matched by `result_id`. SQLite-only; its timestamp is also included in `frames`. |
 | `ue_transmissions` | UE transmission evidence for one selected frame. | UE `transmitted` event. SQLite-only. |
 | `ue_receipts` | UE receipt evidence for one selected frame result. | UE `result_receipt` event. SQLite-only. |
 | `ran_windows` | One UE's radio measurements for an interval. | EdgeRIC `radio_report`; also exported as CSV. |

@@ -15,6 +15,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean, median
 
+from campaign_selection import SELECTION_RULE, selection_reason, send_evidence
+
 STAGE_SECONDS = {
     'mec_decode': 'decode_s',
     'mec_worker_process_transfer': 'worker_process_transfer_s',
@@ -77,7 +79,6 @@ STAGE_INTERVALS.update({
 })
 STAGES = [*STAGE_SECONDS, 'mec_cuda_event', *STAGE_INTERVALS]
 SIGNED_STAGES = {'mec_stream_waiting_est'}
-SELECTION_RULE = 'mec-arrival-[2,7)-send-by-7-v1'
 
 
 def read_jsonl(path):
@@ -225,11 +226,10 @@ def analyze(campaign_dir, slo_ms=150.0):
     for event in selected(diag / 'mec/events.jsonl'):
         if event.get('type') == 'result_persisted':
             late.setdefault((event['scenario_id'], event['attempt_id'], event.get('result_id')), {}).update(event.get('stage_times') or {})
-        if event.get('type') != 'send_attempt' or event.get('message_type') != 'frame_result':
+        send = send_evidence(event)
+        if send is None:
             continue
-        rid, timestamp = event.get('result_id'), event.get('monotonic_ns')
-        if not isinstance(rid, str) or not rid or type(timestamp) is not int or timestamp < 0:
-            raise ValueError('Frame-result send event lacks valid result_id/monotonic_ns')
+        rid, timestamp = send
         key = (event['scenario_id'], event['attempt_id'], rid)
         if key in sends:
             duplicates['send_attempt'] += 1
@@ -277,26 +277,17 @@ def analyze(campaign_dir, slo_ms=150.0):
         for key in sorted(keys_by_attempt[context]):
             job = jobs.get(key, {}); stage = job.get('stage_times') or {}
             arrival = stage.get('first_packet_monotonic_ns')
-            if type(arrival) is not int or arrival < 0:
-                counts['unknown_window'] += 1
-                continue
-            if not start + 2 * 10**9 <= arrival < start + 7 * 10**9:
-                counts['outside_window'] += 1
-                continue
-            counts['arrival_window'] += 1
             rid = job.get('result_id')
-            if not isinstance(rid, str) or not rid:
-                raise ValueError(f'{key}: MEC job lacks result_id required for send matching')
             sent = sends.get((sid, aid, rid))
-            if sent is None:
-                counts['missing_send_evidence'] += 1
+            try:
+                reason = selection_reason(start, arrival, rid, sent)
+            except ValueError as error:
+                raise ValueError(f'{key}: {error}') from error
+            if reason not in ('unknown_window', 'outside_window'):
+                counts['arrival_window'] += 1
+            counts[reason] += 1
+            if reason != 'selected':
                 continue
-            if sent < arrival:
-                raise ValueError(f'{key}: result send precedes first packet arrival')
-            if sent > start + 7 * 10**9:
-                counts['sent_after_cutoff'] += 1
-                continue
-            counts['selected'] += 1
             tx, receipt = txs.get(key), receipts.get(key)
             video = video_map.get(key[:3], {})
             alias = video.get('ue_alias', event_aliases.get(key))

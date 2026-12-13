@@ -235,3 +235,106 @@ def test_negative_duration_is_still_rejected():
     from campaign_analyze import stats
     with pytest.raises(ValueError):
         stats([-.001])
+
+
+def test_analyzer_exporter_and_evaluator_select_the_same_frames(campaign):
+    import csv
+    import export_campaign_dataset as export
+    from evaluate_ue import evaluate
+
+    path = campaign / 'diagnostics/mec/events.jsonl'
+    sends = [json.loads(line) for line in path.read_text().splitlines()]
+    extra = []
+    for event in sends:
+        if event['result_id'] == 's1-pixel1-1':
+            event['monotonic_ns'] = 17_000_000_001  # One ns too late.
+        elif event['result_id'] == 's1-pixel2-1':
+            # Neither a different campaign nor a rejected attempt can rescue it.
+            extra.append(dict(event, attempt_id='bad'))
+            event['campaign_id'] = 'other'
+        elif event['result_id'] == 's2-linux1-1':
+            extra.append(dict(event))  # Earliest successful send appears last.
+            event['monotonic_ns'] = 18_000_000_000
+    jsonl(path, sends + extra)
+    job_path = campaign / 'diagnostics/mec/jobs.jsonl'
+    jobs = [json.loads(line) for line in job_path.read_text().splitlines()]
+    for job in jobs:
+        if job['frame_id'] == 1:
+            # Being ready before the cutoff must not rescue a missing/late send.
+            job['stage_times']['result_ready_monotonic_ns'] = 16_500_000_000
+    eligible = next(j for j in jobs if j['scenario_id'] == 's0' and
+                    j['frame_id'] == 1 and j['attempt_id'] == 'a0')
+    jobs.extend([dict(eligible, campaign_id='other'),
+                 dict(eligible, scenario_id='pending', attempt_id='unaccepted')])
+    jsonl(job_path, jobs)
+    ue_path = campaign / 'diagnostics/pixel/pixel1/events.jsonl'
+    ue = [json.loads(line) for line in ue_path.read_text().splitlines()]
+    for event in ue:
+        if event['scenario_id'] == 's0' and event['frame_id'] == 1:
+            if event['type'] == 'transmitted':
+                event['tx_mono_ns'] = 17_000_000_000
+            elif event['type'] == 'result_receipt':
+                event['receipt_mono_ns'] += 16_000_000_000
+    jsonl(ue_path, reversed(ue))  # Late UE receipt and reversed replay order.
+
+    raw = {p: p.read_bytes() for p in (campaign / 'diagnostics').rglob('*.jsonl')}
+    analyzed = analyze(campaign)
+    assert analyzed['window_counts']['selected'] == 8
+    assert analyzed['window_counts']['sent_after_cutoff'] == 1
+    assert analyzed['window_counts']['missing_send_evidence'] == 1
+    with (campaign / 'diagnostics/results/frames.csv').open() as stream:
+        rows = list(csv.DictReader(stream))
+    expected = {(r['scenario_id'], r['attempt_id'], r['video_id'], int(r['frame_id'])) for r in rows}
+
+    scenarios = {s['scenario_id']: dict(s, execution_index=i) for i, s in enumerate(
+        json.loads(line) for line in (campaign / 'scenarios.jsonl').read_text().splitlines())}
+    with sqlite3.connect(campaign / 'state.sqlite3') as checkpoint:
+        states = {sid: (status, 1, aid, None, None, None, ev)
+                  for sid, status, aid, ev in checkpoint.execute('SELECT * FROM scenarios')}
+    db = export.create_database(campaign / 'dataset.sqlite3')
+    export.ingest_mec_events(db, [path], export.selected_attempts(states))
+    export.ingest_jobs(db, [campaign / 'diagnostics/mec/jobs.jsonl'], scenarios, states, {}, {})
+    window = export.select_export_window(db, states)
+    actual = set(db.execute('SELECT scenario_id,attempt_id,video_id,frame_id FROM frames'))
+    assert actual == expected
+    assert window['exported'] == len(expected)
+    for reason in ('arrival_window', 'outside_window', 'unknown_window',
+                   'missing_send_evidence', 'sent_after_cutoff'):
+        assert window[reason] == analyzed['window_counts'].get(reason, 0)
+    assert db.execute('SELECT count(*) FROM result_sends').fetchone()[0] == len(expected)
+    db.close()
+
+    for alias in ('pixel1', 'pixel2', 'linux1'):
+        family = 'orin' if alias == 'linux1' else 'pixel'
+        result = evaluate(campaign / f'diagnostics/{family}/{alias}/events.jsonl')
+        subset = [r for r in rows if r['ue_alias'] == alias]
+        assert result['selection_rule'] == analyzed['selection_rule']
+        assert result['transmitted_frames'] == len(subset)
+        assert result['missing_results'] == sum(r['result_received'] == 'False' for r in subset)
+        assert result['slo_success_frames'] == sum(r['slo_success'] == 'True' for r in subset)
+        if result['received_results']:
+            assert result['received_latency_ms']['p50'] == 100
+    assert all(p.read_bytes() == original for p, original in raw.items())
+
+
+def test_evaluator_requires_campaign_evidence_and_selected_transmissions(campaign, tmp_path):
+    from evaluate_ue import evaluate
+    original = campaign / 'diagnostics/pixel/pixel1/events.jsonl'
+    records = [json.loads(line) for line in original.read_text().splitlines()]
+    # Explicit campaign paths work for logs copied outside the campaign layout.
+    # Use a sibling outside the fixture's auto-discovery tree.
+    detached = tmp_path.parent / f'{tmp_path.name}-detached.jsonl'
+    try:
+        jsonl(detached, records)
+        with pytest.raises(ValueError, match='supply --campaign-dir'):
+            evaluate(detached)
+        assert evaluate(detached, campaign)['transmitted_frames'] == 6
+    finally:
+        detached.unlink()
+    jsonl(original, [r for r in records if not (r['scenario_id'] == 's0' and
+                                               r['frame_id'] == 1 and r['type'] == 'transmitted')])
+    with pytest.raises(ValueError, match='missing UE transmission'):
+        evaluate(original)
+    (campaign / 'diagnostics/mec/events.jsonl').unlink()
+    with pytest.raises(FileNotFoundError):
+        evaluate(original)

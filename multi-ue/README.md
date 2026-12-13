@@ -90,6 +90,8 @@ Association is a serialized experimental traffic-signature procedure, not a cryp
 
 ## End and evaluate
 
-End the video, allow drain plus the five-second missing-result reconciliation period, and preserve all UE/MEC/EdgeRIC logs and gNB traces. `tools/evaluate_ue.py UE_EVENTS.jsonl` uses **every transmitted frame** as the denominator. A later result cannot turn a missed 150-ms deadline into success. Local result serialization/send is not proof of UE delivery.
+End the video, allow drain plus the five-second missing-result reconciliation period, and preserve all UE/MEC/EdgeRIC logs and gNB traces. For campaign logs, `tools/evaluate_ue.py UE_EVENTS.jsonl --campaign-dir CAMPAIGN_DIR` uses the same inclusion rule as `campaign_analyze.py` and `export_campaign_dataset.py`: accepted valid attempts, first MEC RTP packet in **[2, 7) seconds**, and earliest successful MEC result send **at or before 7 seconds**, relative to the attempt's MEC release. It auto-detects the campaign directory for logs inside it; `--mec-root PATH` overrides the default `CAMPAIGN_DIR/diagnostics/mec`. Detached campaign logs require `--campaign-dir`. Standalone logs without campaign context continue to use every transmitted frame, excluding warmup.
+
+Selected frames missing UE receipts count as SLO failures. UE receipts after seven seconds remain eligible when their MEC send met the cutoff; the 150-ms SLO is still measured from UE transmission to receipt. A later result cannot turn a missed 150-ms deadline into success. Local result serialization/send is not proof of UE delivery.
 
 Stop the new containers with `scripts/containers.sh stop-mec` and `stop-edgeric`; the scripts do not stop the existing core/gNB. Then use `scripts/containers.sh stop-mps` after the MEC has exited. SIGTERM/Ctrl+C attempts a final snapshot; hard kills cannot guarantee log flushing.

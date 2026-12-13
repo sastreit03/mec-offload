@@ -26,7 +26,7 @@ def test_warmup_is_excluded_at_every_ingestion_boundary(tmp_path):
             dict(context, type="transmitted", frame_id=0),
             dict(context, type="result_receipt", frame_id=0, latency_ns=10**15),
         ])
-        assert export.ingest_mec_events(db, [path]) == dict(descriptors=0, mec_resources=0, media_events=0)
+        assert export.ingest_mec_events(db, [path]) == dict(descriptors=0, mec_resources=0, media_events=0, send_attempts=0)
         assert export.ingest_ran(db, [path]) == 0
         assert not export.ingest_ue(db, [f"linux1={path}"])
         export.ingest_jobs(db, [path], {sid: {}}, {sid: ("valid", 1, "a")}, {}, {})
@@ -191,12 +191,16 @@ def test_timed_attempt_export_uses_evidence_totals_and_preserves_counts(tmp_path
                         for attempt in ("bad", "good")])
     export.ingest_mec_events(db, [events], export.selected_attempts(states))
     assert db.execute("SELECT attempt_id FROM descriptors").fetchall() == [("good",)]
+    with events.open("a") as stream:
+        stream.write(json.dumps(dict(campaign_id="c", scenario_id="s", attempt_id="good",
+                                     type="send_attempt", message_type="frame_result",
+                                     result_id="r0", monotonic_ns=17_000_000_000)) + "\n")
     db.close()
     # Exercise the actual CLI order: full-attempt validation, selection, SQLite,
     # CSV, and report output. Invalid attempts never enter the selection counts.
     jobs = tmp_path / "jobs.jsonl"
     records = [dict(campaign_id="c", scenario_id="s", attempt_id=attempt,
-                    video_id="v", frame_id=fid, outcome="completed",
+                    video_id="v", frame_id=fid, result_id=f"r{fid}", outcome="completed",
                     stage_times=dict(first_packet_monotonic_ns=arrival))
                for attempt, fid, arrival in (("good", 0, 12_000_000_000),
                                              ("good", 1, 17_000_000_000),
@@ -215,11 +219,14 @@ def test_timed_attempt_export_uses_evidence_totals_and_preserves_counts(tmp_path
     assert report["full_attempt_frame_rows"] == 2
     assert report["frame_rows"] == 1
     assert report["collection_window"]["outside_window"] == 1
+    assert report["collection_window"]["selection_rule"] == "mec-arrival-[2,7)-send-by-7-v1"
     assert jobs.read_bytes() == original_jobs
     import csv
     with (output / "frames.csv").open() as stream:
         rows = list(csv.DictReader(stream))
     assert [(row["attempt_id"], row["frame_id"]) for row in rows] == [("good", "0")]
+    assert rows[0]["result_id"] == "r0"
+    assert rows[0]["mec_send_monotonic_ns"] == "17000000000"
     # A missing out-of-window job still fails full-attempt completeness.
     import pytest
     write_jsonl(jobs, records[:1])
@@ -244,10 +251,11 @@ def test_middle_five_seconds_preserves_outcomes_and_prunes_related_rows(tmp_path
     for fid, offset in enumerate(offsets):
         arrival = None if offset is None else start + offset
         db.execute("INSERT INTO frames (campaign_id,scenario_id,attempt_id,video_id,"
-                   "frame_id,ue_alias,first_packet_monotonic_ns,outcome,result_ready_monotonic_ns) "
-                   "VALUES (?,?,?,?,?,?,?,?,?)",
+                   "frame_id,ue_alias,first_packet_monotonic_ns,outcome,ue_receipt_mono_ns,"
+                   "result_id,mec_send_monotonic_ns) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                    ("c", "s", "a", "v", fid, "pixel1", arrival,
-                    "failed" if fid in (2, 4) else "completed", start + 8_000_000_000))
+                    "failed" if fid in (2, 4) else "completed", start + 8_000_000_000,
+                    f"r{fid}", start + 7_000_000_000))
         for table in ("descriptors", "ue_transmissions", "ue_receipts"):
             db.execute(f"INSERT INTO {table} (campaign_id,scenario_id,attempt_id,video_id,frame_id) "
                        "VALUES (?,?,?,?,?)", ("c", "s", "a", "v", fid))
@@ -267,7 +275,7 @@ def test_middle_five_seconds_preserves_outcomes_and_prunes_related_rows(tmp_path
     assert (window["start_s"], window["end_s"], window["end_exclusive"]) == (2, 7, True)
     assert (window["exported"], window["outside_window"], window["unknown_window"]) == (2, 2, 1)
     assert window["attempts"][0]["unknown_window"] == 1
-    assert db.execute("SELECT frame_id,outcome,result_ready_monotonic_ns FROM frames ORDER BY frame_id").fetchall() == [
+    assert db.execute("SELECT frame_id,outcome,ue_receipt_mono_ns FROM frames ORDER BY frame_id").fetchall() == [
         (1, "completed", start + 8_000_000_000), (2, "failed", start + 8_000_000_000)]
     for table in ("descriptors", "ue_transmissions", "ue_receipts", "frame_mec_windows"):
         assert db.execute(f"SELECT frame_id FROM {table} ORDER BY frame_id").fetchall() == [(1,), (2,)]
@@ -306,7 +314,7 @@ def test_ran_join_uses_full_reception_or_last_packet_endpoint(tmp_path):
     jobs = tmp_path / 'jobs.jsonl'
     write_jsonl(jobs, [dict(ctx, video_id='v', frame_id=fid, stage_times=stage)
                        for fid, stage in enumerate(stages)])
-    export.ingest_jobs(db, [jobs], {'s': dict(execution_index=0)},
+    export.ingest_jobs(db, [jobs], {'s': dict(campaign_id='c', execution_index=0)},
                        {'s': ('valid', 1, 'a')}, {('s', 'a', 'v'): ('pixel1', 'u')}, {})
     assert db.execute('SELECT frame_id,count(*),sum(overlap_ns) FROM frame_ran_windows '
                       'GROUP BY frame_id ORDER BY frame_id').fetchall() == [

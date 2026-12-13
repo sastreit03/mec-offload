@@ -1831,9 +1831,11 @@ Successful parsing is a transfer check, not a completeness audit. Analysis must
 verify accepted-attempt coverage and join UE transmissions/receipts with MEC
 jobs. Separate UE-set scenarios using the manifest, including two-Linux-UE runs. For the canonical
 collection window, select frames whose first MEC packet arrival is in `[2 s,
-7 s)` after the MEC scenario release, retaining later result receipts. Count
-unknown window membership and missing receipts explicitly. The exporter’s
-window rule is in [`export_campaign_dataset.py`](../tools/export_campaign_dataset.py).
+7 s)` after the MEC scenario release and whose earliest successful MEC result
+send is at or before `7 s`, retaining later UE result receipts. Count unknown
+window membership, missing/late sends, and missing receipts explicitly. The
+shared rule in [`campaign_selection.py`](../tools/campaign_selection.py) is used
+by the analyzer, exporter, and campaign evaluations in `evaluate_ue.py`.
 Store generated summaries separately from this raw review directory.
 
 ## 23. Analyze and plot valid campaign results

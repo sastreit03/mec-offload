@@ -16,6 +16,10 @@ import sqlite3
 from collections import Counter
 from pathlib import Path
 
+from campaign_selection import (
+    ARRIVAL_START_NS, ARRIVAL_END_NS, SEND_CUTOFF_NS, SELECTION_RULE,
+    selection_reason, send_evidence,
+)
 
 CONTEXT = ("campaign_id", "scenario_id", "attempt_id")
 
@@ -112,6 +116,10 @@ def create_database(path):
           capture_unix_ns INTEGER, encoded_bytes INTEGER, frame_type INTEGER,
           gop_id INTEGER, packet_monotonic_ns INTEGER, payload_json TEXT,
           PRIMARY KEY (campaign_id,scenario_id,attempt_id,video_id,frame_id));
+        CREATE TABLE result_sends (
+          campaign_id TEXT, scenario_id TEXT, attempt_id TEXT, result_id TEXT,
+          mec_send_monotonic_ns INTEGER,
+          PRIMARY KEY (campaign_id,scenario_id,attempt_id,result_id));
         CREATE TABLE ue_transmissions (
           campaign_id TEXT, scenario_id TEXT, attempt_id TEXT, ue_alias TEXT,
           video_id TEXT, frame_id INTEGER, capture_mono_ns INTEGER, tx_mono_ns INTEGER,
@@ -162,7 +170,9 @@ def create_database(path):
           ran_join_end_unix_ns INTEGER, complete_reception_unix_ns INTEGER,
           last_packet_reception_monotonic_ns INTEGER, last_packet_reception_unix_ns INTEGER,
           stage_times_json TEXT, job_json TEXT,
+          result_id TEXT, mec_send_monotonic_ns INTEGER,
           PRIMARY KEY (campaign_id,scenario_id,attempt_id,video_id,frame_id));
+        CREATE INDEX frame_send_lookup ON frames(campaign_id,scenario_id,attempt_id,result_id);
         CREATE TABLE frame_ran_windows (
           campaign_id TEXT, scenario_id TEXT, attempt_id TEXT, video_id TEXT,
           frame_id INTEGER, ran_window_id INTEGER, join_basis TEXT,
@@ -301,6 +311,7 @@ def ingest_mec_events(db, paths, selected=None):
     descriptors = 0
     resources = 0
     media = 0
+    sends = 0
     media_types = {
         "packet_loss", "media_error", "pipeline", "input_closed",
         "receiver_setup_failed", "collection_run_invalid",
@@ -312,7 +323,17 @@ def ingest_mec_events(db, paths, selected=None):
             continue
         if selected is not None and (sid, aid) not in selected:
             continue
-        if kind == "descriptor" and event.get("frame_id") is not None:
+        send = send_evidence(event)
+        if send is not None:
+            rid, timestamp = send
+            db.execute(
+                "INSERT INTO result_sends VALUES (?,?,?,?,?) "
+                "ON CONFLICT(campaign_id,scenario_id,attempt_id,result_id) DO UPDATE SET "
+                "mec_send_monotonic_ns=min(mec_send_monotonic_ns,excluded.mec_send_monotonic_ns)",
+                (c, sid, aid, rid, timestamp),
+            )
+            sends += 1
+        elif kind == "descriptor" and event.get("frame_id") is not None:
             db.execute(
                 "INSERT OR REPLACE INTO descriptors VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
@@ -347,7 +368,8 @@ def ingest_mec_events(db, paths, selected=None):
             )
             media += 1
     db.commit()
-    return dict(descriptors=descriptors, mec_resources=resources, media_events=media)
+    return dict(descriptors=descriptors, mec_resources=resources, media_events=media,
+                send_attempts=sends)
 
 
 def ingest_ran(db, paths, selected=None):
@@ -482,6 +504,8 @@ def ingest_jobs(db, paths, scenarios, states, video_map, assignments):
         c, sid, aid = context(job)
         if not all((c, sid, aid)) or sid not in scenarios:
             continue
+        if c != scenarios[sid]["campaign_id"]:
+            continue
         state = states.get(sid)
         # The canonical dataset contains the latest valid attempt. Interrupted
         # and invalid attempts remain available in the immutable raw logs.
@@ -534,6 +558,11 @@ def ingest_jobs(db, paths, scenarios, states, video_map, assignments):
         if type(arrival) is not int or arrival < 0:
             arrival = None
         scenario = scenarios[sid]
+        send = db.execute(
+            "SELECT mec_send_monotonic_ns FROM result_sends WHERE campaign_id=? "
+            "AND scenario_id=? AND attempt_id=? AND result_id=?",
+            (c, sid, aid, job.get("result_id")),
+        ).fetchone()
         row = (
             c, sid, aid, scenario["execution_index"], alias, uid,
             ue_kind(alias), vid, fid, job.get("application"),
@@ -554,6 +583,7 @@ def ingest_jobs(db, paths, scenarios, states, video_map, assignments):
             stage.get("last_packet_reception_monotonic_ns"),
             stage.get("last_packet_reception_unix_ns"),
             flat_json(stage), flat_json(job),
+            job.get("result_id"), send[0] if send else None,
         )
         try:
             db.execute(
@@ -594,33 +624,38 @@ def ingest_jobs(db, paths, scenarios, states, video_map, assignments):
 def select_export_window(db, states):
     """Filter after full-attempt validation; raw source logs remain unchanged.
 
-    Arrival time selects a frame; its outcome and later processing measurements
-    stay intact. Missing arrivals have unknown membership, not successful delivery.
+    Require arrival in [2,7) seconds and earliest successful MEC send <=7 seconds.
+    Preserve selected outcomes and later UE receipts, including missing receipts.
     """
-    counts = Counter(exported=0, outside_window=0, unknown_window=0)
+    counts = Counter(exported=0, arrival_window=0, outside_window=0, unknown_window=0,
+                     missing_send_evidence=0, sent_after_cutoff=0)
     attempts = []
     for sid, aid in sorted(selected_attempts(states)):
         evidence = json.loads(states[sid][6] or "{}")
         start = evidence.get("release", {}).get("start_monotonic_ns")
         if type(start) is not int or start < 0:
             raise ValueError(f"{sid}/{aid}: missing usable MEC start_monotonic_ns")
-        lower, upper = start + 2_000_000_000, start + 7_000_000_000
+        lower, upper = start + ARRIVAL_START_NS, start + ARRIVAL_END_NS
         # Never substitute frame numbers, UE clocks, or loss-detection times.
-        unknown, outside, kept = db.execute(
-            "SELECT coalesce(sum(first_packet_monotonic_ns IS NULL),0), "
-            "coalesce(sum(first_packet_monotonic_ns<? OR first_packet_monotonic_ns>=?),0), "
-            "coalesce(sum(first_packet_monotonic_ns>=? AND first_packet_monotonic_ns<?),0) "
-            "FROM frames WHERE scenario_id=? AND attempt_id=?",
-            (lower, upper, lower, upper, sid, aid),
-        ).fetchone()
-        counts.update(exported=kept, outside_window=outside, unknown_window=unknown)
+        attempt_counts = Counter({key: 0 for key in counts})
+        excluded = []
+        for rowid, arrival, rid, sent in db.execute(
+            "SELECT rowid,first_packet_monotonic_ns,result_id,mec_send_monotonic_ns "
+            "FROM frames WHERE scenario_id=? AND attempt_id=?", (sid, aid),
+        ):
+            try:
+                reason = selection_reason(start, arrival, rid, sent)
+            except ValueError as error:
+                raise ValueError(f"{sid}/{aid}/{rid}: {error}") from error
+            if reason not in ("unknown_window", "outside_window"):
+                attempt_counts["arrival_window"] += 1
+            attempt_counts["exported" if reason == "selected" else reason] += 1
+            if reason != "selected":
+                excluded.append((rowid,))
+        counts.update(attempt_counts)
         attempts.append(dict(scenario_id=sid, attempt_id=aid,
-                             start_monotonic_ns=start, exported=kept,
-                             outside_window=outside, unknown_window=unknown))
-        db.execute(
-            "DELETE FROM frames WHERE scenario_id=? AND attempt_id=? AND "
-            "(first_packet_monotonic_ns IS NULL OR first_packet_monotonic_ns<? "
-            "OR first_packet_monotonic_ns>=?)", (sid, aid, lower, upper))
+                             start_monotonic_ns=start, **attempt_counts))
+        db.executemany("DELETE FROM frames WHERE rowid=?", excluded)
         db.execute(
             "DELETE FROM media_events WHERE scenario_id=? AND attempt_id=? AND "
             "(monotonic_ns IS NULL OR monotonic_ns<? OR monotonic_ns>=?)",
@@ -638,9 +673,16 @@ def select_export_window(db, states):
                "(SELECT ran_window_id FROM frame_ran_windows)")
     db.execute("DELETE FROM mec_resources WHERE id NOT IN "
                "(SELECT mec_resource_id FROM frame_mec_windows)")
+    db.execute("DELETE FROM result_sends WHERE NOT EXISTS (SELECT 1 FROM frames f "
+               "WHERE f.campaign_id=result_sends.campaign_id "
+               "AND f.scenario_id=result_sends.scenario_id "
+               "AND f.attempt_id=result_sends.attempt_id AND f.result_id=result_sends.result_id)")
     db.commit()
-    return dict(basis="MEC first_packet_monotonic_ns relative to release.start_monotonic_ns",
-                start_s=2, end_s=7, end_exclusive=True, **counts, attempts=attempts)
+    return dict(selection_rule=SELECTION_RULE,
+                basis="MEC first_packet_monotonic_ns and earliest successful send_attempt.monotonic_ns relative to release.start_monotonic_ns",
+                start_s=ARRIVAL_START_NS / 1e9, end_s=ARRIVAL_END_NS / 1e9,
+                end_exclusive=True, send_cutoff_s=SEND_CUTOFF_NS / 1e9,
+                send_cutoff_inclusive=True, **counts, attempts=attempts)
 
 
 def export_table(db, table, path):
